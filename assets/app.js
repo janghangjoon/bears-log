@@ -57,12 +57,19 @@
   var state = {
     month: 9,
     year: 2026,
+    calFilter: "all",
+    gamesExpanded: false,
     playerName: null,
+    playerPos: "all",
+    playerDetailOpen: false,
+    playerCalMonth: 9,
+    playerCalSel: null,
     selectedTags: [],
     tagMode: "AND",
     query: "",
     newsCat: "all",
     openGameId: null,
+    modalDayIso: null,
     modalTab: "story",
     boxMode: "bat",
     logoClicks: 0,
@@ -70,6 +77,29 @@
     chatOpen: false,
     voteBusy: false
   };
+
+  // ---------- v3 데이터(뉴스 연도별 누적 · BEARS TV 콘텐츠 · 국제전) ----------
+  var NEWS = (DATA.news || []).slice();
+  var NEWS_CATS = DATA.newsCategories || [];
+  var CONTENT_ITEMS = (DATA.content2026 && DATA.content2026.items) || [];
+  var INTL_DOC = DATA.international2026 || { games: [], competitions: [] };
+  var INTL_GAMES = INTL_DOC.games || [];
+  var NEWS_BY_ISO = {}, CONTENT_BY_ISO = {}, INTL_BY_ISO = {};
+  function indexV3() {
+    NEWS_BY_ISO = {}; CONTENT_BY_ISO = {}; INTL_BY_ISO = {};
+    NEWS.forEach(function (n) { (NEWS_BY_ISO[n.date] = NEWS_BY_ISO[n.date] || []).push(n); });
+    CONTENT_ITEMS.forEach(function (c) { (CONTENT_BY_ISO[c.iso] = CONTENT_BY_ISO[c.iso] || []).push(c); });
+    INTL_GAMES.forEach(function (g) { (INTL_BY_ISO[g.iso] = INTL_BY_ISO[g.iso] || []).push(g); });
+  }
+  indexV3();
+  function loadNews2026() {
+    if (typeof fetch !== "function") return;
+    fetch("data/news-2026.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (doc) {
+      if (!doc || !doc.news) return;
+      NEWS = doc.news.slice(); if (doc.categories && doc.categories.length) NEWS_CATS = doc.categories;
+      indexV3(); renderNews(); renderCalendar();
+    }).catch(function () { /* 오프라인: DATA.news 폴백 유지 */ });
+  }
 
   var toastTimer = null;
   function toast(msg) {
@@ -299,7 +329,7 @@
       '<div class="hero-stat"><div class="k">홈 · 잠실</div><div class="v">' + esc(s.home) + '</div><div class="s">2026 정규시즌</div></div>' +
       '<div class="hero-stat"><div class="k">원정</div><div class="v">' + esc(s.away) + '</div><div class="s">2026 정규시즌</div></div>' +
       '<div class="hero-stat wide"><div class="k">포스트시즌</div><div class="v">' + esc(s.postseason) + '</div></div>' +
-      '<div class="hero-stat wide"><div class="k">아카이브 수록</div><div class="v">경기 ' + GAMES.length + '개(우천취소 1 포함) · 공식 하이라이트 ' + withVideo + '편 · 직캠·클립 ' + fancamCount + '편</div></div>';
+      '<div class="hero-stat wide"><div class="k">아카이브 수록 (v3)</div><div class="v">경기 ' + GAMES.length + '개(우천취소 1 포함) · 공식 하이라이트 ' + withVideo + '편 · 직캠·클립 ' + fancamCount + '편 · BEARS TV 콘텐츠 ' + CONTENT_ITEMS.length + '편 · 소식·인터뷰 ' + NEWS.length + '건 · 국제전 ' + INTL_GAMES.length + '경기</div></div>';
   }
 
   // ======================================================================
@@ -311,7 +341,21 @@
     return map;
   }
   var CAL_MAP = calEntryByIso();
-  var MONTHS_2026 = [3, 4, 5, 6, 7, 8, 9, 10];
+  var MONTHS_2026 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  var DOW_KO = ["일", "월", "화", "수", "목", "금", "토"];
+  function isoDow(iso) { var p = iso.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]).getDay(); }
+  function isoDateLabel(iso) { var p = iso.split("-"); return p[0] + "년 " + (+p[1]) + "월 " + (+p[2]) + "일 (" + DOW_KO[isoDow(iso)] + ")"; }
+  var CAL_FILTERS = [
+    { id: "all", label: "전체" }, { id: "game", label: "⚾ 경기" }, { id: "news", label: "📰 소식" },
+    { id: "content", label: "🎬 콘텐츠" }, { id: "intl", label: "🌏 국제전" }
+  ];
+  function renderCalFilter() {
+    var box = $("#calFilter"); if (!box) return;
+    box.innerHTML = CAL_FILTERS.map(function (f) {
+      var active = state.calFilter === f.id;
+      return '<button type="button" class="chip' + (active ? " is-active" : "") + '" data-cf="' + f.id + '" aria-pressed="' + (active ? "true" : "false") + '">' + esc(f.label) + '</button>';
+    }).join("");
+  }
   var SCHED27 = DATA.schedule2027 || null;
   var MAP27 = {};
   if (SCHED27 && SCHED27.games) SCHED27.games.forEach(function (g) { MAP27[g.iso] = g; });
@@ -324,6 +368,7 @@
   function renderCalendar2027() {
     var m = state.month;
     if (MONTHS_2027.indexOf(m) === -1) { m = 3; state.month = 3; }
+    if ($("#calFilter")) $("#calFilter").hidden = true;
     $("#calTitle").textContent = "2027년 " + m + "월";
     $("#calPrev").disabled = m <= 3; $("#calNext").disabled = m >= 8;
     renderMonthPills(MONTHS_2027);
@@ -365,41 +410,61 @@
     if (state.year === 2027 && SCHED27) { renderCalendar2027(); return; }
     var m = state.month;
     $("#calNote2027").hidden = true;
+    if ($("#calFilter")) $("#calFilter").hidden = false;
     $("#calTitle").textContent = "2026년 " + m + "월";
     renderMonthPills(MONTHS_2026);
     $$("#monthPills button").forEach(function (b) { b.classList.toggle("is-active", +b.dataset.month === m); });
-    $("#calPrev").disabled = m <= 3; $("#calNext").disabled = m >= 10;
+    $("#calPrev").disabled = m <= 1; $("#calNext").disabled = m >= 12;
+    renderCalFilter();
 
     var first = new Date(2026, m - 1, 1);
     var daysInMonth = new Date(2026, m, 0).getDate();
     var offset = first.getDay();
     var html = "";
     for (var i = 0; i < offset; i++) html += '<div class="cal-cell empty" aria-hidden="true"></div>';
-    var counts = { w: 0, d: 0, l: 0, c: 0, detail: 0 };
+    var counts = { w: 0, d: 0, l: 0, c: 0, detail: 0, news: 0, content: 0, intl: 0 };
+    var cf = state.calFilter;
     for (var d = 1; d <= daysInMonth; d++) {
       var iso = "2026-" + pad2(m) + "-" + pad2(d);
       var c = CAL_MAP[iso];
-      if (!c) { html += '<div class="cal-cell"><div class="cal-day">' + d + '</div></div>'; continue; }
-      var rc = resClass(c.result);
-      var isDetail = !!c.gameId;
-      if (c.result === "승") counts.w++; else if (c.result === "패") counts.l++; else if (c.result === "무") counts.d++; else counts.c++;
-      if (isDetail) counts.detail++;
-      var classes = "cal-cell has-game r-" + rc + (isDetail ? " has-detail" : " cal-noDetail");
-      var scoreText = c.result === "취소" ? "우천취소" : (c.ds + " : " + c.oppScore);
-      var haTxt = c.ha === "홈" ? "vs" : "@";
-      html += '<div class="' + classes + '" data-iso="' + iso + '"' + (isDetail ? ' role="button" tabindex="0" aria-label="' + esc(c.date + " " + c.opp + "전 " + c.result + " 상세 열기") + '"' : '') + '>' +
+      var ns = NEWS_BY_ISO[iso] || [], cts = CONTENT_BY_ISO[iso] || [], its = INTL_BY_ISO[iso] || [];
+      var hasGame = !!c, hasEv = (ns.length + cts.length + its.length) > 0;
+      if (hasGame) {
+        if (c.result === "승") counts.w++; else if (c.result === "패") counts.l++; else if (c.result === "무") counts.d++; else counts.c++;
+        if (c.gameId) counts.detail++;
+      }
+      counts.news += ns.length; counts.content += cts.length; counts.intl += its.length;
+      if (!hasGame && !hasEv) {
+        html += '<div class="cal-cell cal-plain' + (cf !== "all" ? " is-dim" : "") + '" data-iso="' + iso + '" role="button" tabindex="0" aria-label="' + esc(isoDateLabel(iso) + " 상세 열기 (수록된 소식·콘텐츠 없음)") + '"><div class="cal-day"><span>' + d + '</span></div></div>';
+        continue;
+      }
+      var match = cf === "all" || (cf === "game" && hasGame) || (cf === "news" && ns.length) || (cf === "content" && cts.length) || (cf === "intl" && its.length);
+      var rc = hasGame ? resClass(c.result) : "" ;
+      var isDetail = hasGame && !!c.gameId;
+      var classes = hasGame ? ("cal-cell has-game r-" + rc + (isDetail ? " has-detail" : " cal-noDetail")) : "cal-cell has-event";
+      if (hasEv) classes += " has-ev";
+      if (!match) classes += " is-dim";
+      var scoreText = hasGame ? (c.result === "취소" ? "우천취소" : (c.ds + " : " + c.oppScore)) : "";
+      var haTxt = c && c.ha === "홈" ? "vs" : "@";
+      var evHtml = "";
+      if (its.length) evHtml += '<span class="ev-badge ev-intl" title="국제전 ' + its.length + '경기">🌏' + (its.length > 1 ? its.length : '') + '</span>';
+      if (ns.length) evHtml += '<span class="ev-badge ev-news" title="소식·인터뷰 ' + ns.length + '건">📰' + (ns.length > 1 ? ns.length : '') + '</span>';
+      if (cts.length) evHtml += '<span class="ev-badge ev-content" title="BEARS TV 콘텐츠 ' + cts.length + '편">🎬' + (cts.length > 1 ? cts.length : '') + '</span>';
+      var aria = isoDateLabel(iso) + (hasGame ? (" " + c.opp + "전 " + c.result) : "") + (ns.length ? " · 소식 " + ns.length + "건" : "") + (cts.length ? " · 콘텐츠 " + cts.length + "편" : "") + (its.length ? " · 국제전 " + its.length + "경기" : "") + " 상세 열기";
+      html += '<div class="' + classes + '" data-iso="' + iso + '" role="button" tabindex="0" aria-label="' + esc(aria) + '">' +
         '<div class="cal-day"><span>' + d + '</span>' + (isDetail ? '<span class="star" title="상세 수록">★</span>' : '') + '</div>' +
-        '<div class="cal-opp">' + haTxt + ' ' + esc(c.opp) + '</div>' +
-        '<div class="cal-score">' + esc(scoreText) + '</div>' +
-        (isDetail && c.result !== "취소" ? '<div class="cal-tag">' + (BY_ID[c.gameId] ? esc(BY_ID[c.gameId].deck) : '') + '</div>' : '') +
-        '<span class="verdict">' + esc(c.result) + '</span>' +
+        (hasGame ? ('<div class="cal-opp">' + haTxt + ' ' + esc(c.opp) + '</div><div class="cal-score">' + esc(scoreText) + '</div>' +
+          (isDetail && c.result !== "취소" ? '<div class="cal-tag">' + (BY_ID[c.gameId] ? esc(BY_ID[c.gameId].deck) : '') + '</div>' : '') +
+          '<span class="verdict">' + esc(c.result) + '</span>') : '') +
+        '<div class="cal-ev">' + evHtml + '</div>' +
         '</div>';
     }
     var total = offset + daysInMonth;
     var trail = (7 - (total % 7)) % 7;
     for (var t = 0; t < trail; t++) html += '<div class="cal-cell empty" aria-hidden="true"></div>';
     $("#calGrid").innerHTML = html;
-    $("#calSummary").textContent = "2026년 " + m + "월 · " + (counts.w + counts.d + counts.l) + "경기 " + counts.w + "승 " + counts.d + "무 " + counts.l + "패" + (counts.c ? " · 우천취소 " + counts.c : "") + " · 상세 수록 " + counts.detail + "경기 (★)";
+    $("#calSummary").textContent = "2026년 " + m + "월 · " + (counts.w + counts.d + counts.l) + "경기 " + counts.w + "승 " + counts.d + "무 " + counts.l + "패" + (counts.c ? " · 우천취소 " + counts.c : "") + " · 상세 수록 " + counts.detail + "경기(★)" +
+      " · 📰 소식 " + counts.news + " · 🎬 콘텐츠 " + counts.content + " · 🌏 국제전 " + counts.intl;
   }
 
   function renderCalLegend() {
@@ -408,7 +473,7 @@
     if (state.year === 2027) {
       lg.innerHTML = '<span><span class="ha-badge home">홈(잠실)</span> 네이비</span><span><span class="ha-badge away">원정</span> 아웃라인</span><span>날짜를 누르면 시간·구장 안내</span>';
     } else {
-      lg.innerHTML = '<span><i class="dot win"></i>승</span><span><i class="dot loss"></i>패</span><span><i class="dot draw"></i>무</span><span><i class="dot cancel"></i>우천취소</span><span><i class="dot detail"></i>상세 수록</span>';
+      lg.innerHTML = '<span><i class="dot win"></i>승</span><span><i class="dot loss"></i>패</span><span><i class="dot draw"></i>무</span><span><i class="dot cancel"></i>우천취소</span><span><i class="dot detail"></i>상세 수록</span><span class="ev-badge ev-news">📰</span> 소식·인터뷰<span class="ev-badge ev-content">🎬</span> BEARS TV 콘텐츠<span class="ev-badge ev-intl">🌏</span> 국제전';
     }
   }
 
@@ -429,21 +494,21 @@
       state.month = +b.dataset.month; renderCalendar();
     });
     $("#calPrev").addEventListener("click", function () {
-      var lo = state.year === 2027 ? 3 : 3;
+      var lo = state.year === 2027 ? 3 : 1;
       if (state.month > lo) { state.month--; renderCalendar(); }
     });
     $("#calNext").addEventListener("click", function () {
-      var hi = state.year === 2027 ? 8 : 10;
+      var hi = state.year === 2027 ? 8 : 12;
       if (state.month < hi) { state.month++; renderCalendar(); }
+    });
+    var cfBox = $("#calFilter");
+    if (cfBox) cfBox.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-cf]"); if (!b) return;
+      state.calFilter = b.dataset.cf; renderCalendar();
     });
     $("#calGrid").addEventListener("click", function (e) {
       var cell = e.target.closest(".cal-cell[data-iso]");
-      if (cell) {
-        var c = CAL_MAP[cell.dataset.iso]; if (!c) return;
-        if (c.gameId) openGame(c.gameId);
-        else toast(c.date + " " + c.opp + "전(" + c.result + ")은 상세 아카이브 준비 중이에요 · 수록 " + GAMES.length + "경기");
-        return;
-      }
+      if (cell) { openCalendarDay(cell.dataset.iso); return; }
       var cell27 = e.target.closest(".cal-cell[data-y27]");
       if (cell27) {
         var g = MAP27[cell27.dataset.y27]; if (!g) return;
@@ -522,6 +587,7 @@
     $("#modeToggle").setAttribute("aria-pressed", state.tagMode === "AND" ? "true" : "false");
     $("#gameGrid").innerHTML = list.map(gameCardHTML).join("");
     $("#gamesEmpty").hidden = list.length !== 0;
+    applyGamesCollapse(list.length);
     // tag chip counts + states 갱신
     $$("#tagGroups .chip").forEach(function (chip) {
       var t = chip.dataset.tag;
@@ -530,6 +596,18 @@
       var c = chip.querySelector(".cnt"); if (c) c.textContent = counts[t] || 0;
       chip.classList.toggle("is-zero", (counts[t] || 0) === 0 && state.selectedTags.indexOf(t) === -1);
     });
+  }
+
+  // v3: 수록 경기 기본 접기 — 검색어 입력이나 태그 필터를 적용했을 때만 자동으로 펼친다.
+  function applyGamesCollapse(listLen) {
+    var box = $("#gamesCollapse"), btn = $("#gamesToggle");
+    if (!box || !btn) return;
+    var auto = !!(state.query && state.query.trim()) || state.selectedTags.length > 0;
+    var expanded = auto || state.gamesExpanded;
+    box.hidden = !expanded;
+    btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+    var n = (listLen == null) ? filteredGames().length : listLen;
+    btn.textContent = expanded ? ("수록 경기 접기 ▴" + (auto ? " (검색·필터 자동 펼침)" : "")) : ("수록 경기 " + n + "건 펼치기 ▾");
   }
 
   function bindFilters() {
@@ -550,6 +628,11 @@
     $("#gameGrid").addEventListener("click", function (e) {
       var card = e.target.closest(".game-card[data-id]"); if (!card) return;
       openGame(card.dataset.id);
+    });
+    var gt = $("#gamesToggle");
+    if (gt) gt.addEventListener("click", function () {
+      state.gamesExpanded = !state.gamesExpanded;
+      applyGamesCollapse();
     });
   }
 
@@ -599,25 +682,71 @@
       '<span class="pmc-go">선수별 기록 보기 →</span></button></div>';
   }
 
+  function quickSourceNote(p) {
+    return p && p.dataSource === "KBO 공식 기록실" ? "KBO 공식 기록실 + 144경기 박스스코어 대조" : "144경기 박스스코어 집계";
+  }
+  function officialStatQuick(q, nq) {
+    var pl = detectPlayerName(nq); if (!pl) return null;
+    var p = PLAYER_BY_NAME[pl]; if (!p || !p.stats) return null;
+    var isPit = p.group === "투수";
+    var defs = isPit ? [
+      ["평균자책", "ERA", "평균자책점"], ["방어율", "ERA", "평균자책점"], ["era", "ERA", "평균자책점"], ["whip", "WHIP", "WHIP"],
+      ["퀄리티스타트", "QS", "퀄리티스타트"], ["세이브", "SV", "세이브"], ["홀드", "HLD", "홀드"], ["피안타율", "AVG", "피안타율"]
+    ] : [
+      ["ops", "OPS", "OPS"], ["출루율", "OBP", "출루율"], ["장타율", "SLG", "장타율"], ["타율", "AVG", "타율"]
+    ];
+    for (var i = 0; i < defs.length; i++) {
+      if (nq.indexOf(defs[i][0]) !== -1 && p.stats[defs[i][1]] != null) {
+        return { text: pl + " 2026 정규시즌 " + defs[i][2] + " " + p.stats[defs[i][1]] + (defs[i][1] === "AVG" ? " · " + (p.stats.G || "—") + "경기" : "") + " — " + quickSourceNote(p) + " 기준이야.", player: pl, src: quickSourceNote(p) };
+      }
+    }
+    if ((nq.indexOf("승패") !== -1 || nq.indexOf("승-패") !== -1) && p.stats.W != null) {
+      return { text: pl + " 2026 정규시즌 성적은 " + p.stats.W + "승 " + p.stats.L + "패 · 평균자책점 " + p.stats.ERA + " · " + p.stats.IP + "이닝 — " + quickSourceNote(p) + " 기준이야.", player: pl, src: quickSourceNote(p) };
+    }
+    return null;
+  }
+  function oneLineAnswer(q) {
+    var nq = norm(q); if (!nq) return null;
+    var dateKey = null, m = q.match(/(\d{1,2})\s*[월\/.\-]\s*(\d{1,2})\s*일?/);
+    if (m) { var dm = +m[1], dd = +m[2]; if (dm >= 1 && dm <= 12 && dd >= 1 && dd <= 31) dateKey = dm + "/" + dd; }
+    var num = numericChatReply(q, nq, dateKey);
+    if (num && num.text) {
+      var line = String(num.text).split("\n")[0].replace(/\s+/g, " ").trim();
+      var pl = detectPlayerName(nq);
+      return { text: line, player: pl, src: "144경기 박스스코어 계산 · KBO 공식 기록 대조" };
+    }
+    return officialStatQuick(q, nq);
+  }
+  function quickAnswerCard(qa, q) {
+    return '<div class="quick-answer-card" id="quickAnswer">' +
+      '<div class="qa-head"><span class="qa-kicker">⚡ 한 줄 즉답</span><span class="qa-q">' + esc(q) + '</span></div>' +
+      '<div class="qa-text">' + esc(qa.text) + '</div>' +
+      '<div class="qa-foot"><span class="qa-src">' + esc(qa.src || "") + '</span>' +
+      (qa.player ? '<button type="button" class="qa-go" data-player="' + esc(qa.player) + '">' + esc(qa.player) + ' 선수 기록 보기 →</button>' : '') + '</div></div>';
+  }
+
   function runSearch(q, fromSubmit) {
     state.query = q;
+    applyGamesCollapse();
     var input = $("#searchInput"); if (input.value !== q) input.value = q;
     $("#searchClear").hidden = !q;
     var res = searchGames(q);
     var pls = matchPlayers(q);
+    var quick = oneLineAnswer(q);
     var st = $("#searchStatus"), box = $("#searchResults");
     if (!q.trim()) { st.textContent = ""; box.innerHTML = ""; return; }
-    if (!res.results.length && !pls.length) {
+    if (!res.results.length && !pls.length && !quick) {
       st.innerHTML = '<strong>"' + esc(q) + '"</strong>에 맞는 수록 경기·선수 기록이 없어요. 예시 칩이나 다른 표현으로 다시 찾아보세요.';
       box.innerHTML = ""; return;
     }
     var fixes = res.fixes.length ? " · 보정: " + res.fixes.map(function (f) { return '<span class="fix-note">' + esc(f) + '</span>'; }).join(" ") : "";
     var parts = [];
+    if (quick) parts.push("한 줄 즉답");
     if (pls.length) parts.push("선수 기록 카드 <strong>" + pls.length + "명</strong>");
     parts.push("경기 <strong>" + res.results.length + "</strong>");
     st.innerHTML = '<strong>"' + esc(q) + '"</strong> 검색 결과 · ' + parts.join(" · ") + ' · ' +
       (API_ENABLED ? '로컬 스마트 검색(자모 퍼지+동의어)' : '로컬 스마트 검색(자모 퍼지+동의어 · 오프라인 모드)') + fixes;
-    box.innerHTML = pls.map(playerMiniCard).join("") + res.results.map(function (r) {
+    box.innerHTML = (quick ? quickAnswerCard(quick, q) : "") + pls.map(playerMiniCard).join("") + res.results.map(function (r) {
       var g = r.game, rc = resClass(g.result);
       var scoreTxt = g.result === "취소" ? "우천취소" : (g.dsScore + " : " + g.oppScore);
       var why = r.why.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join("");
@@ -648,7 +777,7 @@
       $("#searchStatus").scrollIntoView({ block: "nearest", behavior: "smooth" });
     });
     $("#searchResults").addEventListener("click", function (e) {
-      var pc = e.target.closest(".player-mini-card[data-player]");
+      var pc = e.target.closest("[data-player]");
       if (pc) { focusPlayer(pc.dataset.player); return; }
       var c = e.target.closest(".search-result-card[data-id]"); if (!c) return;
       openGame(c.dataset.id);
@@ -679,19 +808,135 @@
     return highlight ? '<td class="em-' + highlight + '">' + esc(v) + '</td>' : '<td>' + esc(v) + '</td>';
   }
 
+  var POS_GROUPS = ["투수", "포수", "내야수", "외야수"];
+  function posGroupOf(p) {
+    if (p.posGroup) return p.posGroup;
+    if (p.group === "투수") return "투수";
+    if (p.pos === "포수") return "포수";
+    if (p.pos === "내야수") return "내야수";
+    if (p.pos === "외야수") return "외야수";
+    return p.group === "타자" ? "내야수" : "투수";
+  }
+  function playersByPos() {
+    if (state.playerPos === "all") return PLAYERS.slice();
+    return PLAYERS.filter(function (p) { return posGroupOf(p) === state.playerPos; });
+  }
+  function renderPlayerPosChips() {
+    var box = $("#playerPosChips"); if (!box) return;
+    var all = ["all"].concat(POS_GROUPS);
+    box.innerHTML = all.map(function (g) {
+      var n = g === "all" ? PLAYERS.length : PLAYERS.filter(function (p) { return posGroupOf(p) === g; }).length;
+      var active = state.playerPos === g;
+      return '<button type="button" class="chip' + (active ? " is-active" : "") + '" data-pos="' + g + '" aria-pressed="' + (active ? "true" : "false") + '">' + (g === "all" ? "전체" : esc(g)) + '<span class="cnt">' + n + '</span></button>';
+    }).join("");
+  }
+
   function renderPlayerSelect() {
     var sel = $("#playerSelect"); if (!sel) return;
     var out = "";
-    ["투수", "타자"].forEach(function (grp) {
-      var list = PLAYERS.filter(function (p) { return p.group === grp; });
+    var base = playersByPos();
+    POS_GROUPS.forEach(function (grp) {
+      var list = base.filter(function (p) { return posGroupOf(p) === grp; });
       if (!list.length) return;
-      out += '<optgroup label="' + grp + '">' + list.map(function (p) {
-        return '<option value="' + esc(p.name) + '">' + esc(p.name) + ' (' + esc(p.group) + (p.pos && p.pos !== p.group ? "·" + esc(p.pos) : "") + ')</option>';
+      out += '<optgroup label="' + grp + ' (' + list.length + '명)">' + list.map(function (p) {
+        return '<option value="' + esc(p.name) + '">' + esc(p.name) + ' (' + esc(grp) + (p.backNo && p.backNo !== "—" ? " · No." + esc(p.backNo) : "") + ')</option>';
       }).join("") + '</optgroup>';
     });
     sel.innerHTML = out;
-    if (!state.playerName && PLAYERS.length) state.playerName = PLAYERS[0].name;
+    if (!state.playerName || !base.some(function (p) { return p.name === state.playerName; })) {
+      state.playerName = base.length ? base[0].name : (PLAYERS[0] && PLAYERS[0].name);
+    }
     sel.value = state.playerName;
+  }
+
+  // ── v3: 선수 개인 캘린더 · 전 경기 출장 일지 ────────────────────
+  function playerAppearances(name) {
+    var isPit = PLAYER_BY_NAME[name] && PLAYER_BY_NAME[name].group === "투수";
+    var map = {};
+    GAMES.forEach(function (g) {
+      if (!g.box || g.cancelled) return;
+      if (isPit) {
+        g.box.pitchers.forEach(function (p) { if (p.name === name) map[g.iso] = { game: g, pit: p }; });
+      } else {
+        g.box.batters.forEach(function (b) { if (b.name === name) map[g.iso] = { game: g, bat: b }; });
+      }
+    });
+    return map;
+  }
+  function appearanceSummary(ap) {
+    if (!ap) return "";
+    var g = ap.game;
+    if (ap.pit) {
+      var p = ap.pit;
+      return p.role + " · " + p.ip + "이닝 " + p.h + "피안타 " + p.r + "실점(" + p.er + "자책) " + p.bb + "사사구 " + p.so + "K" + (p.np && p.np !== "—" ? " · " + p.np + "구" : "") + (p.dec && p.dec !== "—" ? " · " + p.dec : "");
+    }
+    var b = ap.bat;
+    var orderTxt = (!b.order || b.order === "—") ? ("" + b.pos + " · 대타/교체") : (b.order + "번 타자 · " + b.pos);
+    return orderTxt + " · " + b.ab + "타수 " + b.h + "안타 " + b.hr + "홈런 " + b.rbi + "타점 " + b.r + "득점 " + b.bb + "볼넷 " + b.so + "삼진";
+  }
+  function renderPlayerCalendar(p) {
+    var grid = $("#playerCalGrid"); if (!grid) return;
+    var m = state.playerCalMonth;
+    var apps = playerAppearances(p.name);
+    var isPit = p.group === "투수";
+    var $title = $("#pcTitle"); if ($title) $title.textContent = "2026년 " + m + "월";
+    var $cnt = $("#pcCount");
+    var monthApps = Object.keys(apps).filter(function (iso) { return +iso.slice(5, 7) === m; });
+    if ($cnt) $cnt.textContent = p.name + " · " + m + "월 출전 " + monthApps.length + "일 (2026 시즌 총 " + Object.keys(apps).length + "경기)";
+    var first = new Date(2026, m - 1, 1), days = new Date(2026, m, 0).getDate(), offset = first.getDay();
+    var html = "";
+    for (var i = 0; i < offset; i++) html += '<div class="pcal-cell empty" aria-hidden="true"></div>';
+    for (var d = 1; d <= days; d++) {
+      var iso = "2026-" + pad2(m) + "-" + pad2(d);
+      var ap = apps[iso];
+      var cls = "pcal-cell" + (ap ? (isPit ? " has-app is-pit" : " has-app is-bat") : "") + (state.playerCalSel === iso ? " is-sel" : "");
+      html += '<div class="' + cls + '" data-piso="' + iso + '"' + (ap ? ' role="button" tabindex="0" aria-label="' + esc(mmddOfIso(iso) + " " + ap.game.opp + "전 출전 상세") + '"' : '') + '>' +
+        '<span class="pcal-d">' + d + '</span>' + (ap ? '<span class="pcal-dot"></span>' : '') + '</div>';
+    }
+    var total = offset + days, trail = (7 - (total % 7)) % 7;
+    for (var t = 0; t < trail; t++) html += '<div class="pcal-cell empty" aria-hidden="true"></div>';
+    grid.innerHTML = html;
+    renderPlayerCalDay(p, apps);
+  }
+  function mmddOfIso(iso) { return iso.slice(5, 7) + "." + iso.slice(8, 10); }
+  function renderPlayerCalDay(p, apps) {
+    var box = $("#playerCalDay"); if (!box) return;
+    apps = apps || playerAppearances(p.name);
+    var iso = state.playerCalSel;
+    if (!iso) {
+      box.innerHTML = '<p class="pcal-hint">위 달력에서 ' + esc(p.name) + ' 선수가 출전한 날짜(색 점)를 누르면 그날 활약 요약과 경기 열기 버튼이 나타나요.</p>';
+      return;
+    }
+    var ap = apps[iso];
+    if (!ap) { box.innerHTML = '<p class="pcal-hint">' + esc(isoDateLabel(iso)) + ' · ' + esc(p.name) + ' 출전 기록 없음</p>'; return; }
+    var g = ap.game, rc = resClass(g.result);
+    var score = g.cancelled ? "우천취소" : (g.dsScore + ":" + g.oppScore + " " + g.result);
+    box.innerHTML = '<div class="pcal-day-card">' +
+      '<div class="pcd-top"><b>' + esc(mmddOfIso(iso)) + ' (' + esc(g.day) + ')</b> <span>' + (g.ha === "홈" ? "홈 vs " : "원정 @ ") + esc(g.oppFull) + '</span> <span class="pcd-score r-' + rc + '">' + esc(score) + '</span> <span class="pcd-venue">' + esc(g.venue) + '</span></div>' +
+      '<div class="pcd-line">' + esc(appearanceSummary(ap)) + '</div>' +
+      '<div class="pcd-sub">' + esc(g.headline) + '</div>' +
+      '<button type="button" class="btn btn-primary pcd-open" data-open-game="' + esc(g.id) + '">그날 경기 모달 열기 →</button>' +
+      '</div>';
+  }
+  function playerGamesLogHTML(p) {
+    var apps = playerAppearances(p.name);
+    var isos = Object.keys(apps).sort();
+    if (!isos.length) return '<p class="split-note">2026 1군 정규시즌 출장 기록이 없습니다(공식 홈페이지 등록 선수 · 2군/퓨처스 기록은 미수록).</p>';
+    if (p.group === "투수") {
+      var rows = isos.map(function (iso) {
+        var ap = apps[iso], g = ap.game, q = ap.pit, rc = resClass(g.result);
+        return '<tr class="log-row" data-open-game="' + esc(g.id) + '" tabindex="0"><td>' + esc(mmddOfIso(iso)) + ' (' + esc(g.day) + ')</td><td>' + (g.ha === "홈" ? "홈 " : "@ ") + esc(g.opp) + '</td><td>' + esc(g.venue.replace("잠실야구장", "잠실")) + '</td><td><span class="res-badge ' + rc + '">' + esc(g.result) + '</span> ' + esc(g.cancelled ? "" : g.dsScore + ":" + g.oppScore) + '</td>' +
+          '<td>' + esc(q.role) + '</td><td>' + esc(q.dec && q.dec !== "—" ? q.dec : "—") + '</td><td>' + esc(q.ip) + '</td><td>' + esc(q.h) + '</td><td>' + esc(q.r) + '</td><td>' + esc(q.so) + '</td><td>' + esc(q.np) + '</td></tr>';
+      }).join("");
+      return '<table class="stat-table games-log"><thead><tr><th>일자</th><th>상대</th><th>구장</th><th>결과</th><th>역할</th><th>결과</th><th>이닝</th><th>피안타</th><th>실점</th><th>삼진</th><th>투구수</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    }
+    var rowsB = isos.map(function (iso) {
+      var ap = apps[iso], g = ap.game, b = ap.bat, rc = resClass(g.result);
+      var isSub = !b.order || b.order === "—";
+      return '<tr class="log-row' + (isSub ? " is-sub" : "") + '" data-open-game="' + esc(g.id) + '" tabindex="0"><td>' + esc(mmddOfIso(iso)) + ' (' + esc(g.day) + ')</td><td>' + (g.ha === "홈" ? "홈 " : "@ ") + esc(g.opp) + '</td><td>' + esc(g.venue.replace("잠실야구장", "잠실")) + '</td><td><span class="res-badge ' + rc + '">' + esc(g.result) + '</span> ' + esc(g.cancelled ? "" : g.dsScore + ":" + g.oppScore) + '</td>' +
+        '<td>' + esc(isSub ? "—" : b.order) + '</td><td>' + esc(b.pos || "—") + (isSub ? " · 대타/교체" : "") + '</td><td>' + esc(b.ab) + '</td><td>' + esc(b.h) + '</td><td>' + esc(b.hr) + '</td><td>' + esc(b.rbi) + '</td><td>' + esc(b.r) + '</td><td>' + esc(b.bb) + '</td><td>' + esc(b.so) + '</td></tr>';
+    }).join("");
+    return '<table class="stat-table games-log"><thead><tr><th>일자</th><th>상대</th><th>구장</th><th>결과</th><th>타순</th><th>포지션</th><th>타수</th><th>안타</th><th>홈런</th><th>타점</th><th>득점</th><th>볼넷</th><th>삼진</th></tr></thead><tbody>' + rowsB + '</tbody></table>';
   }
 
   function recent5HTML(p) {
@@ -775,6 +1020,43 @@
     return hb;
   }
 
+  function boxRecent5HTML(p) {
+    var rows = (p.recent5 || []).slice();
+    if (!rows.length) return '<p class="split-note">최근 5경기 기록이 없습니다.</p>';
+    if (p.group === "투수") {
+      var body = rows.map(function (r) {
+        return '<tr><td class="sticky-l1">' + esc(r.date) + '</td><td class="sticky-l2">' + (r.ha === "홈" ? "" : "@ ") + esc(r.opp) + '</td><td>' + esc(r.ip) + '</td><td>' + esc(r.h) + '</td><td>' + esc(r.r) + '</td><td>' + esc(r.er) + '</td><td>' + esc(r.bb) + '</td><td>' + esc(r.so) + '</td><td>' + esc(r.np == null ? "—" : r.np) + '</td><td>' + esc(r.dec) + '</td></tr>';
+      }).join("");
+      var tt = p.recent5Totals || {};
+      return '<table class="stat-table"><thead><tr><th class="sticky-l1">일자</th><th class="sticky-l2">상대</th><th>이닝</th><th>피안타</th><th>실점</th><th>자책</th><th>볼넷</th><th>삼진</th><th>투구수</th><th>결과</th></tr></thead><tbody>' + body +
+        '<tr class="total-row"><td class="sticky-l1">합계</td><td class="sticky-l2">' + (tt.g || rows.length) + '경기</td><td>' + esc(tt.ip || "0") + '</td><td>' + (tt.h || 0) + '</td><td>—</td><td>' + (tt.er || 0) + '</td><td>—</td><td>' + (tt.so || 0) + '</td><td>—</td><td>—</td></tr></tbody></table>' +
+        '<p class="split-note">144경기 박스스코어에서 마지막 5경기 출전을 가져왔습니다. 상대 앞 "@"는 원정 경기입니다.</p>';
+    }
+    var bodyB = rows.map(function (r) {
+      return '<tr><td class="sticky-l1">' + esc(r.date) + '</td><td class="sticky-l2">' + (r.ha === "홈" ? "" : "@ ") + esc(r.opp) + '</td><td>' + esc(r.order) + '</td><td>' + esc(r.pos) + '</td><td>' + esc(r.ab) + '</td><td>' + esc(r.h) + '</td><td class="' + (+r.hr > 0 ? "em-hit" : "em-zero") + '">' + esc(r.hr) + '</td><td>' + esc(r.rbi) + '</td><td>' + esc(r.r) + '</td><td>' + esc(r.bb) + '</td><td>' + esc(r.so) + '</td></tr>';
+    }).join("");
+    var tt2 = p.recent5Totals || {};
+    return '<table class="stat-table"><thead><tr><th class="sticky-l1">일자</th><th class="sticky-l2">상대</th><th>타순</th><th>포지션</th><th>타수</th><th>안타</th><th>홈런</th><th>타점</th><th>득점</th><th>볼넷</th><th>삼진</th></tr></thead><tbody>' + bodyB +
+      '<tr class="total-row"><td class="sticky-l1">합계</td><td class="sticky-l2">' + (tt2.g || rows.length) + '경기</td><td>—</td><td>—</td><td>' + (tt2.ab || 0) + '</td><td>' + (tt2.h || 0) + '</td><td>' + (tt2.hr || 0) + '</td><td>' + (tt2.rbi || 0) + '</td><td>' + (tt2.r || 0) + '</td><td>' + (tt2.bb || 0) + '</td><td>' + (tt2.so || 0) + '</td></tr></tbody></table>' +
+      '<p class="split-note">144경기 박스스코어에서 마지막 5경기 출전을 가져왔습니다. 상대 앞 "@"는 원정 경기입니다.</p>';
+  }
+  function boxSplitsHTML(p) {
+    var sp = p.splits || {}, monthly = sp.monthly || [], ha = sp.homeAway || [];
+    if (!monthly.length) return '<p class="split-note">기간별 기록이 없습니다.</p>';
+    var html;
+    if (p.group === "투수") {
+      html = '<table class="stat-table"><thead><tr><th class="sticky-l1">기간</th><th>경기</th><th>ERA</th><th>승</th><th>패</th><th>세이브</th><th>홀드</th><th>이닝</th><th>피안타</th><th>삼진</th><th>볼넷</th></tr></thead><tbody>';
+      var pr = function (r) { return '<tr><td class="sticky-l1">' + esc(r["구분"]) + '</td><td>' + esc(r.G) + '</td><td>' + esc(r.ERA) + '</td><td>' + esc(r.W) + '</td><td>' + esc(r.L) + '</td><td>' + esc(r.SV) + '</td><td>' + esc(r.HLD) + '</td><td>' + esc(r.IP) + '</td><td>' + esc(r.H) + '</td><td>' + esc(r.SO) + '</td><td>' + esc(r.BB) + '</td></tr>'; };
+      html += '<tr class="group-row"><td colspan="11">월별</td></tr>' + monthly.map(pr).join("") + '<tr class="group-row"><td colspan="11">홈 · 원정</td></tr>' + ha.map(pr).join("") + '</tbody></table>';
+    } else {
+      html = '<table class="stat-table"><thead><tr><th class="sticky-l1">기간</th><th>경기</th><th>타율</th><th>타수</th><th>안타</th><th>홈런</th><th>타점</th><th>득점</th><th>볼넷</th><th>삼진</th></tr></thead><tbody>';
+      var br = function (r) { return '<tr><td class="sticky-l1">' + esc(r["구분"]) + '</td><td>' + esc(r.G) + '</td><td>' + esc(r.AVG) + '</td><td>' + esc(r.AB) + '</td><td>' + esc(r.H) + '</td><td>' + esc(r.HR) + '</td><td>' + esc(r.RBI) + '</td><td>' + esc(r.R) + '</td><td>' + esc(r.BB) + '</td><td>' + esc(r.SO) + '</td></tr>'; };
+      html += '<tr class="group-row"><td colspan="10">월별</td></tr>' + monthly.map(br).join("") + '<tr class="group-row"><td colspan="10">홈 · 원정</td></tr>' + ha.map(br).join("") + '</tbody></table>';
+    }
+    html += '<p class="split-note">144경기 박스스코어를 월별·홈/원정으로 직접 합산했습니다.</p>';
+    return html;
+  }
+
   function renderPlayerSection(name) {
     if (!PLAYERS.length) return;
     if (!PLAYER_BY_NAME[name]) name = PLAYERS[0].name;
@@ -782,34 +1064,49 @@
     var p = PLAYER_BY_NAME[name];
     var sel = $("#playerSelect"); if (sel) sel.value = name;
     var prof = p.profile || {};
+    var pg = posGroupOf(p);
+    if (state._playerCalFor !== name) {
+      state._playerCalFor = name; state.playerCalSel = null; state.playerDetailOpen = false;
+      var apps0 = playerAppearances(name); var lastIso = Object.keys(apps0).sort().pop();
+      state.playerCalMonth = lastIso ? +lastIso.slice(5, 7) : 9;
+    }
+    var srcBadge = p.dataSource === "KBO 공식 기록실" ? '<span class="pm-src official">KBO 공식 기록</span>' : (p.inBox === false ? '<span class="pm-src boxsrc">2026 1군 출장 없음 · 공식 명단</span>' : '<span class="pm-src boxsrc">144경기 박스스코어 집계</span>');
     $("#playerMeta").innerHTML = '<span class="pm-name">' + esc(p.name) + '</span>' +
       '<span class="pm-no">No.' + esc(p.backNo) + '</span>' +
-      '<span class="pm-pos">' + esc(p.group + (p.pos && p.pos !== p.group ? " · " + p.pos : "")) + '</span>' +
+      '<span class="pm-pos">' + esc(pg + (p.pos && p.pos !== pg ? " · " + p.pos : "")) + '</span>' +
       '<span>' + esc(p.team || "두산 베어스") + '</span>' +
       (p.batsThrows ? '<span>· ' + esc(p.batsThrows) + '</span>' : '') +
       (prof["생년월일"] ? '<span>· ' + esc(prof["생년월일"]) + '</span>' : '') +
-      (prof["신장/체중"] ? '<span>· ' + esc(prof["신장/체중"]) + '</span>' : '');
+      (prof["신장/체중"] ? '<span>· ' + esc(prof["신장/체중"]) + '</span>' : '') + srcBadge;
     $("#playerSeasonLabel").textContent = "2026시즌 기록";
     $("#playerKpi").innerHTML = (p.kpi || []).map(function (k) {
       return '<div class="kpi-item"><div class="kpi-k">' + esc(k.k) + '</div><div class="kpi-v">' + esc(k.v) + '</div>' + (k.note ? '<div class="kpi-note">' + esc(k.note) + '</div>' : '') + '</div>';
     }).join("");
-    $("#recent5Wrap").innerHTML = recent5HTML(p);
-    $("#splitsWrap").innerHTML = splitsHTML(p);
+    var dt = $("#playerDetail"); if (dt) dt.hidden = !state.playerDetailOpen;
+    var tb = $("#playerDetailToggle");
+    if (tb) { tb.textContent = state.playerDetailOpen ? "자세히 보기 닫기 ▴" : "자세히 보기 ▾"; tb.setAttribute("aria-expanded", state.playerDetailOpen ? "true" : "false"); }
+    var isCore = p.dataSource === "KBO 공식 기록실";
+    $("#recent5Wrap").innerHTML = isCore ? recent5HTML(p) : boxRecent5HTML(p);
+    $("#splitsWrap").innerHTML = isCore ? splitsHTML(p) : boxSplitsHTML(p);
     $("#playerMore").innerHTML = (p.more || []).filter(function (m) { return m.v != null && m.v !== ""; }).map(function (m) {
       return '<div class="more-item"><span class="m-k">' + esc(m.k) + '</span><span class="m-v">' + esc(m.v) + '</span></div>';
     }).join("");
-    $("#careerWrap").innerHTML = careerHTML(p);
+    $("#careerWrap").innerHTML = isCore ? careerHTML(p) : '<p class="split-note">통산 기록은 KBO 공식 기록실 수록 선수(핵심 10명)만 제공합니다. 이 선수의 2026 시즌 전체 출장은 아래 출장 일지에서 볼 수 있어요.</p>';
     var warNote = p.war && p.war.value != null
       ? 'WAR ' + p.war.value.toFixed(2) + ' — ' + p.war.source
-      : 'WAR — (스포츠투아이 집계 미확인 · 참고: 야구나라 자체 산출 yWAR ' + (p.war && p.war.ywar != null ? p.war.ywar.toFixed(2) : "—") + ')';
-    $("#playerFootnote").innerHTML = '<b>출처</b> · KBO 공식 기록실 선수 페이지(' + esc(p.source.label) + '), 최근 5경기 투구수·승/세이브/홀드는 kbo-dashboard 박스스코어(KBO 기록 기반) 대조 · 수집일 2026-12-20 · ' + esc(warNote) + '. ' +
-      '<b>WAR 안내</b> — 스포츠투아이 WAR는 곽빈(6.16) 확인분만 표기했고, 다른 선수는 공식 집계가 확인되지 않아 ‘—’로 두었습니다(참고 yWAR는 야구나라가 자체 산출한 추정치로 공식 기록이 아님). ' +
-      '수록 선수는 두산 핵심 10명(투수 5·타자 5)이며, 나머지 선수와 스포츠투아이 WAR는 <code>scripts/sync_season.py</code>로 KBO 공식 기록을 일괄 동기화할 수 있게 설계했습니다.';
-    $("#playersBadge").textContent = "KBO 공식 기록 기반 · 수록 " + PLAYERS.length + "명";
+      : 'WAR — (공식 집계 미확인)';
+    $("#playerFootnote").innerHTML = isCore
+      ? '<b>출처</b> · KBO 공식 기록실 선수 페이지(' + esc(p.source.label) + '), 최근 5경기 투구수·승/세이브/홀드는 kbo-dashboard 박스스코어(KBO 기록 기반) 대조 · 수집일 2026-12-20 · ' + esc(warNote) + '. ' + (prof["생년월일"] ? '' : '')
+      : '<b>출처</b> · ' + esc(p.source.label) + (p.source.url ? ' (<a href="' + esc(p.source.url) + '" target="_blank" rel="noopener noreferrer">공식 홈페이지 →</a>)' : '') + ' · 2026-12-20 기준. 이 선수의 ERA·타율 등은 144경기 박스스코어 단순 합산이라 KBO 공식 기록(사사구·희생타 등 반영)과 소수점 차이가 있을 수 있습니다.';
+    $("#playersBadge").textContent = "전체 선수단 " + PLAYERS.length + "명 · 출전 " + PLAYERS.filter(function (x) { return x.inBox !== false; }).length + "명";
+    var $logCnt = $("#playerLogCount"); if ($logCnt) $logCnt.textContent = p.name + " · 2026 정규시즌 출장 " + Object.keys(playerAppearances(p.name)).length + "경기";
+    $("#playerGamesLog").innerHTML = playerGamesLogHTML(p);
+    renderPlayerCalendar(p);
   }
 
   function focusPlayer(name) {
     if (!PLAYER_BY_NAME[name]) return;
+    state.playerPos = "all"; renderPlayerPosChips(); renderPlayerSelect();
     renderPlayerSection(name);
     var sec = $("#players"); if (!sec) return;
     sec.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -820,38 +1117,97 @@
 
   function bindPlayerSection() {
     if (!PLAYERS.length) return;
-    renderPlayerSelect();
+    renderPlayerPosChips(); renderPlayerSelect();
     renderPlayerSection(state.playerName || PLAYERS[0].name);
-    $("#playerSelect").addEventListener("change", function () { renderPlayerSection(this.value); });
+    $("#playerSelect").addEventListener("change", function () { state.playerName = this.value; renderPlayerSection(this.value); });
     $("#playerYear").addEventListener("change", function () { toast("2027 시즌 기록은 시즌 시작 후 업데이트됩니다"); this.value = "2026"; });
+    var chips = $("#playerPosChips");
+    if (chips) chips.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-pos]"); if (!b) return;
+      state.playerPos = b.dataset.pos; renderPlayerPosChips(); renderPlayerSelect();
+      var list = playersByPos();
+      if (list.length && !list.some(function (p) { return p.name === state.playerName; })) { state.playerName = list[0].name; }
+      renderPlayerSection(state.playerName);
+    });
+    var tb = $("#playerDetailToggle");
+    if (tb) tb.addEventListener("click", function () {
+      state.playerDetailOpen = !state.playerDetailOpen;
+      var p = PLAYER_BY_NAME[state.playerName];
+      if (!p) return;
+      var dt = $("#playerDetail"); if (dt) dt.hidden = !state.playerDetailOpen;
+      tb.textContent = state.playerDetailOpen ? "자세히 보기 닫기 ▴" : "자세히 보기 ▾";
+      tb.setAttribute("aria-expanded", state.playerDetailOpen ? "true" : "false");
+    });
+    var pcPrev = $("#pcPrev"), pcNext = $("#pcNext");
+    if (pcPrev) pcPrev.addEventListener("click", function () { if (state.playerCalMonth > 1) { state.playerCalMonth--; state.playerCalSel = null; renderPlayerCalendar(PLAYER_BY_NAME[state.playerName]); } });
+    if (pcNext) pcNext.addEventListener("click", function () { if (state.playerCalMonth < 12) { state.playerCalMonth++; state.playerCalSel = null; renderPlayerCalendar(PLAYER_BY_NAME[state.playerName]); } });
+    var pcGrid = $("#playerCalGrid");
+    if (pcGrid) pcGrid.addEventListener("click", function (e) {
+      var c = e.target.closest(".pcal-cell[data-piso]"); if (!c) return;
+      var iso = c.dataset.piso; var p = PLAYER_BY_NAME[state.playerName]; if (!p) return;
+      var apps = playerAppearances(p.name);
+      if (!apps[iso]) { state.playerCalSel = null; renderPlayerCalendar(p); return; }
+      state.playerCalSel = iso; renderPlayerCalendar(p);
+    });
+    var shellEl = $("#playerShell");
+    if (shellEl) shellEl.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-open-game]"); if (!b) return;
+      openGame(b.dataset.openGame);
+    });
+    if (shellEl) shellEl.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var b = e.target.closest("tr[data-open-game]"); if (!b) return;
+      e.preventDefault(); openGame(b.dataset.openGame);
+    });
+    var ps = $("#playerSearchInput");
+    if (ps) ps.addEventListener("input", function () {
+      var q = this.value.trim(); var box = $("#playerQuickAnswer");
+      if (!box) return;
+      if (!q) { box.innerHTML = ""; return; }
+      var qa = oneLineAnswer(q);
+      box.innerHTML = qa ? quickAnswerCard(qa, q) : "";
+      var m = matchPlayers(q);
+      if (m.length) {
+        state.playerPos = "all"; renderPlayerPosChips(); renderPlayerSelect();
+        state.playerName = m[0].name; renderPlayerSection(m[0].name);
+      }
+    });
+    var pq = $("#playerQuickAnswer");
+    if (pq) pq.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-player]"); if (b) focusPlayer(b.dataset.player);
+    });
   }
 
   // ======================================================================
   // 뉴스 섹션
   // ======================================================================
   var NEWS_CAT_MAP = {};
-  DATA.newsCategories.forEach(function (c) { NEWS_CAT_MAP[c.id] = c; });
+  function rebuildNewsCatMap() { NEWS_CAT_MAP = {}; NEWS_CATS.forEach(function (c) { NEWS_CAT_MAP[c.id] = c; }); }
+  rebuildNewsCatMap();
 
   function renderNews() {
-    var cats = DATA.newsCategories;
-    var counts = { all: DATA.news.length };
-    DATA.news.forEach(function (n) { counts[n.cat] = (counts[n.cat] || 0) + 1; });
+    rebuildNewsCatMap();
+    var cats = NEWS_CATS;
+    var counts = { all: NEWS.length };
+    NEWS.forEach(function (n) { counts[n.cat] = (counts[n.cat] || 0) + 1; });
     $("#newsChips").innerHTML = cats.map(function (c) {
       var active = state.newsCat === c.id;
       return '<button type="button" role="tab" aria-selected="' + (active ? "true" : "false") + '" class="chip' + (active ? " is-active" : "") + '" data-cat="' + esc(c.id) + '">' + esc(c.emoji) + ' ' + esc(c.label) + '<span class="cnt">' + (counts[c.id] || 0) + '</span></button>';
     }).join("");
-    var list = DATA.news.filter(function (n) { return state.newsCat === "all" || n.cat === state.newsCat; });
+    var list = NEWS.filter(function (n) { return state.newsCat === "all" || n.cat === state.newsCat; });
     var newsGrid = $("#newsGrid");
     newsGrid.innerHTML = list.map(function (n) {
       var cat = NEWS_CAT_MAP[n.cat] || { emoji: "📰", label: n.cat };
       var d = n.date.split("-");
-      return '<article class="news-card">' +
+      return '<article class="news-card" data-date="' + esc(n.date) + '">' +
         '<div class="news-top"><span>' + esc(d[0] + "." + d[1] + "." + d[2]) + '</span><span class="news-cat c-' + esc(n.cat) + '">' + esc(cat.emoji) + ' ' + esc(cat.label) + '</span></div>' +
         '<h3 class="news-title">' + esc(n.title) + '</h3>' +
         '<p class="news-summary">' + esc(n.summary) + '</p>' +
         '<div class="news-foot"><span class="news-outlet">' + esc(n.outlet) + '</span><a class="news-link" href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer">기사 원문 보기 →</a></div>' +
         '</article>';
     }).join("");
+    var $yc = $("#newsYearInfo");
+    if ($yc) $yc.textContent = "2026년 " + NEWS.length + "건 · 최신순 · 연도별 누적(data/news-2026.json)";
     // 카테고리 전환으로 목록이 짧아져도 문서 높이가 줄어 스크롤이 위로 튀지 않도록 최대 높이를 유지한다.
     if (state.newsCat !== "all" && NEWS_GRID_MAX_H > 0) newsGrid.style.minHeight = NEWS_GRID_MAX_H + "px";
     else newsGrid.style.minHeight = "";
@@ -878,6 +1234,26 @@
       restoreScrollY(y);
       requestAnimationFrame(function () { restoreScrollY(y); });
     });
+  }
+
+  // ======================================================================
+  // v3: 국제전 섹션 (2026 WBC · 2026 아시안게임)
+  // ======================================================================
+  function renderInternational() {
+    var box = $("#intlCards"); if (!box) return;
+    var comps = (INTL_DOC.competitions || []).map(function (c) {
+      return '<div class="intl-comp-card"><div class="icc-top"><span class="intl-badge">🌏 ' + esc(c.name) + '</span><span>' + esc(c.team) + ' · 감독 ' + esc(c.manager) + '</span></div>' +
+        '<div class="icc-result">' + esc(c.result) + '</div><div class="icc-doosan"><b>두산 소속 참가 선수</b><ul>' + (c.doosan || []).map(function (d) { return '<li>' + esc(d) + '</li>'; }).join("") + '</ul></div>' +
+        '<div class="icc-foot"><a href="' + esc(c.source) + '" target="_blank" rel="noopener noreferrer">대회/기록 출처 →</a></div></div>';
+    }).join("");
+    var games = INTL_GAMES.slice().sort(function (a, b) { return a.iso < b.iso ? 1 : -1; }).map(function (g) {
+      var rc = g.result === "승" ? "win" : (g.result === "패" ? "loss" : "draw");
+      return '<article class="intl-game-card" data-iso="' + esc(g.iso) + '"><div class="igc-top"><span>' + esc(g.iso.slice(5).replace("-", ".")) + '</span><span class="intl-badge">' + esc(g.compName) + '</span><span>' + esc(g.round) + '</span></div>' +
+        '<div class="igc-score-row"><b class="igc-score">' + esc(g.score) + '</b><span class="res-badge ' + rc + '">' + esc(g.result) + '</span><span>vs ' + esc(g.opp) + '</span><span class="igc-venue">' + esc(g.venue) + '</span></div>' +
+        '<div class="igc-detail">' + esc(g.detail) + '</div><div class="igc-meta">두산: ' + esc(g.doosan) + ' · <a href="' + esc(g.source) + '" target="_blank" rel="noopener noreferrer">출처 →</a></div></article>';
+    }).join("");
+    box.innerHTML = '<div class="intl-comp-grid">' + comps + '</div><div class="intl-game-grid">' + games + '</div>';
+    var $cnt = $("#intlCountBadge"); if ($cnt) $cnt.textContent = "2026 · " + INTL_GAMES.length + "경기";
   }
 
   // ======================================================================
@@ -990,17 +1366,47 @@
   var lastFocus = null;
   function openGame(id) {
     var g = BY_ID[id]; if (!g) return;
-    state.openGameId = id; state.modalTab = "story"; state.boxMode = "bat";
+    state.openGameId = id; state.modalDayIso = null; state.modalTab = "story"; state.boxMode = "bat";
     lastFocus = document.activeElement;
     $("#modalBackdrop").hidden = false;
     document.body.style.overflow = "hidden";
     renderModalHead(g); renderModalTabs(g); renderModalBody(g); renderModalFoot(g);
     var c = $("#modalClose"); if (c) c.focus();
   }
+
+  // v3: 캘린더 날짜를 누르면 — 경기 있는 날은 경기 모달(추가 탭: 그날 소식·콘텐츠),
+  // 경기 없는 날은 같은 모달의 '데이 모드'로 그날 소식·콘텐츠·국제전을 전부 보여준다.
+  function openCalendarDay(iso) {
+    var c = CAL_MAP[iso];
+    if (c && c.gameId) { openGame(c.gameId); return; }
+    openDay(iso);
+  }
+  function openDay(iso) {
+    state.openGameId = null; state.modalDayIso = iso; state.modalTab = "day";
+    lastFocus = document.activeElement;
+    $("#modalBackdrop").hidden = false;
+    document.body.style.overflow = "hidden";
+    renderDayHead(iso);
+    $("#modalTabs").innerHTML = "";
+    $("#modalBody").innerHTML = dayHTML(iso);
+    $("#modalBody").scrollTop = 0;
+    $("#modalFoot").innerHTML = "";
+    var c = $("#modalClose"); if (c) c.focus();
+  }
+  function renderDayHead(iso) {
+    var cal = CAL_MAP[iso];
+    var ns = NEWS_BY_ISO[iso] || [], cts = CONTENT_BY_ISO[iso] || [], its = INTL_BY_ISO[iso] || [];
+    var gameTxt = cal ? ((cal.ha === "홈" ? "vs " : "@ ") + cal.oppFull + " · " + cal.result + (cal.result !== "취소" ? " " + cal.ds + ":" + cal.oppScore : "")) : "";
+    $("#modalHead").innerHTML =
+      '<div class="mh-top"><span>' + esc(isoDateLabel(iso)) + '</span><span>' + (cal ? (cal.ha === "홈" ? "홈 (잠실)" : "원정") : "비시즌·이벤트 데이") + '</span>' + (cal ? '<span class="mh-venue">' + esc(cal.venue) + '</span>' : '') + '</div>' +
+      '<div class="mh-main"><span class="mh-opp" style="font-size:20px;margin-left:0">' + (cal ? esc(gameTxt) : "📅 " + esc(isoDateLabel(iso))) + '</span></div>' +
+      '<div class="mh-title" id="modalTitle">그날의 베어스 로그</div>' +
+      '<div class="mh-deck">📰 소식·인터뷰 ' + ns.length + '건 · 🎬 BEARS TV 콘텐츠 ' + cts.length + '편 · 🌏 국제전 ' + its.length + '경기</div>';
+  }
   function closeGame() {
     $("#modalBackdrop").hidden = true;
     document.body.style.overflow = "";
-    state.openGameId = null;
+    state.openGameId = null; state.modalDayIso = null;
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
   }
 
@@ -1021,10 +1427,79 @@
       '<div class="mh-badges">' + badges + '</div>';
   }
 
+  function modalTabsFor(g) {
+    var tabs = MODAL_TABS.slice();
+    if (g && g.iso) {
+      var n = (NEWS_BY_ISO[g.iso] || []).length + (CONTENT_BY_ISO[g.iso] || []).length + (INTL_BY_ISO[g.iso] || []).length;
+      tabs.push({ id: "day", label: "📰 소식·콘텐츠" + (n ? " (" + n + ")" : "") });
+    }
+    return tabs;
+  }
   function renderModalTabs(g) {
-    $("#modalTabs").innerHTML = MODAL_TABS.map(function (t) {
+    $("#modalTabs").innerHTML = modalTabsFor(g).map(function (t) {
       return '<button type="button" role="tab" class="modal-tab" data-tab="' + t.id + '" aria-selected="' + (state.modalTab === t.id ? "true" : "false") + '">' + t.label + '</button>';
     }).join("");
+  }
+
+  // ── v3: 그날 소식·콘텐츠·국제전 카드 ───────────────────────────
+  function catOf(id) {
+    for (var i = 0; i < NEWS_CATS.length; i++) if (NEWS_CATS[i].id === id) return NEWS_CATS[i];
+    return { emoji: "📰", label: id };
+  }
+  function newsDayCardHTML(n) {
+    var cat = catOf(n.cat);
+    return '<article class="day-news-card"><div class="dnc-top"><span>' + esc(n.date.replace(/-/g, ".")) + '</span><span class="news-cat c-' + esc(n.cat) + '">' + esc(cat.emoji) + ' ' + esc(cat.label) + '</span><span class="news-outlet">' + esc(n.outlet) + '</span></div>' +
+      '<a class="dnc-title" href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer">' + esc(n.title) + '</a>' +
+      '<p class="news-summary">' + esc(n.summary) + '</p>' +
+      '<div class="dnc-foot"><a class="news-link" href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer">기사 원문 보기 →</a></div></article>';
+  }
+  function contentCardHTML(c) {
+    var yt = c.url || ("https://www.youtube.com/watch?v=" + encodeURIComponent(c.id));
+    var chapters = c.chapters || [];
+    var chHtml;
+    if (chapters.length) {
+      chHtml = '<div class="ch-block"><div class="ch-head">챕터 · 미리보기 <span class="ch-cnt">' + chapters.length + '개</span></div><div class="ch-list">' + chapters.map(function (ch) {
+        return '<a class="ch-item" href="' + esc(yt + "&t=" + ch.seconds + "s") + '" target="_blank" rel="noopener noreferrer" data-seconds="' + ch.seconds + '"><span class="ch-time">' + esc(ch.time) + '</span><span class="ch-label">' + esc(ch.label) + '</span></a>';
+      }).join("") + '</div></div>';
+    } else if (c.descSummary) {
+      chHtml = '<div class="ch-block"><div class="ch-head">설명 요약</div><p class="ch-summary">' + esc(c.descSummary) + '</p></div>';
+    } else {
+      chHtml = '<div class="ch-block"><p class="ch-none">등록된 챕터 정보 없음</p></div>';
+    }
+    var dur = c.duration ? (Math.floor(c.duration / 60) + ":" + pad2(c.duration % 60)) : "";
+    return '<article class="day-content-card" data-vid="' + esc(c.id) + '">' +
+      '<div class="dcc-top"><span class="dcc-label">' + esc(c.label) + '</span><span class="dcc-dur">🎬 BEARS TV' + (dur ? ' · ' + esc(dur) : '') + '</span></div>' +
+      '<a class="dcc-title" href="' + esc(yt) + '" target="_blank" rel="noopener noreferrer">' + esc(c.title) + '</a>' +
+      chHtml +
+      '<div class="dcc-foot"><a href="' + esc(yt) + '" target="_blank" rel="noopener noreferrer">▶ 유튜브에서 보기 →</a></div></article>';
+  }
+  function intlDayCardHTML(g) {
+    var rc = g.result === "승" ? "win" : (g.result === "패" ? "loss" : "draw");
+    return '<article class="day-intl-card"><div class="dic-top"><span class="intl-badge">🌏 ' + esc(g.compName) + '</span><span>' + esc(g.round) + '</span></div>' +
+      '<div class="dic-score"><b>' + esc(g.score) + '</b> <span class="res-badge ' + rc + '">' + esc(g.result) + '</span> vs ' + esc(g.opp) + '</div>' +
+      '<div class="dic-detail">' + esc(g.detail) + '</div>' +
+      '<div class="dic-meta">📍 ' + esc(g.venue) + ' · 두산: ' + esc(g.doosan) + ' · <a href="' + esc(g.source) + '" target="_blank" rel="noopener noreferrer">출처 →</a></div></article>';
+  }
+  function dayHTML(iso) {
+    var ns = NEWS_BY_ISO[iso] || [], cts = CONTENT_BY_ISO[iso] || [], its = INTL_BY_ISO[iso] || [];
+    var cal = CAL_MAP[iso];
+    var parts = [];
+    if (cal) parts.push("경기 " + (cal.ha === "홈" ? "홈 " : "원정 ") + "vs " + cal.opp + " (" + cal.result + (cal.result !== "취소" ? " " + cal.ds + ":" + cal.oppScore : "") + ")");
+    if (its.length) parts.push("국제전 " + its.length + "경기");
+    if (ns.length) parts.push("소식·인터뷰 " + ns.length + "건");
+    if (cts.length) parts.push("BEARS TV 콘텐츠 " + cts.length + "편");
+    var html = '<div class="day-summary"><b>' + esc(isoDateLabel(iso)) + '</b> · ' + esc(parts.length ? parts.join(" · ") : "수록된 소식·콘텐츠·경기가 없어요") + '</div>';
+    if (cal && cal.gameId) {
+      html = '<button type="button" class="btn btn-primary day-open-game" data-open-game="' + esc(cal.gameId) + '">그날 경기 상세 열기 (하이라이트·잠실직캠·박스스코어·MVP 투표) →</button>' + html;
+    }
+    if (!its.length && !ns.length && !cts.length) {
+      html += '<div class="box-empty">이 날짜에는 아직 수록된 기사·BEARS TV 콘텐츠·국제전이 없어요.' + (cal ? ' 경기 상세는 ‘📖 경기 이야기’ 탭에서 볼 수 있어요.' : '') + '</div>';
+      return html;
+    }
+    if (its.length) html += '<section class="day-sec"><h4 class="block-title">🌏 국제전 (' + its.length + ')</h4><div class="day-list">' + its.map(intlDayCardHTML).join("") + '</div></section>';
+    if (ns.length) html += '<section class="day-sec"><h4 class="block-title">📰 그날 소식·인터뷰 (' + ns.length + ')</h4><div class="day-list">' + ns.map(newsDayCardHTML).join("") + '</div></section>';
+    if (cts.length) html += '<section class="day-sec"><h4 class="block-title">🎬 BEARS TV 콘텐츠 (' + cts.length + ')</h4><div class="day-list">' + cts.map(contentCardHTML).join("") + '</div></section>';
+    return html;
   }
 
   function lineScoreHTML(g) {
@@ -1154,7 +1629,7 @@
     }).join("");
     return intro +
       '<div class="vote-groups">' + groups + '</div>' +
-      '<p class="vote-hint">현재 ' + (voted ? '<b>' + vc.total + '표</b> 집계 · 1위 ' + esc((vc.arr.slice().sort(function (a, b) { return b.votes - a.votes; })[0] || {}).name || "") + ' 👑' : '투표 전 집계 숨김') + ' · 로컬 데모(브라우저 저장, 데모 시드 포함)이며 배포 시 Cloudflare KV로 집계됩니다.</p>';
+      '<p class="vote-hint">현재 ' + (voted ? '<b>' + vc.total + '표</b> 집계 · 1위 ' + esc((vc.arr.slice().sort(function (a, b) { return b.votes - a.votes; })[0] || {}).name || "") + ' 👑' : '투표 전 집계 숨김 (0표에서 시작)') + ' · 로컬 데모(브라우저 저장)이며 배포 시 Cloudflare KV로 집계됩니다.</p>';
   }
 
   function renderModalBody(g) {
@@ -1163,6 +1638,7 @@
     if (state.modalTab === "story") body.innerHTML = storyHTML(g);
     else if (state.modalTab === "box") body.innerHTML = boxHTML(g);
     else if (state.modalTab === "video") body.innerHTML = videoHTML(g);
+    else if (state.modalTab === "day") body.innerHTML = dayHTML(g.iso);
     else body.innerHTML = voteHTML(g);
     $$("#modalTabs .modal-tab").forEach(function (t) { t.setAttribute("aria-selected", t.dataset.tab === state.modalTab ? "true" : "false"); });
   }
@@ -1174,7 +1650,7 @@
       return;
     }
     var rc = reactionCounts(g);
-    foot.innerHTML = '<div class="reaction-title"><span>공감 리액션 <span style="font-weight:600;color:var(--muted-2)">— 댓글 대신 7가지 마음으로 표현해요</span></span><span class="demo-note">로컬 데모 카운트(브라우저 저장 · 데모 시드 포함) · 배포 시 KV 연동</span></div>' +
+    foot.innerHTML = '<div class="reaction-title"><span>공감 리액션 <span style="font-weight:600;color:var(--muted-2)">— 댓글 대신 7가지 마음으로 표현해요</span></span><span class="demo-note">로컬 데모 카운트(브라우저 저장 · 0에서 시작) · 배포 시 KV 연동</span></div>' +
       '<div class="reaction-grid">' + rc.map(function (r) {
         return '<button type="button" class="react-btn' + (r.mine ? " is-mine" : "") + '" data-react="' + esc(r.def.id) + '" aria-pressed="' + (r.mine ? "true" : "false") + '">' +
           '<span class="emoji">' + esc(r.def.emoji) + '</span><span class="lbl">' + esc(r.def.label) + '</span><span class="num">' + r.count + '</span></button>';
@@ -1190,6 +1666,8 @@
       state.modalTab = t.dataset.tab; renderModalBody(g);
     });
     $("#modalBody").addEventListener("click", function (e) {
+      var og = e.target.closest("[data-open-game]");
+      if (og) { openGame(og.dataset.openGame); return; }
       var g = BY_ID[state.openGameId]; if (!g) return;
       var gt = e.target.closest("button[data-goto-tab]");
       if (gt) { state.modalTab = gt.dataset.gotoTab; renderModalBody(g); return; }
@@ -1939,13 +2417,14 @@
     renderTagGroups(); bindFilters(); renderGames();
     bindSearch();
     bindNews(); renderNews();
+    renderInternational();
     bindReport();
     bindModal();
     bindLogoEasterEgg();
     bindPassModal();
     bindChat();
     bindGlobalKeys();
-    // 뉴스 카테고리 수에 맞춰… (data.js load 시점 기준)
+    loadNews2026();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

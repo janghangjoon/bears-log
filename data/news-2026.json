@@ -1,0 +1,940 @@
+{
+ "year": 2026,
+ "updated": "2026-12-20",
+ "count": 89,
+ "note": "2026년 구단 소식·인터뷰 영구 누적 파일. 최신 날짜가 맨 위(최신순). 새 기사는 news 배열에 append.",
+ "categories": [
+  {
+   "id": "all",
+   "label": "전체",
+   "emoji": "🗂️"
+  },
+  {
+   "id": "contract",
+   "label": "계약·FA·외국인",
+   "emoji": "✍️"
+  },
+  {
+   "id": "manager",
+   "label": "감독·코치 인터뷰",
+   "emoji": "🎙️"
+  },
+  {
+   "id": "player",
+   "label": "선수 인터뷰",
+   "emoji": "💬"
+  },
+  {
+   "id": "record",
+   "label": "기록·수상",
+   "emoji": "🏆"
+  },
+  {
+   "id": "official",
+   "label": "구단 공식·국제대회",
+   "emoji": "📢"
+  },
+  {
+   "id": "event",
+   "label": "캠프·행사·연습경기",
+   "emoji": "🎪"
+  },
+  {
+   "id": "injury",
+   "label": "엔트리·부상",
+   "emoji": "🩹"
+  }
+ ],
+ "news": [
+  {
+   "date": "2026-12-19",
+   "cat": "contract",
+   "outlet": "OSEN",
+   "title": "'최종 단계라더니' 두산 외인 계약…\"비벤스-록클리어 막바지 협상\"",
+   "summary": "투수 스펜서 비벤스·타자 타일러 록클리어 모두 유력 후보, 메디컬 테스트 남음 — 구단 공식 발표 전.",
+   "url": "https://www.osen.co.kr/article/G1112925297",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-12-18",
+   "cat": "contract",
+   "outlet": "연합뉴스",
+   "title": "프로야구 두산, 프랜차이즈 스타 정수빈과 4년 최대 44억원 계약",
+   "summary": "계약금 20억·연봉 총액 12억·인센티브 12억. 구단 공식 발표, 원클럽맨으로 잔류.",
+   "url": "https://www.yna.co.kr/view/AKR20261218103200007",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-12-18",
+   "cat": "player",
+   "outlet": "마이데일리",
+   "title": "[오피셜] \"잔류만 생각했다\" 4년 최대 44억 정수빈, 친정팀 두산 남았다",
+   "summary": "재계약 소감과 구단의 \"'허슬'이라는 단어를 그라운드에서 맘껏 보여주길\"이라는 설명.",
+   "url": "https://www.mydaily.co.kr/page/view/2026121814181841915",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-12-15",
+   "cat": "contract",
+   "outlet": "마이데일리",
+   "title": "`답답` 팀 타율 `7위`→308억 구자욱·100억 홍창기 뺏긴 두산...현재 양의지 재계약뿐, `외인 타자` 록클리어 영입 임박→추가 움직임은?",
+   "summary": "구자욱(SSG 8년 308억)·홍창기(KIA 4년 100억)를 놓친 두산. 타일러 록클리어 영입이 가까워졌고 정수빈·박치국과 협상 중.",
+   "url": "https://mydaily.co.kr/page/view/2026121516414728300",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-12-11",
+   "cat": "contract",
+   "outlet": "조선비즈(OSEN)",
+   "title": "‘구자욱-홍창기 놓쳤지만’ 두산 거포 외인타자 영입 임박…‘최종 계약 조율 단계’",
+   "summary": "구단 관계자 \"타일러 록클리어 영입이 곧 마무리될 듯, 최종 조율 단계\" — 12/10 기준 보도. 외인 투수도 1선발급 물색.",
+   "url": "https://biz.chosun.com/sports/baseball/2026/12/11/GYYGMNLGGJSDAZJUGU2WMMJYMI/",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-12-08",
+   "cat": "record",
+   "outlet": "연합뉴스",
+   "title": "'슈퍼스타' 김도영 97％ 최고 득표율…곽빈 투수 부문·정수빈 페어플레이상",
+   "summary": "곽빈 337표 중 268표(79.5%)로 투수 골든글러브. 두산 국내 투수 골든글러브는 1982년 이후 44년 만, 정수빈은 페어플레이상.",
+   "url": "https://www.yna.co.kr/view/AKR20261208178800007",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-12-08",
+   "cat": "player",
+   "outlet": "KBO",
+   "title": "곽빈, 투수 골든글러브 수상 소감…\"국내 투수의 자부심 갖고 최선 다하겠다\"",
+   "summary": "정규시즌 27경기 11승 7패 평균자책점 2.24·197탈삼진. 곽빈의 골든글러브 수상 소감 전문.",
+   "url": "https://www.koreabaseball.com/MediaNews/News/KboPhoto/View.aspx?bdSe=560073",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-11-29",
+   "cat": "manager",
+   "outlet": "OSEN",
+   "title": "“프런트 너무 바쁜 거 같다” 감독 의미심장 발언 무엇? 두산 구자욱 200억설 진짜인가, 정수빈-박치국 운명은",
+   "summary": "곰들의 모임 당일 김원형 감독이 FA 영입·내부 FA 협상 상황에 대한 소식을 전했다. 정수빈·박치국 잔류를 바라는 선수단.",
+   "url": "https://www.osen.co.kr/article/G1112916289",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-11-28",
+   "cat": "manager",
+   "outlet": "연합뉴스",
+   "title": "김원형 두산 감독 \"중심 타선 견고해야…안정적인 수비도 중요\"",
+   "summary": "팀 ERA 1위(3.86)에도 득점 8위·홈런 9위. 2027시즌 과제로 중심 타선 폭발력·수비 안정(실책 103개)을 강조.",
+   "url": "https://www.yna.co.kr/view/AKR20261128042800007",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-11-28",
+   "cat": "official",
+   "outlet": "OSEN",
+   "title": "두산 '곰들의 모임' 성황…김정우 '2026 베어스 허슬 플레이어' 수상",
+   "summary": "잠실 마지막 팬 페스티벌 '곰들의 모임' 2만 1,626명. 두파민 매치 두산팀 3-2 승(이현승 끝내기), 김정우 베어스 허슬 플레이어 수상.",
+   "url": "https://www.osen.co.kr/article/G1112916471",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-11-24",
+   "cat": "contract",
+   "outlet": "연합뉴스",
+   "title": "두산, 좌완 수아레스와 100만달러에 계약…최고 구속 154㎞",
+   "summary": "계약금 12만5천·연봉 87만5천 달러. MLB 8시즌 151경기(선발 64경기) 좌완 호세 수아레스 공식 영입.",
+   "url": "https://www.yna.co.kr/view/AKR20261124084200007",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-11-24",
+   "cat": "manager",
+   "outlet": "머니투데이",
+   "title": "'벌써' 사령탑 의미심장 \"2027시즌 이미 시작했다\" 유례없는 29일 고강도 훈련 끝, FA 시장에 이제 올인하나",
+   "summary": "10월 28일부터 29일간의 미야자키 마무리캠프를 마치고 귀국. 류승민·안민겸 캠프 수훈선수, \"2027시즌은 이미 시작했다\".",
+   "url": "https://www.mt.co.kr/sports/2026/11/24/2026112415241351174",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-11-18",
+   "cat": "manager",
+   "outlet": "OSEN",
+   "title": "55억에 종신 두산 선언→감독은 왜 고민에 빠졌나…3년 연속 양의지 주장 선임? “본인이 힘들다고 하면 다른 선수로” [오!쎈 미야자키]",
+   "summary": "양의지의 2027시즌 주장 연임 여부를 두고 고민하는 김원형 감독. 다음 주장 후보군과 기준을 언급했다.",
+   "url": "https://www.osen.co.kr/article/G1112911580",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-11-17",
+   "cat": "contract",
+   "outlet": "연합뉴스",
+   "title": "‘FA 1호 계약’ 양의지, 두산 잔류…2년 최대 55억원(종합)",
+   "summary": "계약금 40억·연봉 총액 10억·인센티브 5억. FA 시장 열리자마자 1호 계약, 누적 290억·41세까지 현역 보장.",
+   "url": "https://www.yna.co.kr/view/AKR20261117055251007",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-11-17",
+   "cat": "manager",
+   "outlet": "OSEN",
+   "title": "\"구자욱 서 있다고 생각해봐\" 명품 과외…김원형 감독의 미야자키 투수 캠프",
+   "summary": "부임 1년 만에 팀 평균자책점 1위로 이끈 김원형 감독의 마무리캠프 투수 지도 현장.",
+   "url": "https://www.osen.co.kr/article/G1112911417",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-11-17",
+   "cat": "manager",
+   "outlet": "OSEN",
+   "title": "‘42억 포기→55억 계약’ 41살까지 두산맨 보장, 어떻게 가능했나…안도한 사령탑 “꼭 필요한 선수가 남아서 좋다” [오!쎈 미야자키]",
+   "summary": "미야자키 마무리캠프 현장에서 만난 김원형 감독이 양의지 잔류 후 내년 타선 구상과 중심 타자 필요성을 밝혔다.",
+   "url": "https://www.osen.co.kr/article/G1112911406",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-11-16",
+   "cat": "contract",
+   "outlet": "OSEN",
+   "title": "‘42억 포기 결단’ 양의지 왜 FA 신청했을까…의리 지킨 대체불가 포수→김원형 반색 “너무 중요한 선수, 내년 기대한다” [오!쎈 미야자키]",
+   "summary": "양의지가 2년 최대 42억 옵션을 포기하고 C등급 FA 권리를 행사. 사실상 두산 잔류를 위한 결단이라는 분석과 김원형 감독 반응.",
+   "url": "https://www.mt.co.kr/sports/2026/11/17/202611161527772065O",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-10-15",
+   "cat": "manager",
+   "outlet": "스포츠서울",
+   "title": "“여기서 끝내면 안 된다” 한 경기로 마감한 두산의 가을, 그래도 2027시즌 ‘희망’ 본 1년 [WC]",
+   "summary": "최민석(14승5패 ERA 3.20·규정이닝)과 박준순(.302 16홈런 61타점), 팀 ERA 1위 3.86. 2027시즌을 기약하는 시즌 결산.",
+   "url": "https://www.sportsseoul.com/news/read/1641591",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-10-14",
+   "cat": "manager",
+   "outlet": "연합뉴스",
+   "title": "김원형 두산 감독 \"시즌 내내 막혔던 공격…창피한 경기였다\"",
+   "summary": "와일드카드 결정전 1차전 1-4 패배로 1경기 탈락. 김원형 감독이 공격 침묵과 수비 디테일 부족을 자책했다.",
+   "url": "https://www.yna.co.kr/view/AKR20261014188300007",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-10-14",
+   "cat": "injury",
+   "outlet": "연합뉴스",
+   "title": "LG 뚫기에는 너무나 무기력했던 두산 방망이…수비까지 '완패'",
+   "summary": "와일드카드 결정전 1차전 1-4 패배. 박준순 부상 공백과 실책 2개, 4안타 빈공으로 가을야구가 끝났다.",
+   "url": "https://www.yna.co.kr/view/AKR20261014186800007",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-10-14",
+   "cat": "manager",
+   "outlet": "연합뉴스",
+   "title": "김원형 두산 감독 \"곽빈, 잘 던질 것…잭로그·최민석 대기\"",
+   "summary": "와일드카드 결정전을 앞두고 곽빈 선발에 이어 잭로그·최민석까지 총동원하겠다는 김원형 감독. \"우리는 내일이 없기 때문에\".",
+   "url": "https://www.yna.co.kr/view/AKR20261014164200007",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-10-14",
+   "cat": "player",
+   "outlet": "OSEN",
+   "title": "양의지 \"결정적 순간 득점 실패, 실력에서 졌다\"",
+   "summary": "주장 양의지가 와일드카드 탈락 후 전한 소회. 7회 우측 2루타 후 무릎 불편으로 교체됐다.",
+   "url": "https://www.osen.co.kr/article/G1112892937",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-10-14",
+   "cat": "manager",
+   "outlet": "KBO",
+   "title": "곽빈 투구 극찬한 김원형 감독 \"와일드카드는 끝나면 좀 허무하네요\" [스타 인터뷰]",
+   "summary": "곽빈은 6이닝 3피안타 10탈삼진 2실점 호투. 와일드카드 한 경기 최다 탈삼진 타이 기록을 세웠으나 타선 침묵으로 패전.",
+   "url": "https://koreabaseball.com/MediaNews/News/Interview/View.aspx?bdSe=62570",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-10-13",
+   "cat": "official",
+   "outlet": "연합뉴스",
+   "title": "프로야구 두산, 신인 김지우 5억원 계약…역대 우타 야수 최고액",
+   "summary": "2027 신인 드래프트 1라운드 김지우(서울고)와 계약금 5억 원. 역대 우타 야수 신인 최고액이자 야수 공동 1위.",
+   "url": "https://www.yna.co.kr/view/AKR20261013090000007",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-09-30",
+   "cat": "official",
+   "outlet": "연합뉴스",
+   "title": "'9회말 뒤집기' 두산, 2년 만에 가을야구 진출…NC·롯데 탈락",
+   "summary": "잠실 NC전에서 9회말 김민석 동점 2루타·강승호 끝내기 내야안타로 6-5 역전승. 69승63패5무로 최소 5위 확보, 포스트시즌 진출 확정.",
+   "url": "https://www.yna.co.kr/view/AKR20260930195900007",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-09-30",
+   "cat": "official",
+   "outlet": "KBO",
+   "title": "'김민석 동점타→강승호 끝내기' 두산, NC 연이틀 잡고 PS 확정",
+   "summary": "KBO 공식 경기 기사. 3-5로 뒤진 9회말 1사 만루에서 김민석 2타점 2루타, 강승호 끝내기 내야안타로 6-5 승리.",
+   "url": "https://www.koreabaseball.com/MediaNews/News/BreakingNews/View.aspx?bdSe=62461",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-09-27",
+   "cat": "official",
+   "outlet": "연합뉴스",
+   "title": "[아시안게임] 곽빈 역투에 '약속의 8회'…한국 야구, 일본 꺾고 5연속 金(종합)",
+   "summary": "도요하시 결승전 일본을 3-1로 꺾고 아시안게임 5연속 금메달. 곽빈 6⅓이닝 9탈삼진 1실점, 박준순 선발 2루수 출전.",
+   "url": "https://www.yna.co.kr/view/AKR20260927055051007",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-09-27",
+   "cat": "player",
+   "outlet": "뉴시스",
+   "title": "첫 태극마크에 맹활약…최민석·박준순·조형우, 韓 야구 미래 밝혔다[나고야AG]",
+   "summary": "첫 성인 대표팀에서 주전으로 자리 잡은 최민석(슈퍼라운드 7이닝 9K)·박준순(전 경기 안타)·조형우. 박준순은 대타 만루홈런도 쳤다.",
+   "url": "https://www.newsis.com/view/NISX20260927_0003804081",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-09-27",
+   "cat": "official",
+   "outlet": "KBO",
+   "title": "‘감격’ 한국야구 금메달 해냈다! AG 5연속 제패…김도영 8회 결승타",
+   "summary": "KBO 공식 보도: 곽빈 6⅓이닝 111구 9탈삼진 1실점, 8회 김도영·문보경 적시타로 3-1 승리. 2010년부터 5회 연속 금메달.",
+   "url": "https://koreabaseball.com/MediaNews/News/BreakingNews/View.aspx?bdSe=62434",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-09-26",
+   "cat": "player",
+   "outlet": "파이낸셜뉴스",
+   "title": "\"0-5 굴욕, 결승에서 갚는다\" 최민석 9K 쾌투 류지현호, 중국 9-1 완파… 日과 금메달 결정전 [나고야 AG]",
+   "summary": "아시안게임 슈퍼라운드 중국전에서 최민석이 7이닝 9탈삼진 1실점. 박준순은 4타수 3안타 1타점으로 결승행을 이끌었다.",
+   "url": "https://www.fnnews.com/news/202609262231139477",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-09-22",
+   "cat": "event",
+   "outlet": "마이데일리",
+   "title": "`새내기 곰돌이` 잠실구장 찾는다…김지우·설재민 등 29일 두산-NC전서 루키 베어스데이 행사 참가",
+   "summary": "9월 29일 잠실 NC전을 '루키 베어스데이'로 지정하고 2027 신인 지명 선수 11명이 팬들에게 첫인사를 건넨다.",
+   "url": "https://www.mydaily.co.kr/page/view/2026092216391034815",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-09-21",
+   "cat": "official",
+   "outlet": "엑스포츠뉴스",
+   "title": "'당신은 베어스 미래입니다' 두산, 서울고 김지우 '전체 2순위' 지명→3년 연속 1R 야수 선택…\"김동주 닮고파\"",
+   "summary": "2027 KBO 신인 드래프트에서 두산이 1라운드 전체 2순위로 서울고 내야수 김지우를 지명. 3년 연속 1라운드 야수 선택.",
+   "url": "https://www.xportsnews.com/article/2198120",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-08-30",
+   "cat": "player",
+   "outlet": "서울신문",
+   "title": "세기의 대결? 세기의 홈런 더 빛났다…최초 기록 안재석 “마음 비웠습니다”",
+   "summary": "곽빈과 안우진의 맞대결에서 안재석이 생애 첫 연타석 홈런 포함 4타수 3안타 4타점으로 7-2 승리를 이끌었다.",
+   "url": "https://www.seoul.co.kr/news/sport/baseball/2026/08/30/20260830500028",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-08-30",
+   "cat": "player",
+   "outlet": "일간스포츠",
+   "title": "[IS 스타] '8월 전승→다승 단독 선두' 최민석 \"다승왕보다 중요한 건...\"",
+   "summary": "키움전 6이닝 1실점으로 시즌 13승 다승 단독 선두. 8월 4경기 전승, 아시안게임에 집중하는 최민석 인터뷰.",
+   "url": "https://isplus.com/article/view/isp202608300091",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-08-26",
+   "cat": "player",
+   "outlet": "스포츠조선",
+   "title": "\"번쩍 들려다 멈칫한 오른손\"… 양의지 300호 역전 홈런 '세리머니'하다 만 이유 있었다",
+   "summary": "시즌 개인 성적 부진으로 마음의 짐이 컸다던 양의지의 300홈런 소감. \"이제야 큰 짐을 하나 덜어냈다\".",
+   "url": "https://www.sportschosun.com/baseball/2026-08-26/202608260100154540009889",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-08-26",
+   "cat": "player",
+   "outlet": "OSEN",
+   "title": "두산 최대 난제! ‘56억 계약 끝’ 이 선수 얼마 줘야하나, 홈런타자도 아닌데 홈런 새 역사 “개인 기록은 뒤로 하겠다”",
+   "summary": "정수빈이 KT전 시즌 7호 홈런으로 개인 한 시즌 최다 홈런(종전 6개)을 경신. 두 번째 FA를 앞둔 시즌의 팀중심 인터뷰.",
+   "url": "https://www.osen.co.kr/article/G1112863768",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-08-26",
+   "cat": "record",
+   "outlet": "마이데일리",
+   "title": "`39세 2개월 20일` 양의지, 300번째 아치→韓 포수 전설이 되다…\"39세라 다행이네요\" [MD수원]",
+   "summary": "KT전 6회 결승 솔로홈런으로 KBO 역대 17번째·포수 최고령 통산 300홈런. 5월 13일 2000경기, 5월 19일 2000안타에 이은 대기록.",
+   "url": "https://www.mydaily.co.kr/page/view/2026082523173160809",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-08-12",
+   "cat": "player",
+   "outlet": "MK스포츠",
+   "title": "“올라갈 수 있는 곳까지 올라가고파”…결승 스리런으로 두산 4연승 이끈 박준순의 당찬 한 마디",
+   "summary": "한화전 결승 스리런 후 “올 시즌 16개 홈런 중 손 맛이 가장 좋았다”는 박준순. 69경기 타율 .332 OPS .963.",
+   "url": "https://www.mksports.co.kr/news/interview/12124615",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-08-11",
+   "cat": "player",
+   "outlet": "스포츠조선",
+   "title": "강백호 김도영 이정후보다 빨랐다! '174.6㎞' 괴력 3점포 → 역대 최연소 '두자릿수 결승타' 달성 \"승부처엔 공이 더 잘 보여요\" [인터뷰]",
+   "summary": "한화전 7회 결승 3점홈런으로 시즌 16호포. 20세 29일 만에 단일 시즌 두 자릿수 결승타 역대 최연소 기록.",
+   "url": "https://www.sportschosun.com/baseball/2026-08-11/202608110100066530004144",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-07-10",
+   "cat": "manager",
+   "outlet": "스포티비뉴스",
+   "title": "\"화가 확 나, 걱정도 됐다\" 김원형 놀란 가슴 쓸어내렸다…마무리투수 올스타 제외 고려할 정도로",
+   "summary": "SSG전 타구에 오른발을 맞은 이영하의 상태를 전한 김원형 감독. 올스타전 출전과 생애 첫 베스트12 선정 소식.",
+   "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=827433",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-07-10",
+   "cat": "manager",
+   "outlet": "KBO",
+   "title": "9위 충격→감독 교체 승부수 통했다! 전반기 5강 진입, 김원형 매직 “선수들 똘똘 뭉친 결과” [스타 인터뷰]",
+   "summary": "SSG전 7-0 완승으로 5연속 위닝시리즈·전반기 5위(44승2무41패). 박준순·안재석·곽빈 등의 인터뷰를 담은 KBO 스타 인터뷰.",
+   "url": "https://www.koreabaseball.com/MediaNews/News/Interview/View.aspx?bdSe=61757",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-07-09",
+   "cat": "manager",
+   "outlet": "연합뉴스",
+   "title": "김원형 두산 감독 \"최민석, 곽빈에 자극…선발진이 전반기 소득\"",
+   "summary": "곽빈이 8승·전반기 탈삼진 1위(112개)로 반등하고 최민석도 다승·ERA 1위에 오르며 토종 원투펀치를 구축.",
+   "url": "https://www.yna.co.kr/view/AKR20260709176700007",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-07-08",
+   "cat": "manager",
+   "outlet": "파이낸셜뉴스",
+   "title": "필승조 총출동시킨 두산…김원형 감독 \"오늘 100% 비 온다고 했는데\"",
+   "summary": "SSG전에서 김택연·이용찬·김정우를 투입한 배경과 후반기 합류하는 새 외국인 타자 세베리노에 대한 기대.",
+   "url": "https://www.fnnews.com/news/202607081719201195",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-07-07",
+   "cat": "manager",
+   "outlet": "국민일보",
+   "title": "김원형 감독 “최민석, 곽빈급 활약…점수 매길 수 없는 전반기”",
+   "summary": "9승 2패 ERA 2.33으로 다승·ERA 1위를 달린 최민석. 아시안게임 차출 전까지 로테이션을 소화하겠다는 계획.",
+   "url": "https://www.kmib.co.kr/article/20260707500755",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-07-02",
+   "cat": "manager",
+   "outlet": "연합뉴스",
+   "title": "'세베리노 영입' 김원형 두산 감독 \"1루 고민 해결해주길\"",
+   "summary": "김원형 감독이 세베리노를 1루수·중심 타선으로 기대하며 김민석-박준순-세베리노 상위 타선 구상을 밝혔다.",
+   "url": "https://www.yna.co.kr/view/AKR20260702146300007",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-07-02",
+   "cat": "contract",
+   "outlet": "연합뉴스",
+   "title": "두산, 새 외국인 타자 '양손타자' 세베리노 영입",
+   "summary": "도미니카 출신 양타 내야수 유니오르 세베리노와 총액 20만 달러(이적료 10만 달러) 계약. 웨스 벤자민과는 총액 45만 달러 정식 계약.",
+   "url": "https://www.yna.co.kr/view/AKR20260702107700007",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-06-21",
+   "cat": "injury",
+   "outlet": "뉴스핌",
+   "title": "[핌in잠실] '투혼의 3루 도루' 두산 양의지, 큰 부상 피했다... \"당분간 지명타자\"",
+   "summary": "LG전 3루 도루 슬라이딩 중 왼손 엄지 부상. 큰 부상은 아니지만 4~5일 포수 수비가 어려워 지명타자 출전, 류현준 콜업·손아섭 말소.",
+   "url": "https://newspim.com/news/view/20260621000145",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-06-16",
+   "cat": "manager",
+   "outlet": "스포츠조선",
+   "title": "김택연이 건강히 돌아왔지만, 마무리는 이영하다...서운할텐데 감독은 \"팀이 우선이다\"",
+   "summary": "복귀한 김택연을 8회로 돌리고 이영하 마무리 체제를 유지하는 김원형 감독. \"택연이가 서운할 수 있지만 팀이 우선\".",
+   "url": "https://www.sportschosun.com/baseball/2026-06-16/202606170100110810007150",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-06-15",
+   "cat": "manager",
+   "outlet": "스포츠동아",
+   "title": "투타 밸런스 일품…확 달라진 ‘6월 승률 1위’ 두산의 질주에 주목하라",
+   "summary": "6월 8승1무3패 승률 .727로 5위 등극. 팀 ERA 1위(2.67)·타율 3위(.291)의 투타 밸런스와 박찬호·조수행 활약.",
+   "url": "https://sports.donga.com/sports/article/all/20260615/134113515/1",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-06-11",
+   "cat": "official",
+   "outlet": "스포츠한국",
+   "title": "박준순-최민석 AG 발탁은 예상했는데… 충격적인 김택연 대표팀 탈락",
+   "summary": "2026 아이치·나고야 아시안게임 야구대표팀 24인 발표. 두산은 박준순·최민석, 와일드카드로 곽빈이 승선했다.",
+   "url": "https://sports.hankooki.com/news/articleView.html?idxno=6934336",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-06-10",
+   "cat": "official",
+   "outlet": "연합뉴스",
+   "title": "두산 김택연, 46일 만에 1군 복귀…LG 새 외국인 리오스도 첫선",
+   "summary": "4월 25일 어깨 염증으로 이탈했던 김택연이 46일 만에 1군에 등록됐다. 최주형은 말소.",
+   "url": "https://www.yna.co.kr/view/AKR20260610160000007",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-06-09",
+   "cat": "manager",
+   "outlet": "머니투데이(OSEN)",
+   "title": "두산 특급 영건 김택연, 드디어 돌아온다…\"내일(10일) 1군 등록, 마무리는 이영하 잘 하고 있다\" [오!쎈 부산]",
+   "summary": "퓨처스 2경기로 최종 점검을 마친 김택연이 6월 10일 1군 등록. 당분간 마무리는 이영하 체제 유지.",
+   "url": "https://www.mt.co.kr/sports/2026/06/09/202606091735778592O",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-06-07",
+   "cat": "manager",
+   "outlet": "스포츠동아",
+   "title": "두산 수호신 김택연, 2군경기 등판으로 복귀 시동 “한 번 더 실전 치르고 괜찮으면 사직 원정 합류” [SD 잠실 브리핑]",
+   "summary": "이천 NC 퓨처스전 1이닝 1실점 13구. 김원형 감독이 한 차례 더 2군 등판 후 사직 원정 합류를 예고했다.",
+   "url": "https://sports.donga.com/sports/article/all/20260607/134063462/1",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-06-05",
+   "cat": "manager",
+   "outlet": "머니투데이",
+   "title": "'드디어' 전격 4번 타자 복귀! 사령탑 \"충분히 올라올 거라 봤다\" 기대감 커진다 [잠실 현장]",
+   "summary": "양의지가 키움전 4번 지명타자로 복귀. 부진 뒤 최근 10경기 타율 .310 상승세를 짚은 김원형 감독.",
+   "url": "https://www.mt.co.kr/sports/2026/06/05/2026060516341364408",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-06-03",
+   "cat": "injury",
+   "outlet": "스포츠조선",
+   "title": "‘아! 한 끗 차’ 한화-두산 연장 혈전 끝 무승부…곽빈 손가락 부상, 대체 선발 박신지",
+   "summary": "곽빈 손가락 부상으로 6월 3일 한화전에 대체 선발 박신지가 등판해 3이닝 1실점, 경기는 연장 11회 3-3 무승부.",
+   "url": "https://www.sportschosun.com/baseball/2026-06-03/202606030100020880001144",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-05-26",
+   "cat": "manager",
+   "outlet": "스포츠조선",
+   "title": "\"부상자가 너무 많네\" 양의지 → 김택연 → 박준순 → 플렉센…김원형 감독의 한숨 가득 '출석체크' [잠실포커스]",
+   "summary": "양의지 왼발목 불편·김택연 재활·박준순 허벅지·플렉센 어깨. 5월을 보낸 김원형 감독의 부상자 현황 브리핑.",
+   "url": "https://www.sportschosun.com/baseball/2026-05-26/202605260100156350010511",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-05-19",
+   "cat": "manager",
+   "outlet": "연합뉴스",
+   "title": "두산 플렉센, 7월 이후 복귀…김택연은 다음 주 불펜 투구",
+   "summary": "플렉센은 오른쪽 어깨 견갑하근 부분 손상으로 6월 중 1군 복귀가 어렵고, 김택연은 다음 주 불펜 투구 후 6월 초 복귀 목표.",
+   "url": "https://www.yna.co.kr/view/AKR20260519145100007",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-05-17",
+   "cat": "manager",
+   "outlet": "일간스포츠",
+   "title": "[IS 잠실] 다시 공 잡은 김택연...김원형 감독 \"빠르면 5월 말 복귀\"",
+   "summary": "어깨 부상(극상근 염좌)으로 이탈한 김택연이 재활을 마치고 공을 잡았다. 복귀 전 퓨처스리그 실전 등판 계획.",
+   "url": "https://isplus.com/article/view/isp202605170043",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-05-16",
+   "cat": "injury",
+   "outlet": "엑스포츠뉴스",
+   "title": "이병헌은 이상 무, 그런데 두산 초대형 악재 발생→1R 야수 햄스트링 부상 \"2주 뒤 재검진\" [잠실 현장]",
+   "summary": "이병헌이 레이예스 강습 타구에 머리를 맞았으나 CT 정상. 박준순은 햄스트링 손상으로 이탈하며 팀 타율·홈런 1위 공백.",
+   "url": "https://www.xportsnews.com/article/2149794",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-05-16",
+   "cat": "injury",
+   "outlet": "OSEN",
+   "title": "'3연패' 두산에 무슨 일이, 박준순이 사라졌다→1군 말소…손아섭-카메론-양의지 클린업 [오!쎈 잠실]",
+   "summary": "박준순이 우측 허벅지 전면부 근육 부분 손상으로 1군 말소. 2주 뒤 기술훈련 예정.",
+   "url": "https://www.osen.co.kr/article/G1112802746",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-05-09",
+   "cat": "injury",
+   "outlet": "머니투데이",
+   "title": "'이럴수가' 대퇴근 부상 발생 '또 전열 이탈'→설상가상 KBO 레전드 포수까지 결장 예고, 왜? [잠실 현장]",
+   "summary": "안재석이 좌측 대퇴근 미세 손상으로 1군 엔트리에서 말소. 강승호가 콜업되고 양의지는 선발에서 빠졌다.",
+   "url": "https://www.mt.co.kr/sports/2026/05/09/2026050914594155373",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-05-09",
+   "cat": "manager",
+   "outlet": "머니투데이(OSEN)",
+   "title": "“천하의 양의지도 쫓기니까 자기 모습 안나와” 양의지, 4G 연속 무안타→선발 라인업 제외 [오!쎈 잠실]",
+   "summary": "시즌 첫 선발 제외. 김원형 감독이 양의지에게 휴식을 준 이유와 당시 타율 .205 기록을 설명했다.",
+   "url": "https://www.mt.co.kr/sports/2026/05/09/202605091458773513O",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-04-23",
+   "cat": "player",
+   "outlet": "스포티비뉴스",
+   "title": "\"경기를 30분 늦게 한다고?\" 날벼락 맞은 곽빈, 어떻게 156km 예술로 던졌나",
+   "summary": "우천으로 30분 지연된 사직 롯데전에서 6이닝 7탈삼진 1실점 첫 승. 최고 156㎞, 평균 152㎞ 직구를 던진 곽빈 인터뷰.",
+   "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=812334",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-04-22",
+   "cat": "manager",
+   "outlet": "OSEN",
+   "title": "'중위권 도약 준비!' 두산 토종 에이스의 완벽투...김원형 감독, \"곽빈 첫 승 축하한다\" [오!쎈 부산]",
+   "summary": "사직 롯데전 9-1 완승으로 시즌 첫 4연승. 곽빈 6이닝 7탈삼진 1실점으로 시즌 첫 승, 정수빈·양의지 3타점 활약.",
+   "url": "https://www.osen.co.kr/article/G1112787055",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-04-17",
+   "cat": "player",
+   "outlet": "스포츠조선",
+   "title": "'4경기째 0승' 역전타 허용 → 눈물 울컥한 158㎞ 국대투수…간절함을 아는자, 그래서 에이스다 [SC피플]",
+   "summary": "SSG전 7이닝 2실점으로 시즌 2패. 마운드를 내려오며 눈가가 붉어진 곽빈의 간절함을 조명한 기사.",
+   "url": "https://www.sportschosun.com/baseball/2026-04-17/202604170100115140007367",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-04-17",
+   "cat": "manager",
+   "outlet": "동아일보",
+   "title": "7회까지 구속 156㎞ 찍는 곽빈…김원형 감독 “10년 뒤가 궁금해”",
+   "summary": "SSG전 7이닝 10탈삼진 2실점. 김원형 감독이 “잘 던졌는데 이겼어야지”라며 아쉬움 속에도 곽빈의 스태미나를 극찬했다.",
+   "url": "https://www.donga.com/news/Sports/article/all/20260417/133761043/1",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-04-14",
+   "cat": "player",
+   "outlet": "머니투데이(OSEN)",
+   "title": "156km 쾅! KKKKKKKKK에도 무승 충격…“형 미안해요” 동생들 사과→“괜찮다, 팀만 이기면 된다” [오!쎈 인터뷰]",
+   "summary": "KT전 6이닝 9탈삼진 무실점에도 불펜 난조로 승리 불발. 후배들을 다독인 곽빈의 인터뷰.",
+   "url": "https://www.mt.co.kr/sports/2026/04/14/202604140730778457O",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-04-11",
+   "cat": "player",
+   "outlet": "스포츠월드",
+   "title": "[SW포커스] “내 것으로 만들어야” 148㎞ 커터까지… 곽빈은 진화 중",
+   "summary": "좌타자 대응을 위해 새로 장착한 커터와 구종 분석. 곽빈이 스스로 밝힌 구위 반등의 배경.",
+   "url": "https://www.sportsworldi.com/newsView/20260411501457",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-04-10",
+   "cat": "manager",
+   "outlet": "OSEN",
+   "title": "157km 던지면 뭐하나, 볼볼볼볼→ERA 7.27…감독과 약속했다 “다음 경기, 정말 후회 없이 던질게요”",
+   "summary": "개막 2경기 부진 뒤 KT전을 앞둔 곽빈. 김원형 감독이 공개한 불펜피칭 대화와 신뢰.",
+   "url": "https://www.osen.co.kr/article/G1112778389",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-04-10",
+   "cat": "player",
+   "outlet": "파이낸셜뉴스",
+   "title": "'3회까지 노히트' 두산 곽빈, 부활 예고하는 호투…KT전 6이닝 9K 무실점",
+   "summary": "수원 KT전 6이닝 1피안타 4사사구 9탈삼진 무실점 102구. 4회 2사까지 노히트 행진으로 반등을 알렸다.",
+   "url": "https://www.fnnews.com/news/202604102038042647",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-03-28",
+   "cat": "event",
+   "outlet": "스포츠조선",
+   "title": "'두산 4실책 자멸' NC 개막전 완승! 구창모 완벽투→박건우 스리런[창원 리뷰]",
+   "summary": "창원 개막전에서 두산이 실책 4개와 함께 0-6 완패. 카메론은 4회 2루타 후 햄스트링 통증으로 교체됐다.",
+   "url": "https://www.sportschosun.com/baseball/2026-03-28/202603280100192660013354",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-03-26",
+   "cat": "official",
+   "outlet": "연합뉴스",
+   "title": "프로야구 개막전 선발 구창모만 국내 투수…9명은 외국인",
+   "summary": "3월 28일 창원NC파크 두산-NC 개막전 선발은 플렉센과 구창모. 두산은 6년 만에 돌아온 플렉센을 개막 선발로 낙점.",
+   "url": "https://www.yna.co.kr/view/AKR20260326077600007",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-03-16",
+   "cat": "manager",
+   "outlet": "엑스포츠뉴스",
+   "title": "곽빈 서울 잔류+김택연 부산 합류, 귀국한 '국대 베어스' 개막 준비 돌입→\"시범경기 던진다\"",
+   "summary": "WBC 일정을 마친 곽빈·김택연이 귀국. 김원형 감독은 남은 시범경기에서 두 투수의 등판을 예고했다.",
+   "url": "https://www.xportsnews.com/article/2123648",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-03-14",
+   "cat": "official",
+   "outlet": "연합뉴스",
+   "title": "[WBC] 세계 벽은 높았다…한국 야구, 도미니카共에 7회 콜드게임 패(종합)",
+   "summary": "마이애미 8강전에서 도미니카공화국에 0-10 콜드게임 패. 두산 곽빈은 3회 두 번째 투수로 등판해 3연속 볼넷으로 2실점.",
+   "url": "https://www.yna.co.kr/view/AKR20260314025651007",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-03-11",
+   "cat": "official",
+   "outlet": "KBO",
+   "title": "2026 KBO 리그의 출발선, KBO 시범경기 3월 12일(목) 개막",
+   "summary": "이천(키움-두산) 등 5개 구장에서 시범경기 개막. 연장전·더블헤더 없이 24일까지 팀당 12경기.",
+   "url": "https://www.koreabaseball.com/MediaNews/Notice/View.aspx?bdSe=11854",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-03-10",
+   "cat": "official",
+   "outlet": "연합뉴스",
+   "title": "WBC 열기 속에 KBO리그 시범경기 12일 개막…팀당 12경기",
+   "summary": "3월 12일 이천 키움-두산전을 시작으로 24일까지 시범경기 개최. WBC 8강 진출 뒤 KBO 시즌 준비 돌입.",
+   "url": "https://www.yna.co.kr/view/AKR20260310030500007",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-03-09",
+   "cat": "player",
+   "outlet": "스포츠조선",
+   "title": "한국 전세기 탑승 날릴 뻔한 치명적 실투, 김택연과 두산 죽다 살아났다",
+   "summary": "호주전 8회 김택연이 동점 허용성 적시타를 맞았으나 한국이 9회 극적 추가점으로 7-2 승리, 8강행. 김택연의 부활을 응원하는 시각.",
+   "url": "https://www.sportschosun.com/baseball/2026-03-09/202603100100063660004540",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-03-08",
+   "cat": "official",
+   "outlet": "연합뉴스",
+   "title": "[WBC] 한국, 대만에 재역전패…김도영 3타점에도 8강행 불투명(종합)",
+   "summary": "도쿄돔 C조 대만전 연장 10회 4-5 패. 두산 곽빈은 6회 구원 등판해 피홈런 포함 1실점.",
+   "url": "https://www.yna.co.kr/view/AKR20260308035300007",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-03-03",
+   "cat": "event",
+   "outlet": "OSEN",
+   "title": "'와' 두산 화력 미쳤다! 日 독립팀 15-0 완파 '연습경기 첫 승' [오!쎈 미야자키]",
+   "summary": "미야자키 선샤인즈와의 연습경기에서 15-0 대승. 플렉센 3이닝 무실점 3탈삼진, 양의지 2타점 2루타.",
+   "url": "https://www.osen.co.kr/article/G1112753526",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-02-26",
+   "cat": "event",
+   "outlet": "스포티비뉴스",
+   "title": "레이예스+김민성 홈런 쾅쾅! 롯데-두산전 노게임 됐지만, 실전 감각 체크했다 [미야자키 게임노트]",
+   "summary": "미야자키 구춘대회 롯데전이 우천으로 3회 노게임. 이영하 선발 등판, 강승호 2타점 적시타 등 실전 점검.",
+   "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=800687",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-02-23",
+   "cat": "event",
+   "outlet": "연합뉴스",
+   "title": "프로야구 두산, 스프링캠프 연습경기 현지 생중계",
+   "summary": "미야자키 구춘 대회 3경기와 연습경기 3경기를 구단 공식 유튜브 'BEARS TV'로 생중계. 강성철 캐스터·김재호 해설위원.",
+   "url": "https://www.yna.co.kr/view/AKR20260223093400007",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-02-06",
+   "cat": "player",
+   "outlet": "연합뉴스",
+   "title": "WBC 대표팀 발탁 두산 곽빈 \"대한민국 위해 후회 없이 던지겠다\"",
+   "summary": "2026 WBC 최종 30인 명단에 두산에서는 곽빈이 유일하게 선발. 사이판·시드니에서 네 차례 불펜피칭으로 몸을 끌어올렸다.",
+   "url": "https://www.yna.co.kr/view/AKR20260206156200007",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-02-06",
+   "cat": "official",
+   "outlet": "스포츠경향",
+   "title": "WBC 대표팀 최종 명단 발표···문동주·김택연 제외, 한국계 선수 4명 선발",
+   "summary": "KBO가 2026 WBC 최종 30인 명단을 확정 발표. 두산 김택연은 최종 명단에서 제외됐다.",
+   "url": "https://sports.khan.co.kr/article/202602060947003",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-01-23",
+   "cat": "manager",
+   "outlet": "뉴시스",
+   "title": "두산 김원형 감독 \"우승 목표 변함 없어…이영하 선발로 제 몫 해줘야\"",
+   "summary": "호주 시드니 1차 캠프 출국 전 인터뷰. 우승 목표, 강도 높은 스프링캠프 계획, 이영하 선발 기용 구상을 밝혔다.",
+   "url": "https://www.newsis.com/view/NISX20260123_0003488360",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-01-23",
+   "cat": "manager",
+   "outlet": "머니투데이",
+   "title": "\"부상 때문에 몸 아낀다는 생각 버렸으면\" 두산 스프링캠프 '심상치 않다' 김원형 감독, 지옥 훈련 예고",
+   "summary": "투수 4일 턴 두 번·3일 턴 훈련, 야간 타격·수비 훈련까지. 곽빈·김택연( WBC 소집)과 윤준호도 캠프 명단에 합류.",
+   "url": "https://www.mt.co.kr/sports/2026/01/23/2026012316374124202",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-01-19",
+   "cat": "player",
+   "outlet": "엑스포츠뉴스",
+   "title": "정수빈 \"CF 가치 인정 기뻐, 인생 마지막 FA 남달라\" [인천공항 인터뷰]",
+   "summary": "두 번째 FA 시즌을 앞둔 정수빈 인터뷰. 박해민의 65억 잔류 계약에 자극받았다며 3루타·구단 통산 기록 목표를 밝혔다.",
+   "url": "https://www.xportsnews.com/article/2102027",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-01-19",
+   "cat": "manager",
+   "outlet": "스포츠서울",
+   "title": "“0부터 시작한다” 반전 꿈꾸는 두산, 새 판 짜기 돌입…스프링캠프 ‘지옥 경쟁’ 예고",
+   "summary": "김원형 감독이 예고한 내야·외야 무한 경쟁. 박찬호는 주전 유격수, 김재환이 빠진 외야는 경쟁 체제.",
+   "url": "https://www.sportsseoul.com/news/read/1579470",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-01-18",
+   "cat": "player",
+   "outlet": "스포츠조선",
+   "title": "짐보다 무거운 책임감...결의에 찬 주장 양의지, 표정으로 말하다",
+   "summary": "호주 스프링캠프 선발대 출국 현장. 주장 양의지를 비롯해 양석환·정수빈·김인태 등 8명이 가장 먼저 공항에 섰다.",
+   "url": "https://www.sportschosun.com/baseball/2026-01-18/202601180100104050014263",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-01-15",
+   "cat": "player",
+   "outlet": "연합뉴스",
+   "title": "두산 이적 박찬호 \"아직 실감 안 나…공격 생산성 더 높이겠다\"",
+   "summary": "창단 기념식 참석 후 취재진과 만난 박찬호. 4년 최대 80억, 유격수 이적 후 첫 각오와 오키나와 미니 캠프 뒷이야기.",
+   "url": "https://www.yna.co.kr/view/AKR20260115108700007",
+   "verified": true,
+   "httpStatus": 200
+  }
+ ]
+}
