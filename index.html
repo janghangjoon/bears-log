@@ -23,12 +23,17 @@
       </button>
       <nav class="top-nav" aria-label="주요 섹션">
         <a href="#calendar">캘린더</a>
+        <a href="#analysis">전적·징크스</a>
         <a href="#filters">태그 필터</a>
         <a href="#games">수록 경기</a>
         <a href="#players">선수 기록</a>
         <a href="#news">구단 소식</a>
         <a href="#report">제보</a>
       </nav>
+      <label class="season-select-wrap" aria-label="시즌 연도 선택">
+        <span class="season-select-label">시즌</span>
+        <select id="seasonSelect" title="시즌 연도 선택"></select>
+      </label>
     </div>
   </header>
 
@@ -48,6 +53,12 @@
           <img src="assets/mascot.svg" alt="" width="230" height="251">
         </div>
       </div>
+    </section>
+
+    <!-- ON THIS DAY (v4) -->
+    <section class="section otd-section" id="onthisday" aria-labelledby="otdTitle">
+      <h2 id="otdTitle" class="sr-only">과거 오늘의 베어스</h2>
+      <div class="otd-card" id="otdCard"></div>
     </section>
 
     <!-- SEARCH -->
@@ -106,6 +117,43 @@
       </div>
     </section>
 
+    <!-- ANALYSIS (v4): 상대 전적 · 월별 흐름 · 요일/구장 징크스 · 시리즈 스코어 -->
+    <section class="section analysis-section" id="analysis" aria-labelledby="analysisTitle">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">HEAD-TO-HEAD · MONTHLY FLOW · JINX · SERIES</p>
+          <h2 id="analysisTitle">🏟️ 상대 전적 · 월별 흐름 · 징크스</h2>
+          <p class="section-sub">2026 정규시즌 144경기 기록을 자동 집계했습니다(추가 수집 0). <b>팀 이름을 누르면</b> 그 상대와의 경기만 ‘수록 경기’에 필터되고 자동으로 펼쳐져요. 모든 수치는 아래 캘린더·수록 경기와 같은 원천 데이터에서 계산합니다.</p>
+        </div>
+        <button type="button" class="btn btn-toggle" data-action="random-game" id="randomGameBtn">🎲 랜덤 명경기 뽑기</button>
+      </div>
+      <div class="analysis-grid two">
+        <div class="analysis-card h2h-card">
+          <h3>🆚 두산 기준 9개 구단 상대 전적</h3>
+          <div class="table-wrap" id="h2hTableWrap"></div>
+          <p class="analysis-foot" id="h2hFoot"></p>
+        </div>
+        <div class="analysis-card month-card">
+          <h3>📈 월별 성적 흐름 <span class="sub">승/패/무 막대 + 승률 선</span></h3>
+          <div id="monthChart"></div>
+        </div>
+      </div>
+      <div class="analysis-grid two">
+        <div class="analysis-card">
+          <h3>📅 요일별 징크스 <span class="sub">화~일</span></h3>
+          <div id="dowJinx" class="jinx-grid"></div>
+        </div>
+        <div class="analysis-card">
+          <h3>🏟️ 구장별 징크스 <span class="sub">9개 구장</span></h3>
+          <div id="venueJinx" class="jinx-grid"></div>
+        </div>
+      </div>
+      <div class="analysis-card series-card">
+        <h3>🆚 시리즈 스코어 요약 <span class="sub">2·3연전 단위 · 접어서 보기</span></h3>
+        <div id="seriesList" class="series-list"></div>
+      </div>
+    </section>
+
     <!-- TAG FILTERS -->
     <section class="section filter-section" id="filters" aria-labelledby="filtersTitle">
       <div class="section-head">
@@ -123,6 +171,7 @@
         <div class="filter-actions">
           <button type="button" class="btn btn-toggle" id="modeToggle" aria-pressed="true">조건: 모두 포함 (AND)</button>
           <button type="button" class="btn btn-ghost" id="filterReset">초기화</button>
+          <button type="button" class="btn btn-ghost tag-guide-btn" id="tagGuideBtn" aria-haspopup="dialog">? 태그 기준 보기</button>
         </div>
       </div>
       <div id="tagGroups" class="tag-groups"></div>
@@ -137,6 +186,15 @@
           <p class="section-sub">실제 확인된 보도·KBO 기록·공식 영상으로만 정리했습니다. 카드를 누르면 경기 이야기·박스스코어·영상·우리 MVP 투표가 열립니다. <b>기본은 접혀 있고</b>, 위 검색창에 검색어를 입력하거나 태그 필터를 고르면 자동으로 펼쳐집니다.</p>
         </div>
         <button type="button" class="btn btn-toggle games-toggle" id="gamesToggle" aria-expanded="false" aria-controls="gamesCollapse">수록 경기 145건 펼치기 ▾</button>
+      </div>
+      <div class="fan-toolbar" id="fanToolbar" aria-label="팬 인터랙션">
+        <div class="induction-badge" id="inductionBadge" aria-live="polite"></div>
+        <div class="fan-toolbar-actions">
+          <button type="button" class="btn btn-ghost" id="inductionBackup">⬇️ 직관 기록 백업(JSON)</button>
+          <button type="button" class="btn btn-ghost" id="inductionRestoreBtn">⬆️ 복원(JSON 불러오기)</button>
+          <input type="file" id="inductionRestoreFile" accept="application/json,.json" hidden>
+          <button type="button" class="btn btn-toggle" data-action="random-game" id="randomGameBtn2">🎲 랜덤 명경기 뽑기</button>
+        </div>
       </div>
       <div id="gamesCollapse" hidden>
         <div class="game-grid" id="gameGrid"></div>
@@ -186,6 +244,8 @@
           <div class="stat-scroll" id="recent5Wrap"></div>
           <div class="player-block-head"><h3>기간별 성적</h3><span class="pbl-right">2026시즌 기록</span></div>
           <div class="stat-scroll" id="splitsWrap"></div>
+          <div class="player-block-head"><h3>🆚 상대팀별 전적</h3><span class="pbl-right" id="playerVsOppLabel"></span></div>
+          <div class="stat-scroll" id="playerVsOpp"></div>
           <div class="player-block-head"><h3>추가 시즌 기록</h3><span class="pbl-right">2026 정규시즌</span></div>
           <div class="more-grid" id="playerMore"></div>
           <div class="player-block-head"><h3>통산 기록</h3><span class="pbl-right">KBO 공식 기록실</span></div>
@@ -330,6 +390,18 @@
       <button type="submit" class="btn btn-primary">보내기</button>
     </form>
   </aside>
+
+  <!-- TAG GUIDE MODAL (v4: ? 태그 기준 보기) -->
+  <div class="modal-backdrop" id="tagGuideBackdrop" hidden>
+    <div class="modal tag-guide-modal" role="dialog" aria-modal="true" aria-labelledby="tagGuideTitle">
+      <div class="modal-head tg-head">
+        <button type="button" class="modal-close" id="tagGuideClose" aria-label="닫기">✕</button>
+        <h3 id="tagGuideTitle">🏷️ 태그 기준 보기</h3>
+        <p class="tg-sub">5대 분류 태그 + 팬 감성 태그 7종의 정확한 판별 기준입니다. 기사·영상 확인이 필요한 태그는 ‘기사 확인’으로 표시했어요.</p>
+      </div>
+      <div class="modal-body" id="tagGuideBody"></div>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 

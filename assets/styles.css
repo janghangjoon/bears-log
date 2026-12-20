@@ -887,3 +887,185 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
   .quick-answer-card .qa-text { font-size: 14.5px; }
   .ch-list { max-height: 150px; }
 }
+
+/* ==========================================================================
+   v4 — 팬 감성 태그 7종 · 태그 기준 보기 · 상대 전적/월별/징크스/시리즈 ·
+        직관 도장 · 랜덤 명경기 · 공유 링크 · 과거 오늘의 베어스 · KBO 이벤트 · 연도 전환
+   ========================================================================== */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* 헤더 시즌 선택기 */
+.season-select-wrap { display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); border-radius: 999px; padding: 4px 8px 4px 12px; flex: 0 0 auto; }
+.season-select-label { font-size: 11px; font-weight: 800; color: #ffb8ba; letter-spacing: .06em; }
+#seasonSelect { font: inherit; font-size: 13px; font-weight: 800; color: #fff; background: transparent; border: 0; outline: none; cursor: pointer; padding: 3px 2px; max-width: 148px; }
+#seasonSelect option { color: var(--navy); background: #fff; }
+#seasonSelect option:disabled { color: var(--muted-2); }
+@media (max-width: 760px) { .season-select-wrap { padding: 3px 6px 3px 9px; } #seasonSelect { font-size: 12px; max-width: 112px; } }
+#analysis, #onthisday { scroll-margin-top: 72px; }
+
+/* 과거 오늘의 베어스 (On This Day) */
+.otd-section { padding-top: 20px; padding-bottom: 0; }
+.otd-card { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--white); border: 1px solid var(--line); border-left: 5px solid var(--gold); border-radius: 14px; padding: 12px 16px; box-shadow: var(--shadow-sm); }
+.otd-card .otd-kicker { font-size: 11px; font-weight: 800; letter-spacing: .08em; color: #9a7400; background: #fff6d6; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+.otd-card .otd-main { font-size: 14px; font-weight: 800; color: var(--navy); }
+.otd-card .otd-sub { font-size: 12.5px; color: var(--muted); }
+.otd-card .otd-list { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+.otd-card .otd-game { border: 1px solid var(--line); background: #fbfcff; border-radius: 10px; padding: 6px 10px; font-size: 12.5px; font-weight: 800; color: var(--navy); cursor: pointer; }
+.otd-card .otd-game:hover { border-color: var(--red); color: var(--red); }
+
+/* 분석 섹션 */
+.analysis-grid { display: grid; gap: 14px; margin-bottom: 14px; }
+.analysis-grid.two { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.analysis-card { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 14px 14px 12px; box-shadow: var(--shadow-sm); min-width: 0; }
+.analysis-card h3 { font-size: 16px; font-weight: 900; color: var(--navy); margin-bottom: 10px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.analysis-card h3 .sub { font-size: 11.5px; font-weight: 700; color: var(--muted-2); letter-spacing: 0; }
+.analysis-foot { font-size: 11.5px; color: var(--muted-2); margin-top: 8px; line-height: 1.6; }
+.analysis-foot b { color: var(--ink-2); }
+.analysis-foot .h2h-reset { border: 0; background: var(--navy); color: #fff; border-radius: 999px; padding: 3px 9px; font-size: 11.5px; font-weight: 800; cursor: pointer; margin-left: 6px; }
+
+.h2h-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; font-variant-numeric: tabular-nums; }
+.h2h-table th, .h2h-table td { padding: 8px 6px; text-align: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.h2h-table thead th { background: var(--slate); color: var(--muted); font-size: 11.5px; font-weight: 800; }
+.h2h-table tbody tr:last-child td { border-bottom: 0; }
+.h2h-table tbody tr { cursor: pointer; transition: background .12s ease; }
+.h2h-table tbody tr:hover { background: #fbfcff; }
+.h2h-table tbody tr.is-active { background: var(--red-soft); box-shadow: inset 3px 0 0 var(--red); }
+.h2h-table .h2h-team { text-align: left; font-weight: 900; color: var(--navy); }
+.h2h-table .h2h-team .h2h-go { font-size: 10.5px; color: var(--muted-2); font-weight: 700; margin-left: 4px; }
+.h2h-table .h2h-w { color: #c01018; font-weight: 900; }
+.h2h-table .h2h-l { color: var(--navy-2); font-weight: 900; }
+.h2h-table .h2h-d { color: var(--draw); font-weight: 800; }
+.h2h-table .h2h-pct { font-weight: 900; color: var(--navy); }
+.h2h-table .h2h-ha { font-size: 12px; color: var(--ink-2); }
+.h2h-table .h2h-avg { font-size: 12px; color: var(--ink-2); }
+.h2h-table .up { color: #c01018; font-weight: 900; }
+.h2h-table .down { color: #1c1e4a; font-weight: 900; }
+
+/* 월별 흐름 차트 */
+#monthChart .mc-svg { width: 100%; height: auto; display: block; }
+#monthChart .mc-legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-top: 4px; }
+#monthChart .mc-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+#monthChart .mc-months { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; margin-top: 10px; }
+#monthChart .mc-month { background: var(--slate); border-radius: 9px; padding: 6px 8px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); display: flex; justify-content: space-between; gap: 6px; }
+#monthChart .mc-month b { color: var(--navy); }
+#monthChart .mc-month .mc-pct { color: var(--red); font-weight: 900; }
+#monthChart .mc-streak { font-size: 12px; font-weight: 700; color: var(--ink-2); margin-top: 8px; }
+#monthChart .mc-streak .chip { padding: 3px 9px; font-size: 11.5px; cursor: default; }
+
+/* 요일별·구장별 징크스 */
+.jinx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.jinx-card { background: var(--slate); border: 1px solid var(--line); border-radius: 12px; padding: 9px 10px; min-width: 0; }
+.jinx-card .jx-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.jinx-card .jx-name { font-size: 14px; font-weight: 900; color: var(--navy); }
+.jinx-card .jx-pct { font-size: 15px; font-weight: 900; color: var(--red); }
+.jinx-card .jx-rec { font-size: 12px; font-weight: 700; color: var(--ink-2); margin-top: 3px; }
+.jinx-card .jx-bar { height: 7px; border-radius: 999px; background: #e3e7f1; overflow: hidden; margin-top: 6px; display: flex; }
+.jinx-card .jx-bar i { display: block; height: 100%; }
+.jinx-card .jx-bar .jb-w { background: var(--red); }
+.jinx-card .jx-bar .jb-d { background: #aab1c6; }
+.jinx-card .jx-bar .jb-l { background: var(--navy-2); }
+.jinx-card .jx-note { font-size: 10.5px; color: var(--muted-2); margin-top: 4px; font-weight: 700; }
+.jinx-card.is-none { opacity: .55; }
+
+/* 시리즈 스코어 요약 */
+.series-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+details.series-item { background: #fbfcff; border: 1px solid var(--line); border-radius: 12px; padding: 0; overflow: hidden; }
+details.series-item summary { list-style: none; cursor: pointer; padding: 9px 11px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+details.series-item summary::-webkit-details-marker { display: none; }
+details.series-item summary .sr-date { font-size: 11.5px; font-weight: 800; color: var(--muted-2); }
+details.series-item summary .sr-opp { font-size: 14px; font-weight: 900; color: var(--navy); }
+details.series-item summary .sr-rec { font-size: 12.5px; font-weight: 800; color: var(--ink-2); margin-left: auto; }
+details.series-item summary .sr-badge { font-size: 11px; font-weight: 900; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+details.series-item summary .sr-badge.win { background: var(--red); color: #fff; }
+details.series-item summary .sr-badge.loss { background: var(--navy-2); color: #fff; }
+details.series-item summary .sr-badge.draw { background: #e3e7f1; color: var(--ink-2); }
+details.series-item summary .sr-badge.single { background: var(--slate); color: var(--muted); }
+details.series-item[open] summary { border-bottom: 1px solid var(--line); background: var(--white); }
+.series-games { padding: 6px 8px 8px; display: grid; gap: 5px; }
+.series-game { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--white); border-radius: 9px; padding: 6px 9px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); cursor: pointer; text-align: left; }
+.series-game:hover { border-color: var(--red); }
+.series-game .sg-date { font-weight: 800; color: var(--muted); font-size: 11.5px; }
+.series-game .sg-score { font-weight: 900; color: var(--navy); }
+.series-game .sg-res { margin-left: auto; font-weight: 900; }
+.series-game .sg-res.win { color: #c01018; }
+.series-game .sg-res.loss { color: var(--navy-2); }
+.series-game .sg-res.draw { color: var(--draw); }
+
+/* 팬 인터랙션 툴바 (직관 도장 기록 · 백업/복원 · 랜덤 명경기) */
+.fan-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; box-shadow: var(--shadow-sm); margin-bottom: 12px; }
+.induction-badge { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13.5px; font-weight: 800; color: var(--navy); }
+.induction-badge .ib-emoji { font-size: 18px; }
+.induction-badge .ib-num { background: var(--navy); color: #fff; border-radius: 999px; padding: 3px 10px; font-size: 12.5px; }
+.induction-badge .ib-pct { background: var(--red); color: #fff; border-radius: 999px; padding: 3px 10px; font-size: 12.5px; }
+.induction-badge .ib-empty { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.fan-toolbar-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.fan-toolbar-actions .btn { padding: 7px 11px; font-size: 12.5px; }
+
+/* 경기 모달: 직관 도장 · 공유 버튼 */
+.mh-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.mh-action { border: 1px solid rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .1); color: #fff; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background .12s ease, transform .12s ease; }
+.mh-action:hover { background: rgba(255, 255, 255, .2); transform: translateY(-1px); }
+.mh-action.is-on { background: var(--red); border-color: var(--red); box-shadow: 0 4px 12px rgba(237, 28, 36, .35); }
+.mh-action.share { background: rgba(255, 255, 255, .92); color: var(--navy); border-color: transparent; }
+
+/* 태그 기준 보기 모달 */
+.tag-guide-modal { width: min(860px, 100%); }
+.tg-head { padding-bottom: 14px; }
+.tg-head h3 { font-size: 20px; font-weight: 900; color: #fff; }
+.tg-sub { font-size: 12.5px; color: rgba(230, 233, 255, .78); margin-top: 5px; max-width: 640px; }
+.tg-body-group { margin-bottom: 18px; }
+.tg-body-group h4 { font-size: 15px; font-weight: 900; color: var(--navy); margin-bottom: 3px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tg-body-group h4 .tg-num { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 12px; font-weight: 900; flex: 0 0 auto; }
+.tg-body-group h4 .tg-hint { font-size: 11.5px; font-weight: 700; color: var(--muted-2); letter-spacing: 0; }
+.tg-body-group.tg-fan { background: #fff8f8; border: 1px solid #ffd5d7; border-radius: 14px; padding: 12px 12px 4px; }
+.tg-body-group.tg-fan h4 { color: #b01218; }
+.tg-body-group.tg-fan h4 .tg-num { background: var(--red); }
+.tg-tags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; margin-top: 8px; }
+.tg-tag { display: flex; align-items: baseline; gap: 8px; background: var(--slate); border-radius: 9px; padding: 7px 9px; font-size: 12px; line-height: 1.5; min-width: 0; }
+.tg-body-group.tg-fan .tg-tag { background: var(--white); border: 1px solid #ffdfe1; }
+.tg-tag b { font-weight: 900; color: var(--navy); white-space: nowrap; }
+.tg-tag .tg-cnt { font-size: 10.5px; font-weight: 800; color: var(--muted-2); white-space: nowrap; }
+.tg-tag span { color: var(--ink-2); }
+
+/* 태그 필터: 태그 기준 보기 버튼 */
+.filter-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag-guide-btn { border-style: dashed; }
+
+/* 캘린더: KBO 이벤트 배지 */
+.ev-badge.ev-event { background: #eae6ff; color: #3b2a9e; }
+.cal-cell.has-event .ev-badge.ev-event { background: #5b47c7; color: #fff; }
+.legend-event { display: inline-flex; align-items: center; gap: 4px; }
+
+/* 데이 모달: KBO 이벤트 카드 */
+.day-event-card { background: #fbfaff; border: 1px solid #dcd6ff; border-left: 5px solid #5b47c7; border-radius: 12px; padding: 11px 13px; }
+.day-event-card .dec-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 11.5px; font-weight: 800; color: #3b2a9e; }
+.day-event-card .dec-top .dec-cat { background: #eae6ff; border-radius: 999px; padding: 2px 8px; }
+.day-event-card .dec-title { font-size: 15px; font-weight: 900; color: var(--navy); margin-top: 5px; }
+.day-event-card .dec-desc { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; line-height: 1.6; }
+.day-event-card .dec-foot { font-size: 11.5px; color: var(--muted); margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.day-event-card .dec-foot a { color: var(--navy-2); font-weight: 800; text-decoration: none; }
+
+/* 선수 상대팀별 전적 미니 표 */
+.vso-note { font-size: 11.5px; color: var(--muted-2); margin-top: 6px; line-height: 1.6; }
+.player-vs-opp .stat-table td.vso-opp { font-weight: 900; color: var(--navy); }
+
+@media (max-width: 980px) {
+  .analysis-grid.two { grid-template-columns: 1fr; }
+  .tg-tags { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .h2h-table th, .h2h-table td { padding: 7px 4px; font-size: 12px; }
+  .h2h-table .h2h-ha, .h2h-table .h2h-avg { font-size: 11px; }
+  .fan-toolbar { padding: 9px 10px; }
+  .fan-toolbar-actions { width: 100%; }
+  .fan-toolbar-actions .btn { flex: 1 1 40%; }
+  .series-list { grid-template-columns: 1fr; }
+  .jinx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mh-action { padding: 6px 10px; font-size: 12px; }
+  .tg-tag { flex-direction: column; gap: 2px; }
+}
+
+/* v4: 곰돌이 통합 검색 링크 아이템 */
+.chat-item.chat-link { text-decoration: none; }
+.chat-item.chat-link:hover .ci-main { color: var(--red); }
+.chat-item .ci-rank { max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
