@@ -762,7 +762,9 @@
     ]
    },
    "posGroup": "투수",
-   "dataSource": "KBO 공식 기록실"
+   "dataSource": "KBO 공식 기록실",
+   "fromOfficialRoster": true,
+   "inBox": true
   },
   {
    "id": "55239",
@@ -1339,7 +1341,9 @@
     ]
    },
    "posGroup": "투수",
-   "dataSource": "KBO 공식 기록실"
+   "dataSource": "KBO 공식 기록실",
+   "fromOfficialRoster": false,
+   "inBox": true
   },
   {
    "id": "68220",
@@ -2026,7 +2030,9 @@
     ]
    },
    "posGroup": "투수",
-   "dataSource": "KBO 공식 기록실"
+   "dataSource": "KBO 공식 기록실",
+   "fromOfficialRoster": true,
+   "inBox": true
   },
   {
    "id": "55268",
@@ -2603,7 +2609,9 @@
     ]
    },
    "posGroup": "투수",
-   "dataSource": "KBO 공식 기록실"
+   "dataSource": "KBO 공식 기록실",
+   "fromOfficialRoster": true,
+   "inBox": true
   },
   {
    "id": "52043",
@@ -3224,7 +3232,9 @@
     ]
    },
    "posGroup": "투수",
-   "dataSource": "KBO 공식 기록실"
+   "dataSource": "KBO 공식 기록실",
+   "fromOfficialRoster": true,
+   "inBox": true
   },
   {
    "id": "76232",
@@ -3982,7 +3992,9 @@
     ]
    },
    "posGroup": "포수",
-   "dataSource": "KBO 공식 기록실"
+   "dataSource": "KBO 공식 기록실",
+   "fromOfficialRoster": true,
+   "inBox": true
   },
   {
    "id": "64646",
@@ -4740,7 +4752,9 @@
     ]
    },
    "posGroup": "내야수",
-   "dataSource": "KBO 공식 기록실"
+   "dataSource": "KBO 공식 기록실",
+   "fromOfficialRoster": true,
+   "inBox": true
   },
   {
    "id": "55252",
@@ -5282,7 +5296,9 @@
     ]
    },
    "posGroup": "내야수",
-   "dataSource": "KBO 공식 기록실"
+   "dataSource": "KBO 공식 기록실",
+   "fromOfficialRoster": true,
+   "inBox": true
   },
   {
    "id": "79231",
@@ -6040,7 +6056,9 @@
     ]
    },
    "posGroup": "외야수",
-   "dataSource": "KBO 공식 기록실"
+   "dataSource": "KBO 공식 기록실",
+   "fromOfficialRoster": true,
+   "inBox": true
   },
   {
    "id": "53554",
@@ -6630,7 +6648,9 @@
     ]
    },
    "posGroup": "외야수",
-   "dataSource": "KBO 공식 기록실"
+   "dataSource": "KBO 공식 기록실",
+   "fromOfficialRoster": true,
+   "inBox": true
   },
   {
    "id": "official-68830",
@@ -8237,23 +8257,23 @@
    "fromOfficialRoster": true
   },
   {
-   "id": "box-타카다",
+   "id": "official-56218-1",
    "name": "타카다",
    "group": "투수",
    "pos": "투수",
    "posGroup": "투수",
-   "backNo": "—",
+   "backNo": "12",
    "batsThrows": "",
    "team": "두산 베어스",
    "profile": {
     "선수명": "타카다",
-    "등번호": "—",
+    "등번호": "No.12",
     "포지션": "투수",
-    "등록": "144경기 박스스코어 출전 선수"
+    "등록": "두산 베어스 공식 홈페이지 선수단"
    },
    "source": {
-    "label": "KBO 경기 기록 박스스코어(kbo-dashboard) 144경기 집계",
-    "url": "https://www.koreabaseball.com/Record/Team/Hitter/Basic1.aspx"
+    "label": "두산 베어스 공식 홈페이지 선수단",
+    "url": "https://www.doosanbears.com/member/pitchers/56218-1"
    },
    "seasonLabel": "2026 성적",
    "stats": {
@@ -8521,7 +8541,7 @@
    "career": null,
    "dataSource": "144경기 박스스코어 집계",
    "inBox": true,
-   "fromOfficialRoster": false
+   "fromOfficialRoster": true
   },
   {
    "id": "official-52202",
@@ -13026,151 +13046,6 @@
    "fromOfficialRoster": true
   },
   {
-   "id": "official-52043",
-   "name": "웨스 벤자민",
-   "group": "투수",
-   "pos": "투수",
-   "posGroup": "투수",
-   "backNo": "48",
-   "batsThrows": "",
-   "team": "두산 베어스",
-   "profile": {
-    "선수명": "웨스 벤자민",
-    "등번호": "No.48",
-    "포지션": "투수",
-    "등록": "두산 베어스 공식 홈페이지 선수단"
-   },
-   "source": {
-    "label": "두산 베어스 공식 홈페이지 선수단",
-    "url": "https://www.doosanbears.com/member/pitchers/52043"
-   },
-   "seasonLabel": "2026 성적",
-   "stats": {
-    "G": 0,
-    "IP": "0",
-    "H": 0,
-    "R": 0,
-    "ER": 0,
-    "BB": 0,
-    "SO": 0,
-    "HR": 0,
-    "NP": 0,
-    "W": 0,
-    "L": 0,
-    "SV": 0,
-    "HLD": 0,
-    "ERA": "—",
-    "WHIP": "—",
-    "_outs": 0
-   },
-   "kpi": [
-    {
-     "k": "ERA",
-     "v": "—",
-     "label": "평균자책점(박스스코어 자책점 기준)"
-    },
-    {
-     "k": "G",
-     "v": "0",
-     "label": "출전 경기"
-    },
-    {
-     "k": "승-패",
-     "v": "0-0",
-     "label": "승-패"
-    },
-    {
-     "k": "세이브/홀드",
-     "v": "0/0",
-     "label": "세이브/홀드"
-    },
-    {
-     "k": "이닝",
-     "v": "0",
-     "label": "투구이닝"
-    }
-   ],
-   "war": null,
-   "more": [
-    {
-     "k": "탈삼진",
-     "v": "0"
-    },
-    {
-     "k": "피안타",
-     "v": "0"
-    },
-    {
-     "k": "피홈런",
-     "v": "0"
-    },
-    {
-     "k": "볼넷/사구",
-     "v": "0"
-    },
-    {
-     "k": "실점",
-     "v": "0"
-    },
-    {
-     "k": "자책점",
-     "v": "0"
-    },
-    {
-     "k": "투구수",
-     "v": null
-    },
-    {
-     "k": "WHIP",
-     "v": "—"
-    }
-   ],
-   "recent5": [],
-   "splits": {
-    "monthly": [],
-    "half": [],
-    "homeAway": [
-     {
-      "구분": "홈",
-      "G": "0",
-      "ERA": "—",
-      "W": "0",
-      "L": "0",
-      "SV": "0",
-      "HLD": "0",
-      "IP": "0",
-      "H": "0",
-      "SO": "0",
-      "BB": "0"
-     },
-     {
-      "구분": "원정",
-      "G": "0",
-      "ERA": "—",
-      "W": "0",
-      "L": "0",
-      "SV": "0",
-      "HLD": "0",
-      "IP": "0",
-      "H": "0",
-      "SO": "0",
-      "BB": "0"
-     }
-    ]
-   },
-   "recent5Totals": {
-    "g": 0,
-    "ip": "0",
-    "h": 0,
-    "so": 0,
-    "er": 0
-   },
-   "career": null,
-   "dataSource": "144경기 박스스코어 집계",
-   "inBox": false,
-   "fromOfficialRoster": true
-  },
-  {
    "id": "official-50262",
    "name": "이주엽",
    "group": "투수",
@@ -13623,151 +13498,6 @@
    "source": {
     "label": "두산 베어스 공식 홈페이지 선수단",
     "url": "https://www.doosanbears.com/member/pitchers/50206"
-   },
-   "seasonLabel": "2026 성적",
-   "stats": {
-    "G": 0,
-    "IP": "0",
-    "H": 0,
-    "R": 0,
-    "ER": 0,
-    "BB": 0,
-    "SO": 0,
-    "HR": 0,
-    "NP": 0,
-    "W": 0,
-    "L": 0,
-    "SV": 0,
-    "HLD": 0,
-    "ERA": "—",
-    "WHIP": "—",
-    "_outs": 0
-   },
-   "kpi": [
-    {
-     "k": "ERA",
-     "v": "—",
-     "label": "평균자책점(박스스코어 자책점 기준)"
-    },
-    {
-     "k": "G",
-     "v": "0",
-     "label": "출전 경기"
-    },
-    {
-     "k": "승-패",
-     "v": "0-0",
-     "label": "승-패"
-    },
-    {
-     "k": "세이브/홀드",
-     "v": "0/0",
-     "label": "세이브/홀드"
-    },
-    {
-     "k": "이닝",
-     "v": "0",
-     "label": "투구이닝"
-    }
-   ],
-   "war": null,
-   "more": [
-    {
-     "k": "탈삼진",
-     "v": "0"
-    },
-    {
-     "k": "피안타",
-     "v": "0"
-    },
-    {
-     "k": "피홈런",
-     "v": "0"
-    },
-    {
-     "k": "볼넷/사구",
-     "v": "0"
-    },
-    {
-     "k": "실점",
-     "v": "0"
-    },
-    {
-     "k": "자책점",
-     "v": "0"
-    },
-    {
-     "k": "투구수",
-     "v": null
-    },
-    {
-     "k": "WHIP",
-     "v": "—"
-    }
-   ],
-   "recent5": [],
-   "splits": {
-    "monthly": [],
-    "half": [],
-    "homeAway": [
-     {
-      "구분": "홈",
-      "G": "0",
-      "ERA": "—",
-      "W": "0",
-      "L": "0",
-      "SV": "0",
-      "HLD": "0",
-      "IP": "0",
-      "H": "0",
-      "SO": "0",
-      "BB": "0"
-     },
-     {
-      "구분": "원정",
-      "G": "0",
-      "ERA": "—",
-      "W": "0",
-      "L": "0",
-      "SV": "0",
-      "HLD": "0",
-      "IP": "0",
-      "H": "0",
-      "SO": "0",
-      "BB": "0"
-     }
-    ]
-   },
-   "recent5Totals": {
-    "g": 0,
-    "ip": "0",
-    "h": 0,
-    "so": 0,
-    "er": 0
-   },
-   "career": null,
-   "dataSource": "144경기 박스스코어 집계",
-   "inBox": false,
-   "fromOfficialRoster": true
-  },
-  {
-   "id": "official-56218-1",
-   "name": "타카다 타쿠토",
-   "group": "투수",
-   "pos": "투수",
-   "posGroup": "투수",
-   "backNo": "12",
-   "batsThrows": "",
-   "team": "두산 베어스",
-   "profile": {
-    "선수명": "타카다 타쿠토",
-    "등번호": "No.12",
-    "포지션": "투수",
-    "등록": "두산 베어스 공식 홈페이지 선수단"
-   },
-   "source": {
-    "label": "두산 베어스 공식 홈페이지 선수단",
-    "url": "https://www.doosanbears.com/member/pitchers/56218-1"
    },
    "seasonLabel": "2026 성적",
    "stats": {
