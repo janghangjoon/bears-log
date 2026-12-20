@@ -46,5 +46,6 @@ jobs:
           else
             git commit -m "[bot] daily update $(date -u +%Y-%m-%d)"
             git pull --rebase origin main
+            git pull --rebase origin main
             git push
           fi
