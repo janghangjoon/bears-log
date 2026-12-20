@@ -101,6 +101,19 @@
   var EVENT_CATS = EVENTS_DOC.categories || [];
   var SEASONS_DOC = DATA.seasons || { defaultYear: 2026, seasons: [] };
   var SEASONS = (SEASONS_DOC.seasons || []).slice();
+  // ---------- v4.2: 초기 로드 시점의 2026 인라인 스냅샷 (과거 시즌 → 2026 복귀 시 복원용) ----------
+  var INITIAL_2026_DOC = {
+    games: DATA.games,
+    calendar: DATA.calendar,
+    season: DATA.season,
+    news: (DATA.news || []).slice(),
+    content: { items: ((DATA.content2026 && DATA.content2026.items) || []).slice() },
+    international: DATA.international2026 || { games: [], competitions: [] },
+    events: {
+      events: ((DATA.events2026 && DATA.events2026.events) || []).slice(),
+      categories: ((DATA.events2026 && DATA.events2026.categories) || []).slice()
+    }
+  };
   // ---------- v4.1 데이터(1군 엔트리 등록·말소 · BvP · 퓨처스) ----------
   var ENTRIES_DOC = DATA.entries2026 || { events: [], byDate: {}, byPlayer: {}, counts: {} };
   var ENTRY_BY_ISO = (ENTRIES_DOC && ENTRIES_DOC.byDate) || {};
@@ -378,13 +391,25 @@
   // ======================================================================
   // HERO 통계
   // ======================================================================
+  function heroLeaderTeam(s) {
+    if (!s) return "";
+    var v = s.leader || s.firstPlace || s.leaderTeam || s.firstTeam || s.topTeam || "";
+    if (v && typeof v === "object") v = v.team || v.name || v.label || "";
+    if (typeof v === "number") v = "";
+    if (v) return String(v);
+    // 2026 인라인 데이터에는 1위 팀명 필드가 없어 2026 시즌만 기존 표기(KT)를 유지한다.
+    if (+s.year === 2026) return "KT";
+    return "";
+  }
   function renderHero() {
     var s = DATA.season, box = $("#heroStats");
+    var leader = heroLeaderTeam(s);
+    var gbNote = leader ? ("1위 " + esc(leader) + "와 " + esc(s.gb) + "경기 차") : ("1위와 " + esc(s.gb) + "경기 차");
     var withVideo = GAMES.filter(function (g) { return g.videos.highlight; }).length;
     var fancamCount = GAMES.reduce(function (a, g) { return a + (g.videos.fancam ? g.videos.fancam.length : 0) + (g.videos.extra ? g.videos.extra.length : 0); }, 0);
     box.innerHTML =
       '<div class="hero-stat"><div class="k">정규시즌 순위</div><div class="v">' + esc(s.rank) + '</div><div class="s">' + esc(s.record) + '</div></div>' +
-      '<div class="hero-stat"><div class="k">승률</div><div class="v">' + esc(s.pct) + '</div><div class="s">1위 KT와 ' + esc(s.gb) + '경기 차</div></div>' +
+      '<div class="hero-stat"><div class="k">승률</div><div class="v">' + esc(s.pct) + '</div><div class="s">' + gbNote + '</div></div>' +
       '<div class="hero-stat"><div class="k">홈 · 잠실</div><div class="v">' + esc(s.home) + '</div><div class="s">2026 정규시즌</div></div>' +
       '<div class="hero-stat"><div class="k">원정</div><div class="v">' + esc(s.away) + '</div><div class="s">2026 정규시즌</div></div>' +
       '<div class="hero-stat wide"><div class="k">포스트시즌</div><div class="v">' + esc(s.postseason) + '</div></div>' +
@@ -506,7 +531,15 @@
     if (!entry) return;
     if (!entry.available) { toast((entry.label || (y + " 시즌")) + "은(는) 아직 준비 중이에요. 다음 업데이트(2025년 추가)에서 열려요."); renderSeasonControls(); return; }
     if (y === 2027 && SCHED27) { state.year = 2027; state.month = 3; renderSeasonControls(); renderCalLegend(); renderCalendar(); return; }
-    if (y === 2026) { state.year = 2026; state.month = 9; renderSeasonControls(); renderCalLegend(); renderCalendar(); return; }
+    if (y === 2026) {
+      if (INITIAL_2026_DOC) {
+        applySeasonDoc(2026, INITIAL_2026_DOC);
+        state.month = 9;
+        renderCalendar();
+        return;
+      }
+      state.year = 2026; state.month = 9; renderSeasonControls(); renderCalLegend(); renderCalendar(); return;
+    }
     loadSeason(y, entry);
   }
   // v4: 연도별 로더 구조 — seasons.json의 loader(예: data/season-2025.json)를 읽어 시즌을 교체한다.
