@@ -45,5 +45,6 @@ jobs:
             echo "변경 없음 — 커밋하지 않아요."
           else
             git commit -m "[bot] daily update $(date -u +%Y-%m-%d)"
+            git pull --rebase origin main
             git push
           fi
