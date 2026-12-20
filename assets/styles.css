@@ -1323,3 +1323,54 @@ details.series-item[open] summary { border-bottom: 1px solid var(--line); backgr
   .tab-panel > .section:first-child { padding-top: 14px; }
   .filter-toolbar { top: calc(var(--sticky-h, 104px) + 6px); }
 }
+
+/* ==========================================================================
+   v5.2 — 캘린더 셀 국제전 결과 인라인(WBC/AG · vs 상대 · 스코어 · 승/패 필) + 0경기 안내 칩
+   ========================================================================== */
+.cal-cell.has-intl { background: linear-gradient(180deg, #eefaf5 0%, #fbfcff 82%); border-left-color: #a9dccb; border-right-color: #a9dccb; border-bottom-color: #a9dccb; }
+.cal-cell.has-intl.intl-only { border-top: 4px solid #0f8a68; }
+.cal-cell.has-intl.intl-only.intl-win { border-top-color: var(--win); }
+.cal-cell.has-intl.intl-only.intl-loss { border-top-color: var(--loss); }
+.cal-cell.has-intl.intl-only.intl-draw { border-top-color: var(--draw); }
+.intl-cell {
+  display: flex; flex-direction: column; gap: 1px; min-width: 0; margin-top: 1px;
+  padding: 3px 4px 3px 5px; border-radius: 7px;
+  background: #e9f8f1; border: 1px solid #a9dccb; border-left: 3px solid #0f8a68;
+}
+.intl-cell .ic-top { display: flex; align-items: center; gap: 3px; min-width: 0; }
+.intl-cell .ic-comp {
+  flex: 0 0 auto; font-size: 8.5px; font-weight: 900; letter-spacing: .02em; line-height: 1.5;
+  color: #fff; background: #0f8a68; border-radius: 4px; padding: 0 3px;
+}
+.intl-cell .ic-opp { font-size: 10.5px; font-weight: 800; color: #0b5a46; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.intl-cell .ic-bottom { display: flex; align-items: center; justify-content: space-between; gap: 3px; min-width: 0; }
+.intl-cell .ic-score { font-size: 11.5px; font-weight: 900; color: var(--navy); letter-spacing: -.01em; white-space: nowrap; }
+.intl-cell .ic-res { flex: 0 0 auto; font-size: 9.5px; font-weight: 900; border-radius: 5px; padding: 0 4px; line-height: 1.5; }
+.intl-cell .ic-res.win { background: #d81b24; color: #fff; }
+.intl-cell .ic-res.loss { background: var(--navy-2); color: #fff; }
+.intl-cell .ic-res.draw { background: var(--draw); color: #fff; }
+
+.cal-intl-hint {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 8px;
+  padding: 8px 11px; background: #eefaf5; border: 1px dashed #9fd6c3; border-radius: 11px;
+  font-size: 12.5px; font-weight: 700; color: #0b5a46;
+}
+.cal-intl-hint[hidden] { display: none; }
+.cal-intl-hint .cih-label { color: #0b5a46; }
+.cal-intl-hint .cih-chip {
+  border: 1px solid #0f8a68; background: #fff; color: #0b5a46; border-radius: 999px;
+  padding: 3px 10px; font-size: 12px; font-weight: 800; cursor: pointer; line-height: 1.4; white-space: nowrap;
+}
+.cal-intl-hint .cih-chip:hover, .cal-intl-hint .cih-chip:focus-visible { background: #0f8a68; color: #fff; }
+
+@media (max-width: 760px) {
+  .intl-cell { padding: 2px 2px 2px 3px; gap: 1px; border-left-width: 2px; border-radius: 6px; }
+  .intl-cell .ic-top { flex-wrap: wrap; gap: 1px; }
+  .intl-cell .ic-comp { font-size: 7px; padding: 0 2px; line-height: 1.45; }
+  .intl-cell .ic-opp { font-size: 8px; flex: 1 1 100%; }
+  .intl-cell .ic-bottom { flex-wrap: wrap; gap: 1px; }
+  .intl-cell .ic-score { font-size: 8.5px; }
+  .intl-cell .ic-res { font-size: 7.5px; padding: 0 2px; }
+  .cal-intl-hint { font-size: 11.5px; padding: 7px 9px; gap: 5px 6px; margin-top: 7px; }
+  .cal-intl-hint .cih-chip { font-size: 11px; padding: 3px 8px; }
+}

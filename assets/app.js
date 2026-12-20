@@ -479,6 +479,7 @@
     var m = state.month;
     if (MONTHS_2027.indexOf(m) === -1) { m = 3; state.month = 3; }
     if ($("#calFilter")) $("#calFilter").hidden = true;
+    var h27 = $("#calIntlHint"); if (h27) { h27.hidden = true; h27.innerHTML = ""; }
     $("#calTitle").textContent = "2027년 " + m + "월";
     $("#calPrev").disabled = m <= 3; $("#calNext").disabled = m >= 8;
     renderMonthPills(MONTHS_2027);
@@ -580,6 +581,59 @@
     toast(y + " 시즌을 불러왔어요");
   }
 
+  // ---------- v5.2: 캘린더 국제전 결과 인라인 표시 · 0경기 안내 칩 ----------
+  function intlCompTag(g) {
+    var c = String((g && g.comp) || "").toLowerCase();
+    if (c === "wbc") return "WBC";
+    if (c === "ag") return "AG";
+    var n = String((g && (g.compName || g.comp)) || "").replace(/^\d{4}\s*/, "");
+    return n.slice(0, 4).toUpperCase() || "INTL";
+  }
+  function intlOppShort(g) {
+    var o = String((g && g.opp) || "");
+    if (o === "도미니카공화국") return "도미니카";
+    return o;
+  }
+  function intlResClass(r) { return r === "승" ? "win" : (r === "패" ? "loss" : "draw"); }
+  function intlCellHtml(its) {
+    if (!its || !its.length) return "";
+    return its.map(function (g) {
+      var rc = intlResClass(g.result);
+      var tip = (g.round ? g.round + " · " : "") + "대한민국 vs " + g.opp + " " + g.score + " (" + g.result + ")";
+      return '<div class="intl-cell is-' + rc + '" title="' + esc(tip) + '">' +
+        '<div class="ic-top"><span class="ic-comp">' + esc(intlCompTag(g)) + '</span><span class="ic-opp">vs ' + esc(intlOppShort(g)) + '</span></div>' +
+        '<div class="ic-bottom"><span class="ic-score">' + esc(g.score) + '</span><span class="ic-res ' + rc + '">' + esc(g.result) + '</span></div>' +
+        '</div>';
+    }).join("");
+  }
+  function intlMonthsOfYear(y) {
+    var cnt = {};
+    INTL_GAMES.forEach(function (g) {
+      var p = String(g.iso || "").split("-");
+      if (p.length < 3) return;
+      if (y && +p[0] !== +y) return;
+      var mm = +p[1]; if (mm) cnt[mm] = (cnt[mm] || 0) + 1;
+    });
+    return Object.keys(cnt).map(Number).sort(function (a, b) { return a - b; }).map(function (mm) { return { month: mm, count: cnt[mm] }; });
+  }
+  function ensureCalIntlHint() {
+    var hint = $("#calIntlHint");
+    if (hint) return hint;
+    var grid = $("#calGrid"); if (!grid || !grid.parentNode) return null;
+    hint = document.createElement("div");
+    hint.id = "calIntlHint";
+    hint.className = "cal-intl-hint";
+    hint.hidden = true;
+    hint.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-intl-month]"); if (!b) return;
+      var mm = +b.getAttribute("data-intl-month"); if (!mm) return;
+      state.month = mm; // state.calFilter("intl") 유지한 채 해당 달로 이동
+      renderCalendar();
+    });
+    grid.parentNode.appendChild(hint);
+    return hint;
+  }
+
   function renderCalendar() {
     if (state.year === 2027 && SCHED27) { renderCalendar2027(); return; }
     var Y = state.year || 2026;
@@ -620,21 +674,23 @@
       var classes = hasGame ? ("cal-cell has-game r-" + rc + (isDetail ? " has-detail" : " cal-noDetail")) : "cal-cell has-event";
       if (hasEv) classes += " has-ev";
       if (ents.length) classes += " has-ents";
+      var intlRc = its.length ? intlResClass(its[0].result) : "";
+      if (its.length) classes += " has-intl intl-" + intlRc + (hasGame ? " intl-stack" : " intl-only");
       if (!match) classes += " is-dim";
       var scoreText = hasGame ? (c.result === "취소" ? "우천취소" : (c.ds + " : " + c.oppScore)) : "";
       var haTxt = c && c.ha === "홈" ? "vs" : "@";
       var evHtml = "";
       if (ents.length) evHtml += '<span class="ev-badge ev-entry" title="1군 엔트리 등록·말소 ' + ents.length + '건 (' + esc(entryBadgeText(ents)) + ')">📋' + (ents.length > 1 ? ents.length : '') + '</span>';
       if (evs.length) evHtml += '<span class="ev-badge ev-event" title="구단·KBO 이벤트 ' + evs.length + '건">🏛️' + (evs.length > 1 ? evs.length : '') + '</span>';
-      if (its.length) evHtml += '<span class="ev-badge ev-intl" title="국제전 ' + its.length + '경기">🌏' + (its.length > 1 ? its.length : '') + '</span>';
       if (ns.length) evHtml += '<span class="ev-badge ev-news" title="소식·인터뷰 ' + ns.length + '건">📰' + (ns.length > 1 ? ns.length : '') + '</span>';
       if (cts.length) evHtml += '<span class="ev-badge ev-content" title="BEARS TV 콘텐츠 ' + cts.length + '편">🎬' + (cts.length > 1 ? cts.length : '') + '</span>';
-      var aria = isoDateLabel(iso) + (hasGame ? (" " + c.opp + "전 " + c.result) : "") + (ents.length ? " · 1군 엔트리 " + entryBadgeText(ents) : "") + (ns.length ? " · 소식 " + ns.length + "건" : "") + (cts.length ? " · 콘텐츠 " + cts.length + "편" : "") + (its.length ? " · 국제전 " + its.length + "경기" : "") + (evs.length ? " · 구단·KBO 이벤트 " + evs.length + "건" : "") + " 상세 열기";
+      var aria = isoDateLabel(iso) + (hasGame ? (" " + c.opp + "전 " + c.result) : "") + (ents.length ? " · 1군 엔트리 " + entryBadgeText(ents) : "") + (ns.length ? " · 소식 " + ns.length + "건" : "") + (cts.length ? " · 콘텐츠 " + cts.length + "편" : "") + (its.length ? " · 국제전 " + its.map(function (g) { return intlCompTag(g) + " vs " + g.opp + " " + g.score + " " + g.result; }).join(", ") : "") + (evs.length ? " · 구단·KBO 이벤트 " + evs.length + "건" : "") + " 상세 열기";
       html += '<div class="' + classes + '" data-iso="' + iso + '" role="button" tabindex="0" aria-label="' + esc(aria) + '">' +
         '<div class="cal-day"><span>' + d + '</span>' + (isDetail ? '<span class="star" title="상세 수록">★</span>' : '') + '</div>' +
         (hasGame ? ('<div class="cal-opp">' + haTxt + ' ' + esc(c.opp) + '</div><div class="cal-score">' + esc(scoreText) + '</div>' +
           (isDetail && c.result !== "취소" ? '<div class="cal-tag">' + (BY_ID[c.gameId] ? esc(BY_ID[c.gameId].deck) : '') + '</div>' : '') +
           '<span class="verdict">' + esc(c.result) + '</span>') : '') +
+        intlCellHtml(its) +
         entryCellHtml(ents) +
         '<div class="cal-ev">' + evHtml + '</div>' +
         '</div>';
@@ -645,6 +701,22 @@
     $("#calGrid").innerHTML = html;
     $("#calSummary").textContent = Y + "년 " + m + "월 · " + (counts.w + counts.d + counts.l) + "경기 " + counts.w + "승 " + counts.d + "무 " + counts.l + "패" + (counts.c ? " · 우천취소 " + counts.c : "") + " · 상세 수록 " + counts.detail + "경기(★)" +
       " · 📰 소식 " + counts.news + " · 🎬 콘텐츠 " + counts.content + " · 🌏 국제전 " + counts.intl + " · 🏛️ 이벤트 " + counts.event + " · 📋 엔트리 " + counts.entry + "건";
+
+    // v5.2: 국제전 필터인데 이 달 0경기 → 수록 달 칩 안내(자동 이동 없음)
+    var hint = ensureCalIntlHint();
+    if (hint) {
+      var intlMonths = intlMonthsOfYear(Y);
+      if (cf === "intl" && counts.intl === 0 && intlMonths.length) {
+        hint.innerHTML = '<span class="cih-label">🌏 이 달엔 국제전이 없어요 · ' + Y + ' 수록 달:</span>' +
+          intlMonths.map(function (x) {
+            return '<button type="button" class="cih-chip" data-intl-month="' + x.month + '">' + x.month + '월 (' + x.count + ')</button>';
+          }).join("");
+        hint.hidden = false;
+      } else {
+        hint.hidden = true;
+        hint.innerHTML = "";
+      }
+    }
   }
 
   function renderCalLegend() {
