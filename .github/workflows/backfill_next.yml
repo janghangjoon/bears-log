@@ -1,0 +1,66 @@
+name: 베어스 로그 — 하루 1시즌 자동 백필 (backfill next)
+
+on:
+  schedule:
+    - cron: '0 2 * * *'   # 매일 11:00 KST (UTC 02:00, daily_update 2시간 뒤)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bears-log-backfill
+  cancel-in-progress: false
+
+jobs:
+  backfill_next:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: 체크아웃
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 다음 미수집 연도 찾기 (2025 → 2001)
+        id: pick
+        run: |
+          TARGET=""
+          for y in $(seq 2025 -1 2001); do
+            if [ ! -f "data/season-${y}.json" ]; then
+              TARGET="$y"
+              break
+            fi
+          done
+          echo "year=$TARGET" >> "$GITHUB_OUTPUT"
+          echo "다음 수집 대상: ${TARGET:-완료(없음)}"
+
+      - name: Python 3.11 설치
+        if: steps.pick.outputs.year != ''
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: 최소 패키지 설치
+        if: steps.pick.outputs.year != ''
+        run: pip install requests beautifulsoup4
+
+      - name: 시즌 수집 실행
+        if: steps.pick.outputs.year != ''
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: python scripts/backfill_season.py --year "${{ steps.pick.outputs.year }}"
+
+      - name: 변경 있을 때만 커밋 & 푸시
+        if: always() && steps.pick.outputs.year != ''
+        run: |
+          git config user.name "bears-log-bot"
+          git config user.email "bears-log-bot@users.noreply.github.com"
+          git add -A
+          if git diff --staged --quiet; then
+            echo "변경 없음 — 커밋하지 않아요."
+          else
+            git commit -m "[bot] auto backfill ${{ steps.pick.outputs.year }} season"
+            git push
+          fi
