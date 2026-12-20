@@ -43,6 +43,30 @@
  ],
  "news": [
   {
+   "date": "2026-12-18",
+   "cat": "player",
+   "outlet": "조선일보",
+   "title": "와 이 선수가 진짜 두산으로? 당뇨 극복하고 메이저리거까지 '인간 승리'",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNWGlpUTB3UzRCdnNrbmRJTGE2Vjc4NXlKVC12QkYtNWo4Ni1TUDNaeEpIN1NOUGlVcENLTzR3cXY4Snd6cWtscmYwSHpGaUxET25Ycmt4QS11NWFibmRhV3RMNGgwekhSUk5tdHd2dUhTNHpIVHZkRDNiTGhlM2p5cTB6SzVrdUZfWVVN?oc=5"
+  },
+  {
+   "date": "2026-12-17",
+   "cat": "player",
+   "outlet": "미주중앙일보",
+   "title": "‘14패 충격’ 韓최다패 불명예→얼마나 미안했을지 감도 안와…솔직 심경 고백 “내가 두산의 흠이 된 거 같았다”",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5DVHFTOVhPdDV0XzZkTjg1UlBxZ05uQjBLOG90bU1meGo4c2xPVERIUjFReDV0WjhLZWZ5dnJ0N2ZtdG1jMmlyUWtYSldUMmZ6RjNrTm5CZUhjZ19rejdHSy1B?oc=5"
+  },
+  {
+   "date": "2026-12-15",
+   "cat": "official",
+   "outlet": "금강일보",
+   "title": "두산 베어스 고영섭 대표, 부회장 승진… '팬 퍼스트' 마케팅 성과",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE52Q09JYl91M3czUWwxYUhBdzJpc1hEMGozX29sT1pfeENKMHlWZjNmc3N5VlNVVGFqZWliaTBBNkFVY3J6dlhmQ3FiR250Y3I5aDkzcFFJclRaOWFraXE5aElLWGp1WkxNNEE?oc=5"
+  },
+  {
    "date": "2026-12-19",
    "cat": "contract",
    "outlet": "OSEN",
@@ -935,7 +959,7 @@
  ],
  "newsYears": {
   "2026": {
-   "count": 89,
+   "count": 92,
    "updated": "2026-12-20",
    "file": "data/news-2026.json"
   }
