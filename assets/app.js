@@ -417,9 +417,9 @@
     if (!ents.length) return "";
     var ein = ents.filter(function (x) { return x.type === "in"; }), eout = ents.filter(function (x) { return x.type === "out"; });
     var parts = [];
-    ein.slice(0, 1).forEach(function (x) { parts.push('<span class="ce ce-in">⬆️ ' + esc(x.player) + '</span>'); });
+    ein.slice(0, 1).forEach(function (x) { parts.push('<span class="ce ce-in">↑ ' + esc(x.player) + '</span>'); });
     if (ein.length > 1) parts.push('<span class="ce ce-more">+' + (ein.length - 1) + '</span>');
-    eout.slice(0, 1).forEach(function (x) { parts.push('<span class="ce ce-out">⬇️ ' + esc(x.player) + '</span>'); });
+    eout.slice(0, 1).forEach(function (x) { parts.push('<span class="ce ce-out">↓ ' + esc(x.player) + '</span>'); });
     if (eout.length > 1) parts.push('<span class="ce ce-more">+' + (eout.length - 1) + '</span>');
     return '<div class="cal-ents">' + parts.join("") + '</div>';
   }

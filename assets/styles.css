@@ -1135,7 +1135,8 @@ details.series-item[open] summary { border-bottom: 1px solid var(--line); backgr
 /* ③ 캘린더 · 데이 모달 엔트리 배지 */
 .ev-badge.ev-entry { background: #e9e6ff; color: #3f2fa8; }
 .cal-ents { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 2px; }
-.cal-ents .ce { font-size: 9px; font-weight: 800; padding: 0 3px; border-radius: 4px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; line-height: 1.5; }
+.cal-ents .ce { font-size: 9.5px; font-weight: 800; padding: 0 3px; border-radius: 4px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; line-height: 1.5; }
+.cal-ents .ce-in, .cal-ents .ce-out { max-width: 100%; }
 .cal-ents .ce-in { background: #e6f3ef; color: #0f6b52; }
 .cal-ents .ce-out { background: #ffe9ea; color: #b50f16; }
 .cal-ents .ce-more { background: #eef1f8; color: var(--muted); }
@@ -1161,4 +1162,10 @@ details.series-item[open] summary { border-bottom: 1px solid var(--line); backgr
   .ts-overall { width: 100%; align-items: flex-start; }
   .ts-ov-pct { font-size: 30px; }
   .ts-pct { font-size: 22px; }
+}
+
+/* v4.1 모바일: 캘린더 셀 엔트리 배지가 이름까지 보이도록 폭 최적화 */
+@media (max-width: 760px) {
+  .cal-ents .ce { font-size: 8.2px; padding: 0 1px; letter-spacing: -.04em; }
+  .cal-ents { gap: 1px; }
 }
