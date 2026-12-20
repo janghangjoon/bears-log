@@ -1,0 +1,54 @@
+name: 베어스 로그 — 지난 시즌 수집 (backfill season)
+
+on:
+  workflow_dispatch:
+    inputs:
+      year:
+        description: '수집할 시즌 연도 (예: 2025, 2001)'
+        required: true
+        type: string
+        default: '2025'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bears-log-backfill
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: 체크아웃
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Python 3.11 설치
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: 최소 패키지 설치
+        run: pip install requests beautifulsoup4
+
+      - name: 시즌 수집 실행
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: python scripts/backfill_season.py --year "${{ inputs.year }}"
+
+      - name: 변경 있을 때만 커밋 & 푸시
+        if: always()
+        run: |
+          git config user.name "bears-log-bot"
+          git config user.email "bears-log-bot@users.noreply.github.com"
+          git add -A
+          if git diff --staged --quiet; then
+            echo "변경 없음 — 커밋하지 않아요."
+          else
+            git commit -m "[bot] backfill ${{ inputs.year }} season"
+            git push
+          fi
