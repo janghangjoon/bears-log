@@ -46,7 +46,7 @@
   };
   var LS_KEYS = {
     reactions: "bearslog.v1.reactions", votes: "bearslog.v1.votes", reports: "bearslog.v1.reports",
-    stadium: "bearslog.v1.stadium"
+    stadium: "bearslog.v1.stadium", voterId: "bearslog.v1.voterId"
   };
   var SHARE_BASE = "https://bears-log.pages.dev/";
   // 서버 Functions(/api/*) 연동은 기본 꺼짐(false) — 순수 정적 배포(bears-log-static)에서도
@@ -2302,42 +2302,238 @@
   }
 
   // ======================================================================
-  // 공감 리액션 & 우리 MVP 투표 (브라우저 저장 · 1경기 1표)
+  // 공감 리액션 & 우리 MVP 투표 (실시간 KV 공유 + localStorage 폴백)
+  //   GET/POST /api/reactions · GET/POST /api/mvp  (Cloudflare Pages Functions)
+  //   - KV 가 200 JSON(kvBound:true) 으로 응답하면 '실시간 합산' 공유 카운트 표시
+  //   - 404/503/HTML 폴백/네트워크 오류면 조용히 '기기 저장'(localStorage) 모드로 동작
   // ======================================================================
+  var rxLive = {};        // gameId -> { fire:n, ... }  (서버 실시간 합산)
+  var mvpLive = {};       // gameId -> { counts:{ name:n }, total:n }
+  var rxInflight = {};    // gameId -> Promise (동시 중복 GET 방지)
+  var mvpInflight = {};
+  var rxSeq = {};         // gameId -> POST 성공 시퀀스 (뒤늦게 도착한 GET 이 최신값을 덮지 않게)
+  var mvpSeq = {};
+  var rxLocalMode = {};   // gameId -> true 이면 이 세션에서 KV 없음 확인 → 불필요한 POST 생략
+  var mvpLocalMode = {};
+
+  function normalizeRxCounts(src) {
+    var out = {};
+    DATA.reactionTypes.forEach(function (rt) {
+      var n = Number(src && src[rt.id]);
+      out[rt.id] = (isFinite(n) && n > 0) ? Math.floor(n) : 0;
+    });
+    return out;
+  }
+  function normalizeMvpCounts(src) {
+    var out = {};
+    if (src && typeof src === "object") {
+      Object.keys(src).forEach(function (k) {
+        var n = Number(src[k]);
+        if (isFinite(n) && n > 0) out[k] = Math.floor(n);
+      });
+    }
+    return out;
+  }
+  function totalOfCounts(counts) {
+    return Object.keys(counts || {}).reduce(function (a, k) { return a + (counts[k] || 0); }, 0);
+  }
+  function sourceBadgeHTML(live) {
+    return live
+      ? '<span class="src-badge live" data-src-badge="live" title="모두의 리액션·표를 실시간으로 합산">실시간 합산</span>'
+      : '<span class="src-badge local" data-src-badge="local" title="이 기기 브라우저에만 저장">기기 저장</span>';
+  }
+  function fetchApiJSON(url, opts) {
+    if (typeof fetch !== "function") return Promise.resolve(null);
+    return fetch(url, opts || {}).then(function (r) {
+      if (!r || !r.ok) return null;
+      var ct = "";
+      try { ct = String(r.headers.get("content-type") || "").toLowerCase(); } catch (e) {}
+      if (ct.indexOf("json") === -1) return null; // SPA HTML 폴백(200 text/html)은 API 아님
+      return r.json().then(function (d) { return (d && d.ok === true) ? d : null; }, function () { return null; });
+    }).catch(function () { return null; });
+  }
+  function getVoterId() {
+    var id = LS.get(LS_KEYS.voterId, null);
+    if (typeof id === "string" && /^[0-9A-Za-z_-]{8,64}$/.test(id)) return id;
+    var rnd = "";
+    try {
+      var a = new Uint8Array(12);
+      window.crypto.getRandomValues(a);
+      for (var i = 0; i < a.length; i++) rnd += ("0" + a[i].toString(16)).slice(-2);
+    } catch (e) {
+      rnd = String(Date.now()) + Math.random().toString(36).slice(2, 12);
+    }
+    id = "v" + rnd.replace(/[^0-9a-z]/gi, "").slice(0, 30);
+    if (!/^[0-9A-Za-z_-]{8,64}$/.test(id)) id = "v" + String(Date.now());
+    LS.set(LS_KEYS.voterId, id);
+    return id;
+  }
+
+  // 경기 모달을 열 때마다 GET /api/reactions + /api/mvp 를 동시에 호출해 최신 공유 집계를 받아온다.
+  function loadEngagement(g) {
+    if (!g || g.cancelled) return;
+    var gid = g.id;
+    var q = encodeURIComponent(gid);
+    delete rxLocalMode[gid];
+    delete mvpLocalMode[gid];
+
+    if (!rxInflight[gid]) {
+      var rxStartSeq = rxSeq[gid] || 0;
+      rxInflight[gid] = fetchApiJSON("/api/reactions?game=" + q, { cache: "no-store", headers: { "Accept": "application/json" } })
+        .then(function (d) {
+          rxInflight[gid] = null;
+          if ((rxSeq[gid] || 0) !== rxStartSeq) return; // 그 사이 POST 성공값이 더 최신
+          if (d && d.kvBound === true && d.counts && typeof d.counts === "object") {
+            rxLive[gid] = normalizeRxCounts(d.counts);
+            delete rxLocalMode[gid];
+          } else {
+            delete rxLive[gid];
+            rxLocalMode[gid] = true;
+          }
+          if (state.openGameId === gid && BY_ID[gid]) renderModalFoot(BY_ID[gid]);
+        });
+    }
+
+    if (!mvpInflight[gid]) {
+      var mvpStartSeq = mvpSeq[gid] || 0;
+      mvpInflight[gid] = fetchApiJSON("/api/mvp?game=" + q, { cache: "no-store", headers: { "Accept": "application/json" } })
+        .then(function (d) {
+          mvpInflight[gid] = null;
+          if ((mvpSeq[gid] || 0) !== mvpStartSeq) return;
+          if (d && d.kvBound === true && d.counts && typeof d.counts === "object") {
+            var counts = normalizeMvpCounts(d.counts);
+            mvpLive[gid] = { counts: counts, total: totalOfCounts(counts) };
+            delete mvpLocalMode[gid];
+          } else {
+            delete mvpLive[gid];
+            mvpLocalMode[gid] = true;
+          }
+          if (state.openGameId === gid && BY_ID[gid]) {
+            if (state.modalTab === "vote") {
+              var bodyEl = $("#modalBody");
+              var keepScroll = bodyEl ? bodyEl.scrollTop : 0;
+              renderModalBody(BY_ID[gid]);
+              if (bodyEl) bodyEl.scrollTop = keepScroll;
+            }
+            renderModalFoot(BY_ID[gid]);
+          }
+        });
+    }
+  }
+
   function reactionCounts(g) {
     var mine = (LS.get(LS_KEYS.reactions, {})[g.id]) || {};
+    var live = rxLive[g.id];
     return DATA.reactionTypes.map(function (rt) {
-      return { def: rt, count: (g.reactionSeed[rt.id] || 0) + (mine[rt.id] ? 1 : 0), mine: !!mine[rt.id] };
+      var count = live ? (live[rt.id] || 0) : ((g.reactionSeed[rt.id] || 0) + (mine[rt.id] ? 1 : 0));
+      return { def: rt, count: count, mine: !!mine[rt.id] };
     });
   }
   function toggleReaction(g, rid) {
     var all = LS.get(LS_KEYS.reactions, {});
     var mine = all[g.id] || {};
-    if (mine[rid]) delete mine[rid]; else mine[rid] = 1;
+    var turningOn = !mine[rid];
+    if (turningOn) mine[rid] = 1; else delete mine[rid];
     all[g.id] = mine; LS.set(LS_KEYS.reactions, all);
+    var delta = turningOn ? 1 : -1;
+
+    // 낙관적 즉시 반영
+    var live = rxLive[g.id];
+    var prevCount = null;
+    if (live) {
+      prevCount = live[rid] || 0;
+      live[rid] = Math.max(0, prevCount + delta);
+      rxSeq[g.id] = (rxSeq[g.id] || 0) + 1;
+    }
     renderModalFoot(g);
-    if (API_ENABLED) apiPost("/api/reactions", { gameId: g.id, reaction: rid, on: !!mine[rid] }).catch(function () {});
+
+    // 이 세션에서 이미 KV 없음(기기 저장) 확인된 경기 → 로컬 토글만으로 동작
+    if (rxLocalMode[g.id] && !rxLive[g.id]) return;
+
+    fetchApiJSON("/api/reactions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ gameId: g.id, key: rid, delta: delta })
+    }).then(function (d) {
+      if (d && d.kvBound === true && d.counts && typeof d.counts === "object") {
+        rxSeq[g.id] = (rxSeq[g.id] || 0) + 1;
+        rxLive[g.id] = normalizeRxCounts(d.counts);
+        delete rxLocalMode[g.id];
+      } else if (rxLive[g.id] && prevCount !== null) {
+        // 실시간 모드에서 POST 실패 → 낙관적 반영 원복 후 GET 재동기화
+        rxLive[g.id][rid] = prevCount;
+        var all2 = LS.get(LS_KEYS.reactions, {});
+        var m2 = all2[g.id] || {};
+        if (turningOn) delete m2[rid]; else m2[rid] = 1;
+        all2[g.id] = m2; LS.set(LS_KEYS.reactions, all2);
+        delete rxInflight[g.id];
+        loadEngagement(g);
+      } else {
+        rxLocalMode[g.id] = true;
+      }
+      if (state.openGameId === g.id && BY_ID[g.id]) renderModalFoot(g);
+    });
   }
 
   function myVote(g) { return LS.get(LS_KEYS.votes, {})[g.id] || null; }
   function voteCounts(g) {
     var my = myVote(g);
+    var live = mvpLive[g.id];
     var arr = g.mvpCandidates.map(function (c) {
-      return { name: c.name, group: c.group, stat: c.stat, pos: c.pos, votes: (g.voteSeed[c.name] || 0) + (my === c.name ? 1 : 0), mine: my === c.name };
+      var votes = live ? (live.counts[c.name] || 0) : ((g.voteSeed[c.name] || 0) + (my === c.name ? 1 : 0));
+      return { name: c.name, group: c.group, stat: c.stat, pos: c.pos, votes: votes, mine: my === c.name };
     });
     var total = arr.reduce(function (a, b) { return a + b.votes; }, 0);
     arr.forEach(function (a) { a.pct = total ? (a.votes / total * 100) : 0; });
     var max = arr.reduce(function (m, a) { return Math.max(m, a.votes); }, -1);
     arr.forEach(function (a) { a.lead = total > 0 && a.votes === max; });
-    return { arr: arr, total: total, my: my };
+    return { arr: arr, total: total, my: my, live: !!live };
   }
   function castVote(g, name) {
     var votes = LS.get(LS_KEYS.votes, {});
     if (votes[g.id]) { toast("이미 투표했어요 · 1경기 1표"); return; }
+    if (state.voteBusy) return;
+    var liveBefore = mvpLive[g.id];
+    var prevLive = liveBefore ? { counts: Object.assign({}, liveBefore.counts), total: liveBefore.total } : null;
+
     votes[g.id] = name; LS.set(LS_KEYS.votes, votes);
+    // 낙관적 즉시 반영
+    if (liveBefore) {
+      liveBefore.counts[name] = (liveBefore.counts[name] || 0) + 1;
+      liveBefore.total = totalOfCounts(liveBefore.counts);
+      mvpSeq[g.id] = (mvpSeq[g.id] || 0) + 1;
+    }
     renderModalBody(g);
     toast("투표 완료! " + name + " 🐻 (1경기 1표)");
-    if (API_ENABLED) apiPost("/api/votes", { gameId: g.id, player: name }).catch(function () {});
+
+    if (mvpLocalMode[g.id] && !liveBefore) return; // 기기 저장 모드 확정
+    state.voteBusy = true;
+    fetchApiJSON("/api/mvp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ gameId: g.id, player: name, prevPlayer: null, voterId: getVoterId() })
+    }).then(function (d) {
+      state.voteBusy = false;
+      if (d && d.kvBound === true && d.counts && typeof d.counts === "object") {
+        mvpSeq[g.id] = (mvpSeq[g.id] || 0) + 1;
+        var counts = normalizeMvpCounts(d.counts);
+        mvpLive[g.id] = { counts: counts, total: totalOfCounts(counts) };
+        delete mvpLocalMode[g.id];
+      } else if (prevLive) {
+        // 실시간 모드에서 POST 실패 → 낙관적 표 원복 후 재동기화
+        var v2 = LS.get(LS_KEYS.votes, {});
+        if (v2[g.id] === name) { delete v2[g.id]; LS.set(LS_KEYS.votes, v2); }
+        mvpLive[g.id] = prevLive;
+        delete mvpInflight[g.id];
+        loadEngagement(g);
+      } else {
+        mvpLocalMode[g.id] = true;
+      }
+      if (state.openGameId === g.id && BY_ID[g.id]) {
+        if (state.modalTab === "vote") renderModalBody(g);
+        renderModalFoot(g);
+      }
+    });
   }
 
   // ======================================================================
@@ -2358,6 +2554,7 @@
     $("#modalBackdrop").hidden = false;
     document.body.style.overflow = "hidden";
     renderModalHead(g); renderModalTabs(g); renderModalBody(g); renderModalFoot(g);
+    loadEngagement(g);
     var c = $("#modalClose"); if (c) c.focus();
   }
 
@@ -2620,24 +2817,35 @@
     }
     var vc = voteCounts(g);
     var voted = !!vc.my;
-    var intro = '<div class="vote-intro"><b>👑 오늘의 두산 MVP 뽑기</b> — 이날 출전한 <b>두산 선수</b> 중 최고의 활약을 한 1명을 골라 주세요. <b>한 경기당 1표</b>만 행사할 수 있고, 투표 후에는 바꿀 수 없어요.</div>' +
+    var live = vc.live;
+    var showResults = voted || live;
+    var leader = (vc.arr.slice().sort(function (a, b) { return b.votes - a.votes; })[0] || {}).name || "";
+    var intro = '<div class="vote-intro"><b>👑 오늘의 두산 MVP 뽑기</b> — 이날 출전한 <b>두산 선수</b> 중 최고의 활약을 한 1명을 골라 주세요. <b>한 경기당 1표</b>만 행사할 수 있고, 투표 후에는 바꿀 수 없어요. ' + sourceBadgeHTML(live) + '</div>' +
       '<div class="vote-status ' + (voted ? "done" : "open") + '">' + (voted ? '✅ 투표 완료 · 1경기 1표 · 내 선택: ' + esc(vc.my) : '🗳️ 아직 투표하지 않았어요 · 1경기 1표') + '</div>';
     var groups = ["타자", "투수"].map(function (grp) {
       var list = vc.arr.filter(function (a) { return a.group === grp; });
       list.sort(function (a, b) { return b.votes - a.votes; });
       var rows = list.map(function (a) {
         var w = Math.max(2, Math.round(a.pct));
-        return '<button type="button" class="vote-row' + (a.mine ? " is-me" : "") + (a.lead && voted ? " is-leader" : "") + '" data-vote="' + esc(a.name) + '"' + (voted ? " disabled" : "") + '>' +
-          '<span class="vote-name">' + (a.lead && voted ? "👑 " : "") + esc(a.name) + ' <span class="vote-pos">' + esc(a.pos || "") + '</span></span>' +
+        return '<button type="button" class="vote-row' + (a.mine ? " is-me" : "") + (a.lead && showResults ? " is-leader" : "") + '" data-vote="' + esc(a.name) + '"' + (voted ? " disabled" : "") + '>' +
+          '<span class="vote-name">' + (a.lead && showResults ? "👑 " : "") + esc(a.name) + ' <span class="vote-pos">' + esc(a.pos || "") + '</span></span>' +
           '<span class="vote-stat">' + esc(a.stat) + '</span>' +
-          '<span class="vote-bar-wrap"><span class="vote-bar"><i style="width:' + (voted ? w : 0) + '%"></i></span><span class="vote-pct">' + (voted ? esc(a.pct.toFixed(1)) + "% · " + a.votes + "표" : (a.mine ? "내 선택" : "투표 전")) + '</span></span>' +
+          '<span class="vote-bar-wrap"><span class="vote-bar"><i style="width:' + (showResults ? w : 0) + '%"></i></span><span class="vote-pct">' + (showResults ? esc(a.pct.toFixed(1)) + "% · " + a.votes + "표" : (a.mine ? "내 선택" : "투표 전")) + '</span></span>' +
           '</button>';
       }).join("");
       return '<div class="vote-group"><div class="vote-group-title">' + esc(grp) + '</div><div class="vote-list">' + rows + '</div></div>';
     }).join("");
+    var hint;
+    if (live) {
+      hint = vc.total > 0
+        ? '현재 <b>' + vc.total + '표</b> 실시간 합산 · 1위 ' + esc(leader) + ' 👑'
+        : '아직 표가 없어요 · ' + (voted ? '내 선택: ' + esc(vc.my) : '첫 표를 던져 보세요!') + ' · 실시간 합산';
+    } else {
+      hint = '현재 ' + (voted ? '<b>' + vc.total + '표</b> 집계 · 1위 ' + esc(leader) + ' 👑' : '투표 전 집계 숨김 (0표에서 시작)') + ' · 기기 저장(이 브라우저에만 저장)';
+    }
     return intro +
       '<div class="vote-groups">' + groups + '</div>' +
-      '<p class="vote-hint">현재 ' + (voted ? '<b>' + vc.total + '표</b> 집계 · 1위 ' + esc((vc.arr.slice().sort(function (a, b) { return b.votes - a.votes; })[0] || {}).name || "") + ' 👑' : '투표 전 집계 숨김 (0표에서 시작)') + ' · 로컬 데모(브라우저 저장)이며 배포 시 Cloudflare KV로 집계됩니다.</p>';
+      '<p class="vote-hint">' + hint + '</p>';
   }
 
   function renderModalBody(g) {
@@ -2658,7 +2866,8 @@
       return;
     }
     var rc = reactionCounts(g);
-    foot.innerHTML = '<div class="reaction-title"><span>공감 리액션 <span style="font-weight:600;color:var(--muted-2)">— 댓글 대신 7가지 마음으로 표현해요</span></span><span class="demo-note">로컬 데모 카운트(브라우저 저장 · 0에서 시작) · 배포 시 KV 연동</span></div>' +
+    var live = !!rxLive[g.id];
+    foot.innerHTML = '<div class="reaction-title"><span>공감 리액션 <span style="font-weight:600;color:var(--muted-2)">— 댓글 대신 7가지 마음으로 표현해요</span></span>' + sourceBadgeHTML(live) + '</div>' +
       '<div class="reaction-grid">' + rc.map(function (r) {
         return '<button type="button" class="react-btn' + (r.mine ? " is-mine" : "") + '" data-react="' + esc(r.def.id) + '" aria-pressed="' + (r.mine ? "true" : "false") + '">' +
           '<span class="emoji">' + esc(r.def.emoji) + '</span><span class="lbl">' + esc(r.def.label) + '</span><span class="num">' + r.count + '</span></button>';
