@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#131230">
+  <title>베어스 로그 | BEARS LOG — 두산 베어스 2026 아카이브</title>
+  <meta name="description" content="오늘 그 경기, 친구처럼 찾아주는 두산 베어스 아카이브. 2026 정규시즌 실제 경기 기록·영상·태그 필터·검색. 팬 프로토타입.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#calendar">본문으로 건너뛰기</a>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <button type="button" class="brand" id="logoBtn" aria-label="베어스 로그 (로고)">
+        <img src="assets/logo.svg" alt="" class="brand-logo" width="42" height="42">
+        <span class="brand-text">
+          <span class="brand-name">베어스 로그</span>
+          <span class="brand-en">BEARS LOG</span>
+        </span>
+      </button>
+      <nav class="top-nav" aria-label="주요 섹션">
+        <a href="#calendar">캘린더</a>
+        <a href="#filters">태그 필터</a>
+        <a href="#games">수록 경기</a>
+        <a href="#players">선수 기록</a>
+        <a href="#news">구단 소식</a>
+        <a href="#report">제보</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-kicker">2026 SHINHAN SOL KBO LEAGUE · DOOSAN BEARS ARCHIVE</p>
+          <h1 id="heroTitle"><span class="hero-name">베어스 로그</span><span class="hero-en">BEARS LOG</span></h1>
+          <p class="hero-tagline">오늘 그 경기, 친구처럼 찾아주는 두산 베어스 아카이브</p>
+          <p class="hero-desc">2026 정규시즌 실제 경기 기록·하이라이트·직캠을 태그로 찾고, 한글 오타·자모 퍼지 검색으로도 다시 꺼내 보는 팬 프로토타입.</p>
+          <div class="hero-stats" id="heroStats" aria-label="2026 시즌 요약"></div>
+        </div>
+        <div class="hero-mascot" aria-hidden="true">
+          <div class="mascot-glow"></div>
+          <img src="assets/mascot.svg" alt="" width="230" height="251">
+        </div>
+      </div>
+    </section>
+
+    <!-- SEARCH -->
+    <section class="section search-section" id="search" aria-labelledby="searchTitle">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">SMART SEARCH</p>
+          <h2 id="searchTitle">🔍 스마트 검색 <span class="count-badge" id="searchModeBadge">로컬 검색</span></h2>
+          <p class="section-sub">한글 자모 오타 보정(예: <em>괵빈</em>, <em>끝내긔</em>, <em>역젼만루홀런</em>) + 상황 동의어 사전(<em>3연투</em>, <em>불펜털림</em>) 내장. 방문자 Gemini 호출 0회 · 의미 검색은 배포 시 Cloudflare Workers AI로 자동 보강.</p>
+        </div>
+      </div>
+      <form class="search-box" id="searchForm" role="search" autocomplete="off">
+        <input type="search" id="searchInput" name="q" placeholder="예: 끝내기, 역전승, 잠실직캠, 무실점호투, 괵빈" aria-label="경기 검색" enterkeyhint="search">
+        <button type="submit" class="btn btn-primary">찾기</button>
+        <button type="button" class="btn btn-ghost" id="searchClear" hidden>지우기</button>
+      </form>
+      <div class="chips example-chips" id="exampleChips" aria-label="검색 예시"></div>
+      <p class="search-status" id="searchStatus" aria-live="polite"></p>
+      <div class="search-results" id="searchResults"></div>
+    </section>
+
+    <!-- CALENDAR -->
+    <section class="section calendar-section" id="calendar" aria-labelledby="calendarTitle">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">2026 SEASON CALENDAR</p>
+          <h2 id="calendarTitle">📅 시즌 캘린더</h2>
+          <p class="section-sub">2026 정규시즌 144경기 전체 일정·결과 위에, 상세 아카이브가 수록된 경기를 표시합니다. 날짜를 눌러 경기 상세를 열어 보세요.</p>
+        </div>
+        <div class="cal-head-right">
+          <div class="year-toggle" id="yearToggle" role="tablist" aria-label="시즌 연도 선택">
+            <button type="button" role="tab" data-year="2026" aria-selected="true" class="is-active">2026 시즌</button>
+            <button type="button" role="tab" data-year="2027" aria-selected="false">2027 예정</button>
+          </div>
+          <div class="cal-controls">
+            <button type="button" class="icon-btn" id="calPrev" aria-label="이전 달">◀</button>
+            <div class="cal-title" id="calTitle">2026년 9월</div>
+            <button type="button" class="icon-btn" id="calNext" aria-label="다음 달">▶</button>
+          </div>
+        </div>
+      </div>
+      <div class="cal-note-2027" id="calNote2027" hidden></div>
+      <div class="month-pills" id="monthPills" aria-label="월 선택"></div>
+      <div class="cal-legend" aria-hidden="true">
+        <span><i class="dot win"></i>승</span>
+        <span><i class="dot loss"></i>패</span>
+        <span><i class="dot draw"></i>무</span>
+        <span><i class="dot cancel"></i>우천취소</span>
+        <span><i class="dot detail"></i>상세 수록</span>
+      </div>
+      <div class="cal-summary" id="calSummary"></div>
+      <div class="cal-wrap">
+        <div class="cal-dow" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAG FILTERS -->
+    <section class="section filter-section" id="filters" aria-labelledby="filtersTitle">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">MULTI TAG FILTER</p>
+          <h2 id="filtersTitle">🏷️ 세부 다중 태그 필터</h2>
+          <p class="section-sub">5대 분류에서 태그를 여러 개 고르세요. 한 경기에 해당 사실이 모두 있으면 그 경기의 태그로 전부 붙어 있습니다.</p>
+        </div>
+      </div>
+      <div class="filter-toolbar" id="filterToolbar">
+        <div class="filter-state">
+          <span class="pill pill-selected" id="selectedCount">선택 0개</span>
+          <span class="pill pill-result" id="filterResultCount">28 / 28경기</span>
+        </div>
+        <div class="filter-actions">
+          <button type="button" class="btn btn-toggle" id="modeToggle" aria-pressed="true">조건: 모두 포함 (AND)</button>
+          <button type="button" class="btn btn-ghost" id="filterReset">초기화</button>
+        </div>
+      </div>
+      <div id="tagGroups" class="tag-groups"></div>
+    </section>
+
+    <!-- GAME CARDS -->
+    <section class="section games-section" id="games" aria-labelledby="gamesTitle">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">ARCHIVED GAMES</p>
+          <h2 id="gamesTitle">🗂️ 수록 경기 <span class="count-badge" id="gamesCountBadge">28경기</span></h2>
+          <p class="section-sub">실제 확인된 보도·KBO 기록·공식 영상으로만 정리했습니다. 카드를 누르면 경기 이야기·박스스코어·영상·우리 MVP 투표가 열립니다.</p>
+        </div>
+      </div>
+      <div class="game-grid" id="gameGrid"></div>
+      <p class="empty-state" id="gamesEmpty" hidden>조건에 맞는 수록 경기가 없어요. 태그를 줄이거나 검색어를 바꿔 보세요.</p>
+    </section>
+
+    <!-- PLAYER STATS -->
+    <section class="section players-section" id="players" aria-labelledby="playersTitle">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">2026 PLAYER STATS · KBO OFFICIAL</p>
+          <h2 id="playersTitle">📊 선수별 기록 <span class="count-badge" id="playersBadge">KBO 공식 기록 기반</span></h2>
+          <p class="section-sub">KBO 공식 기록실(선수 페이지)에서 직접 수집한 2026 정규시즌 기록입니다. 투수·타자를 골라 시즌 주요 기록, 최근 5경기, 기간별 성적을 확인하세요. 수록 선수는 두산 핵심 10명이며, 나머지는 <code>scripts/sync_season.py</code>로 일괄 채울 수 있게 설계했습니다.</p>
+        </div>
+      </div>
+      <div class="player-shell" id="playerShell">
+        <div class="player-topbar">
+          <label class="player-select-wrap"><span class="ps-label">팀</span>
+            <select id="playerTeam" aria-label="팀 선택" disabled><option>두산 베어스</option></select>
+          </label>
+          <label class="player-select-wrap"><span class="ps-label">선수</span>
+            <select id="playerSelect" aria-label="선수 선택"></select>
+          </label>
+          <label class="player-select-wrap"><span class="ps-label">연도</span>
+            <select id="playerYear" aria-label="연도 선택">
+              <option value="2026" selected>2026</option>
+              <option value="2027" disabled>2027 (시즌 후 업데이트)</option>
+            </select>
+          </label>
+        </div>
+        <div class="player-meta" id="playerMeta"></div>
+        <div class="player-block-head"><h3>시즌 주요기록</h3><span class="pbl-right" id="playerSeasonLabel">2026시즌 기록</span></div>
+        <div class="kpi-card" id="playerKpi"></div>
+        <div class="player-block-head"><h3>최근 5경기</h3><span class="pbl-right">2026시즌 기록</span></div>
+        <div class="stat-scroll" id="recent5Wrap"></div>
+        <div class="player-block-head"><h3>기간별 성적</h3><span class="pbl-right">2026시즌 기록</span></div>
+        <div class="stat-scroll" id="splitsWrap"></div>
+        <div class="player-block-head"><h3>추가 시즌 기록</h3><span class="pbl-right">2026 정규시즌</span></div>
+        <div class="more-grid" id="playerMore"></div>
+        <div class="player-block-head"><h3>통산 기록</h3><span class="pbl-right">KBO 공식 기록실</span></div>
+        <div class="stat-scroll" id="careerWrap"></div>
+        <p class="player-footnote" id="playerFootnote"></p>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section class="section news-section" id="news" aria-labelledby="newsTitle">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">CLUB NEWS &amp; INTERVIEWS</p>
+          <h2 id="newsTitle">📰 구단 소식 &amp; 인터뷰</h2>
+          <p class="section-sub">2026-12-20 기준 실제 확인된 기사·인터뷰 링크만 카드로 모았습니다. 제목·한 줄 요약은 직접 정리했고, 본문은 원문 매체에서 확인하세요.</p>
+        </div>
+      </div>
+      <div class="chips news-chips" id="newsChips" role="tablist" aria-label="뉴스 카테고리"></div>
+      <div class="news-grid" id="newsGrid"></div>
+    </section>
+
+    <!-- REPORT -->
+    <section class="section report-section" id="report" aria-labelledby="reportTitle">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">FAN BEHIND-THE-SCENES</p>
+          <h2 id="reportTitle">📝 팬 비하인드 제보</h2>
+        </div>
+      </div>
+      <div class="report-card">
+        <p class="report-prompt">"공식 기사에 없는 비하인드(예: 감독님이 마운드에서 쫄리냐고 다독인 날)를 제보해 주세요!"</p>
+        <form id="reportForm" class="report-form" autocomplete="off">
+          <div class="report-row">
+            <label for="reportGame">관련 경기 (선택)</label>
+            <select id="reportGame" name="game"><option value="">선택 안 함</option></select>
+          </div>
+          <div class="report-row">
+            <label for="reportText">제보 내용</label>
+            <textarea id="reportText" name="text" rows="3" maxlength="500" required placeholder="그날 그라운드·덕아웃에서 있었던 이야기를 들려주세요."></textarea>
+          </div>
+          <div class="report-row report-row-inline">
+            <input type="text" id="reportNick" name="nick" maxlength="20" placeholder="닉네임 (선택)" aria-label="닉네임 (선택)">
+            <button type="submit" class="btn btn-primary">제보 남기기</button>
+          </div>
+        </form>
+        <p class="report-note">로컬 데모에서는 이 브라우저에만 저장됩니다. 배포 시 <code>functions/api/reports.js</code>(Cloudflare KV)로 그대로 연결할 수 있게 설계했어요.</p>
+        <ul class="report-list" id="reportList" aria-live="polite"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <img src="assets/logo.svg" alt="" width="28" height="28">
+      <div>
+        <p><strong>베어스 로그 (BEARS LOG)</strong> — 두산 베어스 팬 프로토타입 · 2026-12-20 기준</p>
+        <p class="footer-note">비공식 팬 아카이브입니다. 두산 베어스·KBO·각 언론사의 공식 사이트가 아니며, 로고·마스코트는 자체 제작한 대체 SVG입니다. 모든 기록은 공개 보도·KBO 기록·공식 영상에서 확인된 내용만 수록했습니다.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GAME MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="gameModal">
+      <div class="modal-head">
+        <button type="button" class="modal-close" id="modalClose" aria-label="닫기">✕</button>
+        <div id="modalHead"></div>
+      </div>
+      <div class="modal-tabs" role="tablist" aria-label="경기 상세 탭" id="modalTabs"></div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- PASSCODE DIALOG (Easter egg step 1) -->
+  <div class="modal-backdrop" id="passBackdrop" hidden>
+    <div class="modal pass-modal" role="dialog" aria-modal="true" aria-labelledby="passTitle">
+      <button type="button" class="modal-close" id="passClose" aria-label="닫기">✕</button>
+      <div class="pass-body">
+        <img src="assets/mascot.svg" alt="" width="96" height="105" class="pass-mascot">
+        <h3 id="passTitle">🐻 곰돌이 친구가 찾아왔어요</h3>
+        <p class="pass-desc">비밀 패스코드를 넣으면 곰돌이 친구와 수다를 떨 수 있어요.</p>
+        <form id="passForm" autocomplete="off">
+          <label for="passInput">패스코드</label>
+          <div class="pass-input-row">
+            <input type="text" id="passInput" inputmode="text" enterkeyhint="done" maxlength="12" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="패스코드" aria-describedby="passHint">
+            <button type="submit" class="btn btn-primary">문 열기</button>
+          </div>
+          <p class="pass-hint" id="passHint">힌트: 제목</p>
+          <p class="pass-error" id="passError" role="alert"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING CHAT (Easter egg step 2) -->
+  <aside class="chat-widget" id="chatWidget" hidden aria-label="곰돌이 친구 챗봇">
+    <div class="chat-head">
+      <div class="chat-id">
+        <img src="assets/mascot.svg" alt="" width="36" height="39">
+        <div>
+          <strong>곰돌이 친구</strong>
+          <span class="chat-status">로컬 데모 모드 · 실제 Gemini 호출 없음</span>
+        </div>
+      </div>
+      <button type="button" class="chat-close" id="chatClose" aria-label="채팅 닫기">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+    <div class="chat-suggest" id="chatSuggest"></div>
+    <form class="chat-form" id="chatForm" autocomplete="off">
+      <input type="text" id="chatInput" placeholder="곰돌이 친구에게 물어보세요" aria-label="채팅 입력" maxlength="200">
+      <button type="submit" class="btn btn-primary">보내기</button>
+    </form>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
