@@ -78,7 +78,15 @@
     logoTimer: null,
     chatOpen: false,
     voteBusy: false,
-    oppFilter: null
+    oppFilter: null,
+    // v4.1 맞대결 2×3 매트릭스 상태
+    mxOppPitTeam: "all",
+    mxOppBatTeam: "all",
+    mxOppPitAll: false,
+    mxOppBatAll: false,
+    mxPlayer: "박찬호",
+    mxBatter: "양의지",
+    mxPitcher: "곽빈"
   };
 
   // ---------- v3 데이터(뉴스 연도별 누적 · BEARS TV 콘텐츠 · 국제전) ----------
@@ -93,6 +101,13 @@
   var EVENT_CATS = EVENTS_DOC.categories || [];
   var SEASONS_DOC = DATA.seasons || { defaultYear: 2026, seasons: [] };
   var SEASONS = (SEASONS_DOC.seasons || []).slice();
+  // ---------- v4.1 데이터(1군 엔트리 등록·말소 · BvP · 퓨처스) ----------
+  var ENTRIES_DOC = DATA.entries2026 || { events: [], byDate: {}, byPlayer: {}, counts: {} };
+  var ENTRY_BY_ISO = (ENTRIES_DOC && ENTRIES_DOC.byDate) || {};
+  var BVP_DOC = DATA.bvp2026 || null;
+  var FUTURES_DOC = DATA.futures2026 || null;
+  function indexEntries() { ENTRY_BY_ISO = (ENTRIES_DOC && ENTRIES_DOC.byDate) || {}; }
+  function entryEventsOf(iso) { return ENTRY_BY_ISO[iso] || []; }
   var NEWS_BY_ISO = {}, CONTENT_BY_ISO = {}, INTL_BY_ISO = {}, EVENT_BY_ISO = {};
   function indexV3() {
     NEWS_BY_ISO = {}; CONTENT_BY_ISO = {}; INTL_BY_ISO = {}; EVENT_BY_ISO = {};
@@ -124,6 +139,25 @@
       NEWS = doc.news.slice(); if (doc.categories && doc.categories.length) NEWS_CATS = doc.categories;
       indexV3(); renderNews(); renderCalendar();
     }).catch(function () { /* 오프라인: DATA.news 폴백 유지 */ });
+  }
+  // v4.1: 최신 JSON 파일을 라이브에서 다시 읽어 항상 최신 상태 유지 (실패 시 data.js 내장 폴백)
+  function loadV41Data() {
+    if (typeof fetch !== "function") return;
+    fetch("data/entries-2026.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (doc) {
+      if (!doc || !doc.byDate) return;
+      ENTRIES_DOC = doc; indexEntries(); renderCalendar();
+      if (typeof renderPlayerSection === "function" && state.playerName) renderPlayerSection(state.playerName);
+    }).catch(function () { });
+    fetch("data/bvp-2026.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (doc) {
+      if (!doc || !doc.playerVsPitcher) return;
+      BVP_DOC = doc; renderAnalysis();
+      if (typeof renderPlayerSection === "function" && state.playerName) renderPlayerSection(state.playerName);
+    }).catch(function () { });
+    fetch("data/futures-2026.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (doc) {
+      if (!doc || !doc.hitters) return;
+      FUTURES_DOC = doc;
+      if (typeof renderPlayerSection === "function" && state.playerName) renderPlayerSection(state.playerName);
+    }).catch(function () { });
   }
 
   var toastTimer = null;
@@ -372,8 +406,32 @@
   function isoDateLabel(iso) { var p = iso.split("-"); return p[0] + "년 " + (+p[1]) + "월 " + (+p[2]) + "일 (" + DOW_KO[isoDow(iso)] + ")"; }
   var CAL_FILTERS = [
     { id: "all", label: "전체" }, { id: "game", label: "⚾ 경기" }, { id: "news", label: "📰 소식" },
-    { id: "content", label: "🎬 콘텐츠" }, { id: "intl", label: "🌏 국제전" }, { id: "event", label: "🏛️ 이벤트" }
+    { id: "content", label: "🎬 콘텐츠" }, { id: "intl", label: "🌏 국제전" }, { id: "event", label: "🏛️ 이벤트" },
+    { id: "entry", label: "📋 엔트리" }
   ];
+  function entryBadgeText(ents) {
+    var ein = ents.filter(function (x) { return x.type === "in"; }), eout = ents.filter(function (x) { return x.type === "out"; });
+    return (ein.length ? "등록 " + ein.length + "명" : "") + (ein.length && eout.length ? " · " : "") + (eout.length ? "말소 " + eout.length + "명" : "");
+  }
+  function entryCellHtml(ents) {
+    if (!ents.length) return "";
+    var ein = ents.filter(function (x) { return x.type === "in"; }), eout = ents.filter(function (x) { return x.type === "out"; });
+    var parts = [];
+    ein.slice(0, 1).forEach(function (x) { parts.push('<span class="ce ce-in">⬆️ ' + esc(x.player) + '</span>'); });
+    if (ein.length > 1) parts.push('<span class="ce ce-more">+' + (ein.length - 1) + '</span>');
+    eout.slice(0, 1).forEach(function (x) { parts.push('<span class="ce ce-out">⬇️ ' + esc(x.player) + '</span>'); });
+    if (eout.length > 1) parts.push('<span class="ce ce-more">+' + (eout.length - 1) + '</span>');
+    return '<div class="cal-ents">' + parts.join("") + '</div>';
+  }
+  function entryDayHTML(iso) {
+    var ents = entryEventsOf(iso);
+    if (!ents.length) return "";
+    var ein = ents.filter(function (x) { return x.type === "in"; }), eout = ents.filter(function (x) { return x.type === "out"; });
+    var chips = ein.map(function (x) { return '<span class="entry-chip in">⬆️ 등록: <b>' + esc(x.player) + '</b></span>'; }).join("") +
+      eout.map(function (x) { return '<span class="entry-chip out">⬇️ 말소: <b>' + esc(x.player) + '</b></span>'; }).join("");
+    return '<section class="day-sec entry-day-sec"><h4 class="block-title">📋 1군 엔트리 등록·말소 (' + ents.length + ')</h4><div class="entry-day-list">' + chips + '</div>' +
+      '<p class="split-note">KBO 공식 홈페이지 ‘선수 등록 현황 > 구단별 등록 현황 > 두산’의 ‘당일 1군 등록·말소’ 기준입니다(2026-03-28~10-12 매일 조회, 등록·말소가 있던 79일). 개막일(3월 28일) 초기 엔트리 구성은 KBO가 당일 등록 이벤트로 표시하지 않아 포함되지 않습니다.</p></section>';
+  }
   function renderCalFilter() {
     var box = $("#calFilter"); if (!box) return;
     box.innerHTML = CAL_FILTERS.map(function (f) {
@@ -504,41 +562,45 @@
     var offset = first.getDay();
     var html = "";
     for (var i = 0; i < offset; i++) html += '<div class="cal-cell empty" aria-hidden="true"></div>';
-    var counts = { w: 0, d: 0, l: 0, c: 0, detail: 0, news: 0, content: 0, intl: 0, event: 0 };
+    var counts = { w: 0, d: 0, l: 0, c: 0, detail: 0, news: 0, content: 0, intl: 0, event: 0, entry: 0 };
     var cf = state.calFilter;
     for (var d = 1; d <= daysInMonth; d++) {
       var iso = Y + "-" + pad2(m) + "-" + pad2(d);
       var c = CAL_MAP[iso];
       var ns = NEWS_BY_ISO[iso] || [], cts = CONTENT_BY_ISO[iso] || [], its = INTL_BY_ISO[iso] || [], evs = EVENT_BY_ISO[iso] || [];
-      var hasGame = !!c, hasEv = (ns.length + cts.length + its.length + evs.length) > 0;
+      var ents = entryEventsOf(iso);
+      var hasGame = !!c, hasEv = (ns.length + cts.length + its.length + evs.length + ents.length) > 0;
       if (hasGame) {
         if (c.result === "승") counts.w++; else if (c.result === "패") counts.l++; else if (c.result === "무") counts.d++; else counts.c++;
         if (c.gameId) counts.detail++;
       }
-      counts.news += ns.length; counts.content += cts.length; counts.intl += its.length; counts.event += evs.length;
+      counts.news += ns.length; counts.content += cts.length; counts.intl += its.length; counts.event += evs.length; counts.entry += ents.length;
       if (!hasGame && !hasEv) {
         html += '<div class="cal-cell cal-plain' + (cf !== "all" ? " is-dim" : "") + '" data-iso="' + iso + '" role="button" tabindex="0" aria-label="' + esc(isoDateLabel(iso) + " 상세 열기 (수록된 소식·콘텐츠 없음)") + '"><div class="cal-day"><span>' + d + '</span></div></div>';
         continue;
       }
-      var match = cf === "all" || (cf === "game" && hasGame) || (cf === "news" && ns.length) || (cf === "content" && cts.length) || (cf === "intl" && its.length) || (cf === "event" && evs.length);
+      var match = cf === "all" || (cf === "game" && hasGame) || (cf === "news" && ns.length) || (cf === "content" && cts.length) || (cf === "intl" && its.length) || (cf === "event" && evs.length) || (cf === "entry" && ents.length);
       var rc = hasGame ? resClass(c.result) : "" ;
       var isDetail = hasGame && !!c.gameId;
       var classes = hasGame ? ("cal-cell has-game r-" + rc + (isDetail ? " has-detail" : " cal-noDetail")) : "cal-cell has-event";
       if (hasEv) classes += " has-ev";
+      if (ents.length) classes += " has-ents";
       if (!match) classes += " is-dim";
       var scoreText = hasGame ? (c.result === "취소" ? "우천취소" : (c.ds + " : " + c.oppScore)) : "";
       var haTxt = c && c.ha === "홈" ? "vs" : "@";
       var evHtml = "";
+      if (ents.length) evHtml += '<span class="ev-badge ev-entry" title="1군 엔트리 등록·말소 ' + ents.length + '건 (' + esc(entryBadgeText(ents)) + ')">📋' + (ents.length > 1 ? ents.length : '') + '</span>';
       if (evs.length) evHtml += '<span class="ev-badge ev-event" title="구단·KBO 이벤트 ' + evs.length + '건">🏛️' + (evs.length > 1 ? evs.length : '') + '</span>';
       if (its.length) evHtml += '<span class="ev-badge ev-intl" title="국제전 ' + its.length + '경기">🌏' + (its.length > 1 ? its.length : '') + '</span>';
       if (ns.length) evHtml += '<span class="ev-badge ev-news" title="소식·인터뷰 ' + ns.length + '건">📰' + (ns.length > 1 ? ns.length : '') + '</span>';
       if (cts.length) evHtml += '<span class="ev-badge ev-content" title="BEARS TV 콘텐츠 ' + cts.length + '편">🎬' + (cts.length > 1 ? cts.length : '') + '</span>';
-      var aria = isoDateLabel(iso) + (hasGame ? (" " + c.opp + "전 " + c.result) : "") + (ns.length ? " · 소식 " + ns.length + "건" : "") + (cts.length ? " · 콘텐츠 " + cts.length + "편" : "") + (its.length ? " · 국제전 " + its.length + "경기" : "") + (evs.length ? " · 구단·KBO 이벤트 " + evs.length + "건" : "") + " 상세 열기";
+      var aria = isoDateLabel(iso) + (hasGame ? (" " + c.opp + "전 " + c.result) : "") + (ents.length ? " · 1군 엔트리 " + entryBadgeText(ents) : "") + (ns.length ? " · 소식 " + ns.length + "건" : "") + (cts.length ? " · 콘텐츠 " + cts.length + "편" : "") + (its.length ? " · 국제전 " + its.length + "경기" : "") + (evs.length ? " · 구단·KBO 이벤트 " + evs.length + "건" : "") + " 상세 열기";
       html += '<div class="' + classes + '" data-iso="' + iso + '" role="button" tabindex="0" aria-label="' + esc(aria) + '">' +
         '<div class="cal-day"><span>' + d + '</span>' + (isDetail ? '<span class="star" title="상세 수록">★</span>' : '') + '</div>' +
         (hasGame ? ('<div class="cal-opp">' + haTxt + ' ' + esc(c.opp) + '</div><div class="cal-score">' + esc(scoreText) + '</div>' +
           (isDetail && c.result !== "취소" ? '<div class="cal-tag">' + (BY_ID[c.gameId] ? esc(BY_ID[c.gameId].deck) : '') + '</div>' : '') +
           '<span class="verdict">' + esc(c.result) + '</span>') : '') +
+        entryCellHtml(ents) +
         '<div class="cal-ev">' + evHtml + '</div>' +
         '</div>';
     }
@@ -547,7 +609,7 @@
     for (var t = 0; t < trail; t++) html += '<div class="cal-cell empty" aria-hidden="true"></div>';
     $("#calGrid").innerHTML = html;
     $("#calSummary").textContent = Y + "년 " + m + "월 · " + (counts.w + counts.d + counts.l) + "경기 " + counts.w + "승 " + counts.d + "무 " + counts.l + "패" + (counts.c ? " · 우천취소 " + counts.c : "") + " · 상세 수록 " + counts.detail + "경기(★)" +
-      " · 📰 소식 " + counts.news + " · 🎬 콘텐츠 " + counts.content + " · 🌏 국제전 " + counts.intl + " · 🏛️ 이벤트 " + counts.event;
+      " · 📰 소식 " + counts.news + " · 🎬 콘텐츠 " + counts.content + " · 🌏 국제전 " + counts.intl + " · 🏛️ 이벤트 " + counts.event + " · 📋 엔트리 " + counts.entry + "건";
   }
 
   function renderCalLegend() {
@@ -556,7 +618,7 @@
     if (state.year === 2027) {
       lg.innerHTML = '<span><span class="ha-badge home">홈(잠실)</span> 네이비</span><span><span class="ha-badge away">원정</span> 아웃라인</span><span>날짜를 누르면 시간·구장 안내</span>';
     } else {
-      lg.innerHTML = '<span><i class="dot win"></i>승</span><span><i class="dot loss"></i>패</span><span><i class="dot draw"></i>무</span><span><i class="dot cancel"></i>우천취소</span><span><i class="dot detail"></i>상세 수록</span><span class="ev-badge ev-news">📰</span> 소식·인터뷰<span class="ev-badge ev-content">🎬</span> BEARS TV 콘텐츠<span class="ev-badge ev-intl">🌏</span> 국제전<span class="ev-badge ev-event">🏛️</span> 구단·KBO 이벤트';
+      lg.innerHTML = '<span><i class="dot win"></i>승</span><span><i class="dot loss"></i>패</span><span><i class="dot draw"></i>무</span><span><i class="dot cancel"></i>우천취소</span><span><i class="dot detail"></i>상세 수록</span><span class="ev-badge ev-entry">📋</span> 1군 엔트리 등록·말소<span class="ev-badge ev-news">📰</span> 소식·인터뷰<span class="ev-badge ev-content">🎬</span> BEARS TV 콘텐츠<span class="ev-badge ev-intl">🌏</span> 국제전<span class="ev-badge ev-event">🏛️</span> 구단·KBO 이벤트';
     }
   }
 
@@ -1177,16 +1239,17 @@
     var vso = playerVsOppHTML(p.name);
     var vsoEl = $("#playerVsOpp"); if (vsoEl) vsoEl.innerHTML = vso.html;
     var vsoLb = $("#playerVsOppLabel"); if (vsoLb) vsoLb.textContent = vso.label;
+    renderPlayerExtras(p);
     $("#playerMore").innerHTML = (p.more || []).filter(function (m) { return m.v != null && m.v !== ""; }).map(function (m) {
       return '<div class="more-item"><span class="m-k">' + esc(m.k) + '</span><span class="m-v">' + esc(m.v) + '</span></div>';
     }).join("");
-    $("#careerWrap").innerHTML = isCore ? careerHTML(p) : '<p class="split-note">통산 기록은 KBO 공식 기록실 수록 선수(핵심 10명)만 제공합니다. 이 선수의 2026 시즌 전체 출장은 아래 출장 일지에서 볼 수 있어요.</p>';
+    $("#careerWrap").innerHTML = isCore ? careerHTML(p) : '<p class="split-note">2026 1군 기록이 없는 선수라 통산 기록이 없습니다(KBO 공식 기록실 선수 페이지 2026 성적 ‘기록이 없습니다’). 선수 등록 이력은 위 📋 2026 1군 등록/말소 이력을 참고하세요.</p>';
     var warNote = p.war && p.war.value != null
       ? 'WAR ' + p.war.value.toFixed(2) + ' — ' + p.war.source
       : 'WAR — (공식 집계 미확인)';
     $("#playerFootnote").innerHTML = isCore
-      ? '<b>출처</b> · KBO 공식 기록실 선수 페이지(' + esc(p.source.label) + '), 최근 5경기 투구수·승/세이브/홀드는 kbo-dashboard 박스스코어(KBO 기록 기반) 대조 · 수집일 2026-12-20 · ' + esc(warNote) + '. ' + (prof["생년월일"] ? '' : '')
-      : '<b>출처</b> · ' + esc(p.source.label) + (p.source.url ? ' (<a href="' + esc(p.source.url) + '" target="_blank" rel="noopener noreferrer">공식 홈페이지 →</a>)' : '') + ' · 2026-12-20 기준. 이 선수의 ERA·타율 등은 144경기 박스스코어 단순 합산이라 KBO 공식 기록(사사구·희생타 등 반영)과 소수점 차이가 있을 수 있습니다.';
+      ? '<b>출처</b> · KBO 공식 기록실 선수 페이지(' + esc(p.source.label) + ') 기본·경기별·통산 기록, 최근 5경기 투구수·승/세이브/홀드는 kbo-dashboard 박스스코어(KBO 기록 기반) 대조 · 사구(HBP)는 KBO 경기별기록 월별 HBP 합계, 선발(GS)은 144경기 박스스코어 ‘선발’ 표기 집계 · 수비·퓨처스·엔트리는 KBO 공식 수비 기록·퓨처스리그·선수 등록 현황 · 수집일 2026-12-20 · ' + esc(warNote) + '.'
+      : '<b>출처</b> · ' + esc(p.source.label) + (p.source.url ? ' (<a href="' + esc(p.source.url) + '" target="_blank" rel="noopener noreferrer">공식 홈페이지 →</a>)' : '') + ' · 2026-12-20 기준. 이 선수는 KBO 공식 기록실 2026 1군 성적이 ‘기록이 없습니다’로 확인되어 공식 명단 정보와 퓨처스 기록만 표시합니다.';
     $("#playersBadge").textContent = "전체 선수단 " + PLAYERS.length + "명 · 출전 " + PLAYERS.filter(function (x) { return x.inBox !== false; }).length + "명";
     var $logCnt = $("#playerLogCount"); if ($logCnt) $logCnt.textContent = p.name + " · 2026 정규시즌 출장 " + Object.keys(playerAppearances(p.name)).length + "경기";
     $("#playerGamesLog").innerHTML = playerGamesLogHTML(p);
@@ -1240,6 +1303,91 @@
       labels.push("투수");
     }
     return { html: parts.join("") + '<p class="vso-note">2026 정규시즌 144경기 박스스코어를 상대 구단별로 자동 합산했습니다(추가 수집 0). ERA = 자책×9÷이닝, WHIP = (피안타+볼넷)÷이닝 · 박스 점표기 이닝은 KBO 방식(0.1=⅓, 0.2=⅔)입니다.</p>', label: labels.join("·") + " · 9개 구단 상대 전적" };
+  }
+
+  // ======================================================================
+  // v4.1: 선수 상세 확장 — BvP · 수비 기록 · 퓨처스(2군) · 1군 등록/말소 이력
+  // ======================================================================
+  function defenseHTML(p) {
+    var d = p.defense;
+    if (!d || !d.rows || !d.rows.length) return '<p class="split-note">2026 1군 수비 기록이 없습니다(KBO 공식 수비 기록 미수록 · 1군 출전 기록 없음).</p>';
+    var hasC = d.rows.some(function (r) { return r.pos === "포수"; });
+    var head = '<th class="sticky-l1">포지션</th><th>경기</th><th>선발</th><th>수비이닝</th><th>실책</th><th>자살</th><th>보살</th><th>병살</th><th>수비율</th>' +
+      (hasC ? '<th>포일</th><th>도루허용</th><th>도루저지</th><th>저지율</th>' : '');
+    var rows = d.rows.map(function (r) {
+      return '<tr><td class="sticky-l1">' + esc(r.pos) + '</td><td>' + esc(r.g) + '</td><td>' + esc(r.gs) + '</td><td>' + esc(r.ip) + '</td><td>' + esc(r.e) + '</td><td>' + esc(r.po) + '</td><td>' + esc(r.a) + '</td><td>' + esc(r.dp) + '</td><td>' + esc(r.fpt) + '</td>' +
+        (hasC ? '<td>' + (r.pos === "포수" ? esc(r.pb) : "—") + '</td><td>' + (r.pos === "포수" ? esc(r.sb) : "—") + '</td><td>' + (r.pos === "포수" ? esc(r.cs) : "—") + '</td><td>' + (r.pos === "포수" ? esc(r.csPct) : "—") + '</td>' : '') + '</tr>';
+    }).join("");
+    var t = d.totals || {};
+    var totalRow = '<tr class="total-row"><td class="sticky-l1">합계</td><td>—</td><td>—</td><td>' + esc(t.ip || "—") + '</td><td>' + esc(t.e || "0") + '</td><td>' + esc(t.po || "0") + '</td><td>' + esc(t.a || "0") + '</td><td>' + esc(t.dp || "0") + '</td><td>' + esc(t.fpt || "-") + '</td>' +
+      (hasC ? '<td>' + esc(t.pb || "0") + '</td><td>' + esc(t.sb || "0") + '</td><td>' + esc(t.cs || "0") + '</td><td>' + esc(t.csPct || "-") + '</td>' : '') + '</tr>';
+    return '<table class="stat-table"><thead><tr>' + head + '</tr></thead><tbody>' + rows + totalRow + '</tbody></table>' +
+      '<p class="split-note">출처: KBO 공식 기록실 수비 기록(Record/Player/Defense/Basic.aspx · 두산 필터) · 포지션별 경기·선발·수비이닝·실책(E)·자살(PO)·보살(A)·병살(DP)·수비율(FPCT), 포수는 포일(PB)·도루 허용(SB)·도루 저지(CS)·저지율입니다. 수비 경기 수는 포지션별로 각각 집계되어 합계가 실제 출장 경기 수보다 많을 수 있습니다(합계 행은 — 표기).</p>';
+  }
+  function futuresHTML(p) {
+    var f = p.futures;
+    if (!f || !f.stats) return '<p class="split-note">2026 KBO 퓨처스리그 기록이 확인되지 않습니다(퓨처스리그 출전 기록 없음 · KBO 공식 기록실 퓨처스 선수 기록 조회 기준).</p>';
+    var s = f.stats;
+    if (f.type === "hitter") {
+      return '<table class="stat-table"><thead><tr><th class="sticky-l1">구분</th><th>경기</th><th>타석</th><th>타수</th><th>득점</th><th>안타</th><th>2루타</th><th>3루타</th><th>홈런</th><th>타점</th><th>도루</th><th>볼넷</th><th>사구</th><th>삼진</th><th>타율</th><th>출루율</th><th>장타율</th></tr></thead><tbody>' +
+        '<tr><td class="sticky-l1">퓨처스</td><td>' + esc(s.G) + '</td><td>' + esc(s.PA) + '</td><td>' + esc(s.AB) + '</td><td>' + esc(s.R) + '</td><td>' + esc(s.H) + '</td><td>' + esc(s["2B"]) + '</td><td>' + esc(s["3B"]) + '</td><td>' + esc(s.HR) + '</td><td>' + esc(s.RBI) + '</td><td>' + esc(s.SB) + '</td><td>' + esc(s.BB) + '</td><td>' + esc(s.HBP) + '</td><td>' + esc(s.SO) + '</td><td>' + esc(s.AVG) + '</td><td>' + esc(s.OBP) + '</td><td>' + esc(s.SLG) + '</td></tr></tbody></table>' +
+        '<p class="split-note">출처: KBO 공식 기록실 퓨처스리그 선수 기록(2026 시즌 · 팀=두산, Futures/Player/Hitter.aspx).</p>';
+    }
+    return '<table class="stat-table"><thead><tr><th class="sticky-l1">구분</th><th>경기</th><th>ERA</th><th>승</th><th>패</th><th>세</th><th>홀</th><th>승률</th><th>이닝</th><th>피안타</th><th>피홈런</th><th>볼넷</th><th>사구</th><th>탈삼진</th><th>실점</th><th>자책</th></tr></thead><tbody>' +
+      '<tr><td class="sticky-l1">퓨처스</td><td>' + esc(s.G) + '</td><td>' + esc(s.ERA) + '</td><td>' + esc(s.W) + '</td><td>' + esc(s.L) + '</td><td>' + esc(s.SV) + '</td><td>' + esc(s.HLD) + '</td><td>' + esc(s.WPCT) + '</td><td>' + esc(s.IP) + '</td><td>' + esc(s.H) + '</td><td>' + esc(s.HR) + '</td><td>' + esc(s.BB) + '</td><td>' + esc(s.HBP) + '</td><td>' + esc(s.SO) + '</td><td>' + esc(s.R) + '</td><td>' + esc(s.ER) + '</td></tr></tbody></table>' +
+      '<p class="split-note">출처: KBO 공식 기록실 퓨처스리그 선수 기록(2026 시즌 · 팀=두산, Futures/Player/Pitcher.aspx).</p>';
+  }
+  function playerBvpHTML(p) {
+    var B = BVP_DOC;
+    if (!B || !B.playerVsPitcher) return '<p class="split-note">맞대결(BvP) 데이터를 불러오는 중이에요…</p>';
+    if (p.group !== "투수") {
+      var batts = B.playerVsPitcher.batters || [];
+      if (batts.indexOf(p.name) === -1) return { html: '<p class="split-note">BvP(상대 투수 맞대결)는 KBO 공식 기록실 ‘투수 VS 타자’ 공개 조회로 핵심 타자 ' + batts.length + '명만 수집했습니다. ' + esc(p.name) + ' 선수는 조사 대상 밖이에요 — 위 🆚 상대팀별 전적을 참고해 주세요.</p>', label: "핵심 타자만 수집" };
+      var rows = B.playerVsPitcher.rows.filter(function (r) { return r.batter === p.name; });
+      var h = rows.map(function (r) {
+        return '<tr><td class="sticky-l1">' + esc(r.pitcher) + '</td><td>' + esc(r.pitTeam) + '</td><td>' + r.pa + '</td><td>' + r.ab + '</td><td>' + r.h + '</td><td>' + r.b2 + '</td><td>' + r.b3 + '</td><td class="' + (+r.hr > 0 ? 'em-hit' : '') + '">' + r.hr + '</td><td>' + r.rbi + '</td><td>' + r.bb + '</td><td>' + r.hbp + '</td><td>' + r.so + '</td><td>' + esc(r.avg) + '</td><td>' + esc(r.obp) + '</td><td>' + esc(r.slg) + '</td><td>' + esc(r.ops) + '</td></tr>';
+      }).join("");
+      return { html: '<table class="stat-table"><thead><tr><th class="sticky-l1">상대 투수</th><th>소속</th><th>타석</th><th>타수</th><th>안타</th><th>2루타</th><th>3루타</th><th>홈런</th><th>타점</th><th>볼넷</th><th>사구</th><th>삼진</th><th>타율</th><th>출루율</th><th>장타율</th><th>OPS</th></tr></thead><tbody>' + h + '</tbody></table>' +
+        '<p class="split-note">출처: KBO 공식 기록실 ‘투수 VS 타자’(Record/Etc/HitVsPit.aspx) 2026년 최종 · ' + esc(p.name) + ' 선수가 2026 시즌 두산전 10이닝 이상 상대 투수 ' + (B.playerVsPitcher.pitchersCount || "") + '명과 실제로 맞대결한 기록만 싣습니다(전체 조합 전수 수집 아님).</p>', label: "우리 타자 vs 상대 투수 · " + rows.length + "명의 투수" };
+    }
+    var pits = B.playerVsBatter.pitchers || [];
+    if (pits.indexOf(p.name) === -1) return { html: '<p class="split-note">BvP(상대 타자 맞대결)는 KBO 공식 기록실 ‘투수 VS 타자’ 공개 조회로 핵심 투수 ' + pits.length + '명만 수집했습니다. ' + esc(p.name) + ' 선수는 조사 대상 밖이에요 — 위 🆚 상대팀별 전적을 참고해 주세요.</p>', label: "핵심 투수만 수집" };
+    var rows2 = B.playerVsBatter.rows.filter(function (r) { return r.pitcher === p.name; });
+    var h2 = rows2.map(function (r) {
+      return '<tr><td class="sticky-l1">' + esc(r.batter) + '</td><td>' + esc(r.hitTeam) + '</td><td>' + r.pa + '</td><td>' + r.ab + '</td><td>' + r.h + '</td><td>' + r.b2 + '</td><td>' + r.b3 + '</td><td class="' + (+r.hr > 0 ? 'em-hit' : '') + '">' + r.hr + '</td><td>' + r.rbi + '</td><td>' + r.bb + '</td><td>' + r.hbp + '</td><td>' + r.so + '</td><td>' + esc(r.avg) + '</td><td>' + esc(r.obp) + '</td><td>' + esc(r.slg) + '</td><td>' + esc(r.ops) + '</td></tr>';
+    }).join("");
+    return { html: '<table class="stat-table"><thead><tr><th class="sticky-l1">상대 타자</th><th>소속</th><th>타석</th><th>타수</th><th>안타</th><th>2루타</th><th>3루타</th><th>홈런</th><th>타점</th><th>볼넷</th><th>사구</th><th>삼진</th><th>상대 타율</th><th>출루율</th><th>장타율</th><th>OPS</th></tr></thead><tbody>' + h2 + '</tbody></table>' +
+      '<p class="split-note">출처: KBO 공식 기록실 ‘투수 VS 타자’ 2026년 최종 · 상대 타자(각 팀의 두산전 타수 상위 4명) ' + (B.playerVsBatter.battersCount || "") + '명 중 ' + esc(p.name) + ' 선수와 실제로 맞대결한 기록만 싣습니다. 표의 타율·OPS는 상대 타자가 우리 투수를 상대로 기록한 성적입니다.</p>', label: "우리 투수 vs 상대 타자 · " + rows2.length + "명의 타자" };
+  }
+  function playerEntryHTML(p) {
+    var en = p.entry || {};
+    var evs = (ENTRIES_DOC && ENTRIES_DOC.byPlayer && ENTRIES_DOC.byPlayer[p.name]) || en.events || [];
+    var html = "";
+    if (evs.length) {
+      html += '<div class="entry-tl">' + evs.map(function (e) {
+        return '<span class="etl-item"><b class="etl-date">' + esc(e.date.replace(/-/g, ".")) + '</b><span class="etl-badge ' + (e.type === "in" ? "in" : "out") + '">' + (e.type === "in" ? "⬆️ 1군 등록" : "⬇️ 1군 말소") + '</span></span>';
+      }).join('<i class="etl-arrow" aria-hidden="true">→</i>') + '</div>';
+    } else {
+      html += '<p class="split-note">2026 시즌 중 KBO 일자별 1군 등록·말소 변동이 없습니다' + (en.daysIn ? ' (시즌 엔트리 등록 일수 ' + en.daysIn + '일)' : '') + '.</p>';
+    }
+    if (en.daysIn || en.daysOut) {
+      var il = (en["in"] || []).filter(function (x) { return x.note; });
+      html += '<p class="split-note">KBO 공식 선수 페이지 기준 — 2026 엔트리 등록 일수 <b>' + (en.daysIn || 0) + '일</b> · 말소 일수 <b>' + (en.daysOut || 0) + '일</b>' +
+        (il.length ? ' · ' + il.map(function (x) { return esc(x.note) + ' ' + esc(x.start.replace(/-/g, ".")) + '~' + esc(x.end.replace(/-/g, ".")) + (x.days ? " (" + esc(x.days) + "일)" : ""); }).join(", ") : '') + '</p>';
+    }
+    html += '<p class="split-note">일자별 등록·말소는 KBO 공식 홈페이지 ‘선수 등록 현황(일자별 등·말소 현황)’ 두산 탭을 2026-03-28~10-12 매일 조회한 기록입니다.</p>';
+    return html;
+  }
+  function renderPlayerExtras(p) {
+    var bvp = playerBvpHTML(p);
+    var bvpEl = $("#playerBvp"); if (bvpEl) bvpEl.innerHTML = bvp.html;
+    var bvpLb = $("#playerBvpLabel"); if (bvpLb) bvpLb.textContent = bvp.label || "";
+    var dEl = $("#playerDefense"); if (dEl) dEl.innerHTML = defenseHTML(p);
+    var dLb = $("#playerDefenseLabel"); if (dLb) dLb.textContent = p.defense ? "KBO 공식 수비 기록 · 포지션별" : "수비 기록 없음";
+    var fEl = $("#playerFutures"); if (fEl) fEl.innerHTML = futuresHTML(p);
+    var fLb = $("#playerFuturesLabel"); if (fLb) fLb.textContent = p.futures ? "KBO 퓨처스리그 공식 기록" : "퓨처스 기록 미확인";
+    var eEl = $("#playerEntry"); if (eEl) eEl.innerHTML = playerEntryHTML(p);
+    var eLb = $("#playerEntryLabel"); if (eLb) eLb.textContent = "KBO 공식 일자별 등록·말소";
   }
 
   function focusPlayer(name) {
@@ -1492,8 +1640,188 @@
     }).join("");
   }
 
+  // ======================================================================
+  // v4.1: 2026 팀 승률 종합 요약 카드 (144경기 games.json 실시간 검산)
+  // ======================================================================
+  function tsBucket(list) {
+    var w = 0, d = 0, l = 0;
+    list.forEach(function (g) { if (g.result === "승") w++; else if (g.result === "패") l++; else if (g.result === "무") d++; });
+    var denom = w + l;
+    return { n: list.length, w: w, d: d, l: l, pct: denom ? w / denom : null };
+  }
+  function firstScorerOf(g) {
+    if (!g.line || !g.line.teams) return null;
+    var ds = g.line.teams["두산"], op = g.line.teams[g.opp];
+    if (!ds || !op) return null;
+    var a = ds.runs || [], b = op.runs || [];
+    var len = Math.max(a.length, b.length);
+    for (var i = 0; i < len; i++) {
+      var x = parseInt(a[i], 10) || 0, y = parseInt(b[i], 10) || 0;
+      if (x > 0 || y > 0) return x > 0 ? "ds" : "opp";
+    }
+    return null;
+  }
+  function isExtraGame(g) {
+    return !!(g.line && g.line.innings && g.line.innings.length > 9);
+  }
+  function teamSummaryData() {
+    var played = GAMES.filter(function (g) { return !g.cancelled && g.result && g.result !== "취소"; });
+    var firstDs = [], firstOpp = [], noFirstRun = 0;
+    played.forEach(function (g) {
+      var fs = firstScorerOf(g);
+      if (fs === "ds") firstDs.push(g); else if (fs === "opp") firstOpp.push(g); else noFirstRun++;
+    });
+    var oneRun = played.filter(function (g) { return Math.abs((+g.dsScore || 0) - (+g.oppScore || 0)) === 1; });
+    var extra = played.filter(isExtraGame);
+    var wd = played.filter(function (g) { return ["화", "수", "목", "금"].indexOf(g.day) !== -1; });
+    var we = played.filter(function (g) { return ["토", "일"].indexOf(g.day) !== -1; });
+    return {
+      played: played, n: played.length,
+      all: tsBucket(played),
+      home: tsBucket(played.filter(function (g) { return g.ha === "홈"; })),
+      away: tsBucket(played.filter(function (g) { return g.ha !== "홈"; })),
+      first: tsBucket(firstDs), firstOpp: tsBucket(firstOpp), noFirstRun: noFirstRun,
+      oneRun: tsBucket(oneRun), extra: tsBucket(extra), weekday: tsBucket(wd), weekend: tsBucket(we),
+      monday: played.filter(function (g) { return g.day === "월"; }).length
+    };
+  }
+  function pctTxt(p) { return p == null ? "-" : p.toFixed(3).replace(/^0/, ""); }
+  function tsCardHTML(label, sub, b, note) {
+    if (!b || !b.n) return '<div class="ts-item is-none"><div class="ts-label">' + esc(label) + '</div><div class="ts-pct">-</div><div class="ts-rec">경기 없음</div></div>';
+    var wp = b.w + b.l ? Math.round(b.w / (b.w + b.l) * 100) : 0;
+    return '<div class="ts-item"><div class="ts-label">' + esc(label) + (sub ? '<span class="ts-sub">' + esc(sub) + '</span>' : '') + '</div>' +
+      '<div class="ts-pct">' + esc(pctTxt(b.pct)) + '</div>' +
+      '<div class="ts-rec">' + b.w + '승 ' + b.l + '패' + (b.d ? ' ' + b.d + '무' : '') + ' <span class="ts-n">(' + b.n + '경기)</span></div>' +
+      '<div class="ts-bar"><i style="width:' + Math.max(0, Math.min(100, wp)) + '%"></i></div>' +
+      (note ? '<div class="ts-note">' + esc(note) + '</div>' : '') + '</div>';
+  }
+  function renderTeamSummary() {
+    var box = $("#teamSummaryCard"); if (!box) return;
+    var d = teamSummaryData();
+    if (!d.n) { box.innerHTML = '<p class="box-empty">표시할 2026 시즌 경기 기록이 없어요.</p>'; return; }
+    var a = d.all;
+    box.innerHTML = '<div class="ts-head">' +
+      '<div class="ts-title"><span class="ts-kicker">2026 TEAM SUMMARY · 두산 베어스</span><h3>📊 2026 팀 승률 종합 요약</h3><p class="ts-desc">144경기 <code>games.json</code> 원자료를 불러올 때마다 실시간으로 다시 계산합니다(추가 수집 0 · 제미나이 0회).</p></div>' +
+      '<div class="ts-overall"><span class="ts-ov-k">전체 승률</span><span class="ts-ov-pct">' + esc(pctTxt(a.pct)) + '</span><span class="ts-ov-rec">' + a.w + '승 ' + a.l + '패 ' + a.d + '무 · ' + a.n + '경기</span><span class="ts-ov-note">승률 = 승 ÷ (승+패) · KBO 공식 기준(무승부 제외)</span></div>' +
+      '</div>' +
+      '<div class="ts-grid">' +
+        tsCardHTML("🏠 홈 승률", "잠실", d.home) +
+        tsCardHTML("✈️ 원정 승률", "원정", d.away) +
+        tsCardHTML("🥇 선취점 시 승률", "먼저 득점", d.first) +
+        tsCardHTML("🥈 피선취점 시 승률", "상대가 먼저 득점", d.firstOpp) +
+        tsCardHTML("🔥 1점차 승률", "점수차 1", d.oneRun) +
+        tsCardHTML("⏱️ 연장전 승률", "10회 이상", d.extra) +
+        tsCardHTML("📅 평일 승률", "화~금", d.weekday) +
+        tsCardHTML("🎉 주말 승률", "토·일", d.weekend) +
+      '</div>' +
+      '<p class="analysis-foot">원천: <b>data/games.json</b> 2026 정규시즌 ' + d.n + '경기(취소 1경기 제외) · <b>선취점/피선취점</b>은 경기별 이닝별 스코어(line)에서 양 팀 중 먼저 득점한 팀으로 판정(무득점 무승부 ' + d.noFirstRun + '경기는 제외) · <b>연장전</b>은 이닝 표가 9회를 넘는 경기 · <b>1점차</b>는 최종 점수차 1점 · <b>평일</b>은 화~금, <b>주말</b>은 토·일 경기 기준' + (d.monday ? ' (월요일 편성 경기 ' + d.monday + '경기는 어느 구분에도 넣지 않음)' : '') + '입니다.</p>';
+  }
+
+  // ======================================================================
+  // v4.1: 맞대결 2×3 매트릭스 — 우리 팀/우리 선수 × 상대 팀/상대 투수/상대 타자
+  // ======================================================================
+  function mxNum(v, digits) { return (v == null || isNaN(v)) ? "-" : (+v).toFixed(digits == null ? 2 : digits); }
+  function mxAvg(v) { return (v == null || isNaN(v)) ? "-" : (+v).toFixed(3).replace(/^0/, ""); }
+  function mxOpts(list, cur) { return list.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === cur ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join(""); }
+  function renderMatchupMatrix() {
+    var box = $("#matchupMatrix"); if (!box) return;
+    var B = BVP_DOC;
+    if (!B || !B.playerVsPitcher) { box.innerHTML = '<p class="box-empty">맞대결 데이터를 불러오는 중이에요…</p>'; return; }
+    var teams = ["LG", "한화", "SSG", "삼성", "NC", "KT", "롯데", "KIA", "키움"];
+    // ① 우리 팀 vs 상대 팀 (v4 h2h 요약)
+    var cal = playedCal(), om = {};
+    cal.forEach(function (c) { var o = om[c.opp] || (om[c.opp] = { w: 0, d: 0, l: 0 }); if (c.result === "승") o.w++; else if (c.result === "무") o.d++; else if (c.result === "패") o.l++; });
+    var arr = Object.keys(om).map(function (k) { return { opp: k, w: om[k].w, d: om[k].d, l: om[k].l }; });
+    var best = arr.slice().sort(function (x, y) { return y.w - x.w || x.l - y.l; })[0] || null;
+    var worst = arr.slice().sort(function (x, y) { return y.l - x.l || x.w - y.w; })[0] || null;
+    var teamOppCell = '<article class="mx-cell mx-c1"><div class="mx-cell-head"><span class="mx-tag t1">상대 팀</span><h4>우리 팀(두산) vs 상대 팀</h4></div>' +
+      '<p class="mx-desc">9개 구단 상대 전적은 위 <b>‘우리 팀(두산) vs 상대 팀’ 표</b>에서 승·패·무·승률·평균 득실점을 확인할 수 있어요(v4 구현).</p>' +
+      (best && worst ? '<div class="mx-mini"><span class="mx-chip win">최다 승 ' + esc(best.opp) + ' ' + best.w + '승</span><span class="mx-chip loss">최다 패 ' + esc(worst.opp) + ' ' + worst.l + '패</span><span class="mx-chip">총 ' + cal.length + '경기</span></div>' : '') +
+      '<button type="button" class="mx-linkbtn" data-mx-scroll="h2hCard">상대 전적 표 보기 ↑</button></article>';
+    // ② 우리 팀 vs 상대 투수
+    var tp = B.teamVsOppPitcher.rows.filter(function (r) { return state.mxOppPitTeam === "all" || r.team === state.mxOppPitTeam; });
+    var tpShow = state.mxOppPitAll ? tp : tp.slice(0, 12);
+    var pitRows = tpShow.map(function (r) {
+      return '<tr><td class="sticky-l1">' + esc(r.name) + '</td><td>' + esc(r.team) + '</td><td>' + r.g + '</td><td>' + esc(r.ip) + '</td><td>' + r.h + '</td><td>' + r.r + '</td><td>' + r.er + '</td><td>' + r.bb + '</td><td>' + r.so + '</td><td>' + r.hr + '</td><td>' + mxNum(r.era) + '</td><td>' + mxNum(r.whip) + '</td></tr>';
+    }).join("");
+    var teamPitCell = '<article class="mx-cell mx-c2"><div class="mx-cell-head"><span class="mx-tag t2">상대 투수</span><h4>우리 팀(두산) 타선 vs 상대 투수 <span class="mx-cnt">' + B.teamVsOppPitcher.count + '명</span></h4></div>' +
+      '<p class="mx-desc">상대 투수가 두산을 상대로 기록한 성적(경기·이닝·피안타·실점·자책·4사구·탈삼진·피홈런·ERA·WHIP) · <b>144경기 박스스코어 자동 집계</b></p>' +
+      '<div class="mx-controls"><label>팀 <select data-mx="oppPitTeam">' + mxOpts([["all", "전체"]].concat(teams.map(function (t) { return [t, t]; })), state.mxOppPitTeam) + '</select></label><span class="mx-count-n">' + tp.length + '명' + (state.mxOppPitTeam === "all" ? " (전체)" : " · " + esc(state.mxOppPitTeam)) + '</span></div>' +
+      '<div class="table-wrap"><table class="stat-table mx-table"><thead><tr><th class="sticky-l1">투수</th><th>팀</th><th>경기</th><th>이닝</th><th>피안타</th><th>실점</th><th>자책</th><th>4사구</th><th>탈삼진</th><th>피홈런</th><th>ERA</th><th>WHIP</th></tr></thead><tbody>' + (pitRows || '<tr><td colspan="12">조건에 맞는 투수가 없어요</td></tr>') + '</tbody></table></div>' +
+      (tp.length > 12 ? '<button type="button" class="mx-more-btn" data-mx-toggle="mxOppPitAll">' + (state.mxOppPitAll ? '접기 ▴ (상위 12명만)' : '전체 ' + tp.length + '명 펼치기 ▾') + '</button>' : '') + '</article>';
+    // ③ 우리 팀 vs 상대 타자
+    var tb = B.teamVsOppBatter.rows.filter(function (r) { return state.mxOppBatTeam === "all" || r.team === state.mxOppBatTeam; });
+    tb = tb.slice().sort(function (a, b) { return b.ab - a.ab || b.h - a.h; });
+    var tbShow = state.mxOppBatAll ? tb : tb.slice(0, 12);
+    var batRows = tbShow.map(function (r) {
+      return '<tr><td class="sticky-l1">' + esc(r.name) + '</td><td>' + esc(r.team) + '</td><td>' + r.g + '</td><td>' + r.ab + '</td><td>' + r.h + '</td><td>' + r.hr + '</td><td>' + r.rbi + '</td><td>' + r.r + '</td><td>' + r.bb + '</td><td>' + r.so + '</td><td>' + mxAvg(r.avg) + '</td></tr>';
+    }).join("");
+    var teamBatCell = '<article class="mx-cell mx-c3"><div class="mx-cell-head"><span class="mx-tag t3">상대 타자</span><h4>우리 팀(두산) 투수진 vs 상대 타자 <span class="mx-cnt">' + B.teamVsOppBatter.count + '명</span></h4></div>' +
+      '<p class="mx-desc">상대 타자가 두산 투수진을 상대로 기록한 성적(경기·타수·안타·홈런·타점·득점·4사구·삼진·타율) · <b>144경기 박스스코어 자동 집계</b></p>' +
+      '<div class="mx-controls"><label>팀 <select data-mx="oppBatTeam">' + mxOpts([["all", "전체"]].concat(teams.map(function (t) { return [t, t]; })), state.mxOppBatTeam) + '</select></label><span class="mx-count-n">' + tb.length + '명' + (state.mxOppBatTeam === "all" ? " (전체)" : " · " + esc(state.mxOppBatTeam)) + '</span></div>' +
+      '<div class="table-wrap"><table class="stat-table mx-table"><thead><tr><th class="sticky-l1">타자</th><th>팀</th><th>경기</th><th>타수</th><th>안타</th><th>홈런</th><th>타점</th><th>득점</th><th>4사구</th><th>삼진</th><th>타율</th></tr></thead><tbody>' + (batRows || '<tr><td colspan="11">조건에 맞는 타자가 없어요</td></tr>') + '</tbody></table></div>' +
+      (tb.length > 12 ? '<button type="button" class="mx-more-btn" data-mx-toggle="mxOppBatAll">' + (state.mxOppBatAll ? '접기 ▴ (상위 12명만)' : '전체 ' + tb.length + '명 펼치기 ▾') + '</button>' : '') + '</article>';
+    // ④ 우리 선수 vs 상대 팀 (v4 playerVsOpp 재사용)
+    var playable = PLAYERS.filter(function (p) { return p.inBox !== false; });
+    if (!playable.some(function (p) { return p.name === state.mxPlayer; })) state.mxPlayer = playable.length ? playable[0].name : (PLAYERS[0] ? PLAYERS[0].name : "");
+    var pvo = state.mxPlayer ? playerVsOppHTML(state.mxPlayer) : { html: "", label: "" };
+    var playerOppCell = '<article class="mx-cell mx-c4"><div class="mx-cell-head"><span class="mx-tag t1">상대 팀</span><h4>우리 선수 vs 상대 팀 <span class="mx-cnt">' + playable.length + '명</span></h4></div>' +
+      '<p class="mx-desc">선수를 고르면 그 선수의 <b>2026 정규시즌 상대 구단별 전적</b>을 보여줘요(144경기 박스스코어 자동 합산 · v4 구현). 선수 상세의 ‘🆚 상대팀별 전적’과 같은 표입니다.</p>' +
+      '<div class="mx-controls"><label>선수 <select data-mx="mxPlayer">' + mxOpts(playable.map(function (p) { return [p.name, p.name + " (" + (p.posGroup || p.group) + ")"]; }), state.mxPlayer) + '</select></label><button type="button" class="mx-linkbtn" data-mx-player="' + esc(state.mxPlayer) + '">선수 상세로 이동 →</button></div>' +
+      '<div class="stat-scroll">' + pvo.html + '</div></article>';
+    // ⑤ 우리 선수 vs 상대 투수 BvP
+    var batts = B.playerVsPitcher.batters || [];
+    if (batts.indexOf(state.mxBatter) === -1) state.mxBatter = batts[0] || "";
+    var pvpRows = B.playerVsPitcher.rows.filter(function (r) { return r.batter === state.mxBatter; });
+    var pvpHtml = pvpRows.map(function (r) {
+      return '<tr><td class="sticky-l1">' + esc(r.pitcher) + '</td><td>' + esc(r.pitTeam) + '</td><td>' + r.pa + '</td><td>' + r.ab + '</td><td>' + r.h + '</td><td>' + r.b2 + '</td><td>' + r.hr + '</td><td>' + r.rbi + '</td><td>' + r.bb + '</td><td>' + r.so + '</td><td class="' + (+r.hr > 0 ? 'em-hit' : '') + '">' + esc(r.avg) + '</td><td>' + esc(r.ops) + '</td></tr>';
+    }).join("");
+    var bvp1Cell = '<article class="mx-cell mx-c5"><div class="mx-cell-head"><span class="mx-tag t2">상대 투수</span><h4>우리 타자 vs 상대 투수 <span class="mx-cnt">BvP</span></h4></div>' +
+      '<p class="mx-desc">KBO 공식 기록실 <b>‘투수 VS 타자’ 공개 조회</b>로 확인된 맞대결 전적 · 우리 타자 <b>' + batts.length + '명</b> × 두산전 10이닝 이상 상대 투수 <b>' + (B.playerVsPitcher.pitchersCount || "") + '명</b> (' + B.playerVsPitcher.withStats + '쌍에 기록 · 전체 조합 전수 수집 아님)</p>' +
+      '<div class="mx-controls"><label>우리 타자 <select data-mx="mxBatter">' + mxOpts(batts.map(function (n) { return [n, n]; }), state.mxBatter) + '</select></label><span class="mx-count-n">' + pvpRows.length + '명의 투수와 맞대결 기록</span></div>' +
+      '<div class="table-wrap"><table class="stat-table mx-table"><thead><tr><th class="sticky-l1">상대 투수</th><th>소속</th><th>타석</th><th>타수</th><th>안타</th><th>2루타</th><th>홈런</th><th>타점</th><th>볼넷</th><th>삼진</th><th>타율</th><th>OPS</th></tr></thead><tbody>' + (pvpHtml || '<tr><td colspan="12">이 타자는 수집된 맞대결 기록이 없어요</td></tr>') + '</tbody></table></div>' +
+      '<p class="analysis-foot">출처: KBO 공식 기록실 ‘투수 VS 타자’(Record/Etc/HitVsPit.aspx) 2026년 최종 · 타율·OPS는 해당 타자의 맞대결 성적입니다.</p></article>';
+    // ⑥ 우리 선수 vs 상대 타자 BvP
+    var pits = B.playerVsBatter.pitchers || [];
+    if (pits.indexOf(state.mxPitcher) === -1) state.mxPitcher = pits[0] || "";
+    var pvbRows = B.playerVsBatter.rows.filter(function (r) { return r.pitcher === state.mxPitcher; });
+    var pvbHtml = pvbRows.map(function (r) {
+      return '<tr><td class="sticky-l1">' + esc(r.batter) + '</td><td>' + esc(r.hitTeam) + '</td><td>' + r.pa + '</td><td>' + r.ab + '</td><td>' + r.h + '</td><td>' + r.hr + '</td><td>' + r.rbi + '</td><td>' + r.bb + '</td><td>' + r.so + '</td><td class="' + (+r.hr > 0 ? 'em-hit' : '') + '">' + esc(r.avg) + '</td><td>' + esc(r.ops) + '</td></tr>';
+    }).join("");
+    var bvp2Cell = '<article class="mx-cell mx-c6"><div class="mx-cell-head"><span class="mx-tag t3">상대 타자</span><h4>우리 투수 vs 상대 타자 <span class="mx-cnt">BvP</span></h4></div>' +
+      '<p class="mx-desc">KBO 공식 기록실 <b>‘투수 VS 타자’ 공개 조회</b> · 우리 투수 <b>' + pits.length + '명</b> × 상대 팀별 두산전 타수 상위 4명 <b>' + (B.playerVsBatter.battersCount || "") + '명</b> (' + B.playerVsBatter.withStats + '쌍에 기록 · 전체 조합 전수 수집 아님)</p>' +
+      '<div class="mx-controls"><label>우리 투수 <select data-mx="mxPitcher">' + mxOpts(pits.map(function (n) { return [n, n]; }), state.mxPitcher) + '</select></label><span class="mx-count-n">' + pvbRows.length + '명의 타자와 맞대결 기록</span></div>' +
+      '<div class="table-wrap"><table class="stat-table mx-table"><thead><tr><th class="sticky-l1">상대 타자</th><th>소속</th><th>타석</th><th>타수</th><th>안타</th><th>홈런</th><th>타점</th><th>볼넷</th><th>삼진</th><th>상대 타율</th><th>OPS</th></tr></thead><tbody>' + (pvbHtml || '<tr><td colspan="11">이 투수는 수집된 맞대결 기록이 없어요</td></tr>') + '</tbody></table></div>' +
+      '<p class="analysis-foot">출처: KBO 공식 기록실 ‘투수 VS 타자’ 2026년 최종 · 표의 타율·OPS는 <b>상대 타자</b>가 우리 투수를 상대로 기록한 성적입니다.</p></article>';
+    box.innerHTML =
+      '<div class="mx-row"><div class="mx-rowhead"><span class="mx-row-tag our">우리 팀</span><b>두산 베어스</b><span class="mx-vs">vs</span><span class="mx-row-opp">상대</span></div><div class="mx-cells">' + teamOppCell + teamPitCell + teamBatCell + '</div></div>' +
+      '<div class="mx-row"><div class="mx-rowhead"><span class="mx-row-tag player">우리 선수</span><b>2026 두산 선수</b><span class="mx-vs">vs</span><span class="mx-row-opp">상대</span></div><div class="mx-cells">' + playerOppCell + bvp1Cell + bvp2Cell + '</div></div>' +
+      '<p class="analysis-foot mx-foot">수록 요약 — ① 우리 팀 vs 상대 팀: 9개 구단 상대 전적 · ② 우리 팀 vs 상대 투수: ' + B.teamVsOppPitcher.count + '명 · ③ 우리 팀 vs 상대 타자: ' + B.teamVsOppBatter.count + '명 · ④ 우리 선수 vs 상대 팀: 선수별 9개 구단 상대 전적 · ⑤ 우리 타자 vs 상대 투수(BvP): ' + B.playerVsPitcher.withStats + '쌍 · ⑥ 우리 투수 vs 상대 타자(BvP): ' + B.playerVsBatter.withStats + '쌍. BvP는 핵심 쌍만 KBO 공식 조회로 확인했고(요청 ' + (B.coverage ? B.coverage.requestedPairs : "") + '쌍 중 ' + (B.coverage ? B.coverage.emptyPairs : "") + '쌍은 2026 맞대결 기록 없음), 공개 조회로 확인되지 않은 조합은 수록하지 않았습니다.</p>';
+  }
+  function bindMatrixEvents() {
+    var box = $("#matchupMatrix"); if (!box) return;
+    box.addEventListener("change", function (e) {
+      var t = e.target.closest("[data-mx]"); if (!t) return;
+      var k = t.dataset.mx;
+      if (k === "oppPitTeam") { state.mxOppPitTeam = t.value; state.mxOppPitAll = false; }
+      else if (k === "oppBatTeam") { state.mxOppBatTeam = t.value; state.mxOppBatAll = false; }
+      else if (k === "mxPlayer") { state.mxPlayer = t.value; }
+      else if (k === "mxBatter") { state.mxBatter = t.value; }
+      else if (k === "mxPitcher") { state.mxPitcher = t.value; }
+      renderMatchupMatrix();
+    });
+    box.addEventListener("click", function (e) {
+      var tg = e.target.closest("[data-mx-toggle]");
+      if (tg) { state[tg.dataset.mxToggle] = !state[tg.dataset.mxToggle]; renderMatchupMatrix(); return; }
+      var sc = e.target.closest("[data-mx-scroll]");
+      if (sc) { var el = document.getElementById(sc.dataset.mxScroll); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+      var mp = e.target.closest("[data-mx-player]");
+      if (mp) { focusPlayer(mp.dataset.mxPlayer); }
+    });
+  }
+
   function renderAnalysis() {
-    renderH2H(); renderMonthChart(); renderJinx(); renderSeries();
+    renderTeamSummary(); renderH2H(); renderMonthChart(); renderJinx(); renderSeries(); renderMatchupMatrix();
   }
   function toggleOppFilter(opp) {
     state.oppFilter = (state.oppFilter === opp) ? null : opp;
@@ -1517,6 +1845,7 @@
     if (foot) foot.addEventListener("click", function (e) { if (e.target.closest("#h2hReset")) { state.oppFilter = null; renderGames(); renderAnalysis(); } });
     var sl = $("#seriesList");
     if (sl) sl.addEventListener("click", function (e) { var b = e.target.closest("[data-open-game]"); if (b) openGame(b.dataset.openGame); });
+    bindMatrixEvents();
     document.addEventListener("click", function (e) {
       var rg = e.target.closest('[data-action="random-game"]'); if (!rg) return;
       openRandomGame();
@@ -1910,12 +2239,13 @@
   function renderDayHead(iso) {
     var cal = CAL_MAP[iso];
     var ns = NEWS_BY_ISO[iso] || [], cts = CONTENT_BY_ISO[iso] || [], its = INTL_BY_ISO[iso] || [], evs = EVENT_BY_ISO[iso] || [];
+    var ents = entryEventsOf(iso);
     var gameTxt = cal ? ((cal.ha === "홈" ? "vs " : "@ ") + cal.oppFull + " · " + cal.result + (cal.result !== "취소" ? " " + cal.ds + ":" + cal.oppScore : "")) : "";
     $("#modalHead").innerHTML =
       '<div class="mh-top"><span>' + esc(isoDateLabel(iso)) + '</span><span>' + (cal ? (cal.ha === "홈" ? "홈 (잠실)" : "원정") : "비시즌·이벤트 데이") + '</span>' + (cal ? '<span class="mh-venue">' + esc(cal.venue) + '</span>' : '') + '</div>' +
       '<div class="mh-main"><span class="mh-opp" style="font-size:20px;margin-left:0">' + (cal ? esc(gameTxt) : "📅 " + esc(isoDateLabel(iso))) + '</span></div>' +
       '<div class="mh-title" id="modalTitle">그날의 베어스 로그</div>' +
-      '<div class="mh-deck">🏛️ 구단·KBO 이벤트 ' + evs.length + '건 · 📰 소식·인터뷰 ' + ns.length + '건 · 🎬 BEARS TV 콘텐츠 ' + cts.length + '편 · 🌏 국제전 ' + its.length + '경기</div>';
+      '<div class="mh-deck">' + (ents.length ? '📋 1군 엔트리 ' + esc(entryBadgeText(ents)) + ' · ' : '') + '🏛️ 구단·KBO 이벤트 ' + evs.length + '건 · 📰 소식·인터뷰 ' + ns.length + '건 · 🎬 BEARS TV 콘텐츠 ' + cts.length + '편 · 🌏 국제전 ' + its.length + '경기</div>';
   }
   function closeGame() {
     $("#modalBackdrop").hidden = true;
@@ -2011,9 +2341,11 @@
   }
   function dayHTML(iso) {
     var ns = NEWS_BY_ISO[iso] || [], cts = CONTENT_BY_ISO[iso] || [], its = INTL_BY_ISO[iso] || [], evs = EVENT_BY_ISO[iso] || [];
+    var ents = entryEventsOf(iso);
     var cal = CAL_MAP[iso];
     var parts = [];
     if (cal) parts.push("경기 " + (cal.ha === "홈" ? "홈 " : "원정 ") + "vs " + cal.opp + " (" + cal.result + (cal.result !== "취소" ? " " + cal.ds + ":" + cal.oppScore : "") + ")");
+    if (ents.length) parts.push("1군 엔트리 " + entryBadgeText(ents));
     if (evs.length) parts.push("구단·KBO 이벤트 " + evs.length + "건");
     if (its.length) parts.push("국제전 " + its.length + "경기");
     if (ns.length) parts.push("소식·인터뷰 " + ns.length + "건");
@@ -2022,10 +2354,11 @@
     if (cal && cal.gameId) {
       html = '<button type="button" class="btn btn-primary day-open-game" data-open-game="' + esc(cal.gameId) + '">그날 경기 상세 열기 (하이라이트·잠실직캠·박스스코어·MVP 투표) →</button>' + html;
     }
-    if (!its.length && !ns.length && !cts.length && !evs.length) {
+    if (!its.length && !ns.length && !cts.length && !evs.length && !ents.length) {
       html += '<div class="box-empty">이 날짜에는 아직 수록된 기사·BEARS TV 콘텐츠·국제전이 없어요.' + (cal ? ' 경기 상세는 ‘📖 경기 이야기’ 탭에서 볼 수 있어요.' : '') + '</div>';
       return html;
     }
+    if (ents.length) html += entryDayHTML(iso);
     if (evs.length) html += '<section class="day-sec"><h4 class="block-title">🏛️ 구단·KBO 주요 이벤트 (' + evs.length + ')</h4><div class="day-list">' + evs.map(eventDayCardHTML).join("") + '</div></section>';
     if (its.length) html += '<section class="day-sec"><h4 class="block-title">🌏 국제전 (' + its.length + ')</h4><div class="day-list">' + its.map(intlDayCardHTML).join("") + '</div></section>';
     if (ns.length) html += '<section class="day-sec"><h4 class="block-title">📰 그날 소식·인터뷰 (' + ns.length + ')</h4><div class="day-list">' + ns.map(newsDayCardHTML).join("") + '</div></section>';
@@ -2286,7 +2619,7 @@
       state.chatOpen = true;
       requestAnimationFrame(function () { w.classList.add("is-open"); });
       if (!chatHistory.length) {
-        pushChat("bot", "안녕! 나는 베어스 로그의 곰돌이 친구야 🐻⚾\n2026 시즌 두산 베어스 경기라면 뭐든 물어봐 — 날짜(\"9월 30일 경기 어땠어?\"), 상황(\"끝내기 이긴 날\"), 선수(\"곽빈\", \"양의지\"), 박스스코어 숫자 계산(\"곽빈 단일경기 최다 삼진 경기\", \"곽빈 시즌 누적 삼진\"), 연속·연투 기록(\"김택연 연투 기록\", \"박준순 최다 연속 안타 경기\", \"박준순 연속 멀티\", \"두산 최다 연승\"), 그리고 BEARS TV 콘텐츠·뉴스·인터뷰·국제전·KBO 이벤트 검색(\"두런두런\", \"시구 비하인드\", \"정수빈 인터뷰\", \"아시안게임 일본\", \"상무\", \"올스타\")까지 전부 정확하게 찾아 줄게! 결과는 하나도 자르지 않고 전부 보여줘.\n(지금은 로컬 데모 모드라 실제 Gemini 호출 없이, 이 아카이브에 수록된 144경기 박스스코어와 콘텐츠·뉴스 데이터만으로 대답해.)");
+        pushChat("bot", "안녕! 나는 베어스 로그의 곰돌이 친구야 🐻⚾\n2026 시즌 두산 베어스 경기라면 뭐든 물어봐 — 날짜(\"9월 30일 경기 어땠어?\"), 상황(\"끝내기 이긴 날\"), 선수(\"곽빈\", \"양의지\"), 박스스코어 숫자 계산(\"곽빈 단일경기 최다 삼진 경기\", \"곽빈 시즌 누적 삼진\"), 연속·연투 기록(\"김택연 연투 기록\", \"박준순 최다 연속 안타 경기\", \"박준순 연속 멀티\", \"두산 최다 연승\"), 그리고 BEARS TV 콘텐츠·뉴스·인터뷰·국제전·KBO 이벤트 검색(\"두런두런\", \"시구 비하인드\", \"정수빈 인터뷰\", \"아시안게임 일본\", \"상무\", \"올스타\")까지 전부 정확하게 찾아 줄게! 결과는 하나도 자르지 않고 전부 보여줘.\n(지금은 로컬 데모 모드라 실제 Gemini 호출 없이, 이 아카이브에 수록된 144경기 박스스코어와 콘텐츠·뉴스 데이터만으로 대답해. · v4.1 추가: \"양의지 vs 구창모\" 맞대결(BvP), \"곽빈 엔트리\" 등록·말소 이력, \"두산 승률\" 팀 승률 종합도 물어봐!)");
         renderChatSuggest();
       }
     }
@@ -3354,6 +3687,66 @@
     return { text: txt, list: { title: "통합 검색 결과 · 총 " + items.length + "건 (제한 없음)", items: items } };
   }
 
+  // ======================================================================
+  // v4.1: 곰돌이 챗봇 — BvP 맞대결 · 1군 엔트리 등록/말소 · 팀 승률 종합
+  // ======================================================================
+  function v41ChatReply(q, nq, dateKey) {
+    var B = BVP_DOC;
+    // 1) 팀 승률 종합
+    if (/승률/.test(nq) && /(팀|두산|우리|시즌|전체|홈|원정|1점차|연장|평일|주말|선취점)/.test(nq) && !/(vs|맞대결)/.test(nq)) {
+      var d = teamSummaryData();
+      if (d.n) {
+        function ln(lb, b) { return lb + " " + pctTxt(b.pct) + " (" + b.w + "승 " + b.l + "패" + (b.d ? " " + b.d + "무" : "") + " · " + b.n + "경기)"; }
+        return { text: "📊 2026 두산 베어스 팀 승률 종합 (144경기 실시간 검산 · 승률 = 승÷(승+패), 무승부 제외)\n" +
+          ln("전체", d.all) + "\n" + ln("홈", d.home) + " / " + ln("원정", d.away) + "\n" +
+          ln("선취점 시", d.first) + "\n" + ln("피선취점 시", d.firstOpp) + "\n" + ln("1점차", d.oneRun) + "\n" + ln("연장전", d.extra) + "\n" +
+          ln("평일(화~금)", d.weekday) + " / " + ln("주말(토·일)", d.weekend) +
+          "\n\n상세 카드는 🏟️ 상대 전적·월별 흐름 섹션 맨 위 ‘2026 팀 승률 종합 요약’에서 볼 수 있어." };
+      }
+    }
+    // 2) 1군 엔트리 등록·말소
+    if (/(엔트리|등록|말소|콜업|승격)/.test(nq)) {
+      var pl = detectPlayerName(nq);
+      var ents = (ENTRIES_DOC && ENTRIES_DOC.byPlayer) || {};
+      if (pl) {
+        var evs = ents[pl] || [];
+        var p = PLAYER_BY_NAME[pl] || {};
+        var en = p.entry || {};
+        if (evs.length) {
+          return { text: pl + " 2026 1군 엔트리 등록·말소 이력 (KBO 공식 일자별 등록·말소 기준)\n" +
+            evs.map(function (e) { return "· " + e.date.replace(/-/g, ".") + (e.type === "in" ? " ⬆️ 1군 등록" : " ⬇️ 1군 말소"); }).join("\n") +
+            "\n\nKBO 공식 선수 페이지 기준 — 등록 일수 " + (en.daysIn || 0) + "일 · 말소 일수 " + (en.daysOut || 0) + "일" };
+        }
+        return { text: pl + " 선수는 2026 시즌 KBO 일자별 1군 등록·말소 변동이 없어" + (en.daysIn ? " (시즌 엔트리 등록 일수 " + en.daysIn + "일)" : "") + ". KBO 공식 홈페이지 ‘선수 등록 현황’ 2026-03-28~10-12 일자별 조회 기준이야." };
+      }
+      if (dateKey) {
+        var pr = dateKey.split("/");
+        var iso = "2026-" + pad2(+pr[0]) + "-" + pad2(+pr[1]);
+        var de = ((ENTRIES_DOC && ENTRIES_DOC.byDate) || {})[iso] || [];
+        if (de.length) return { text: dateKey + " 1군 엔트리 등록·말소 (" + de.length + "건 · KBO 공식)\n" + de.map(function (x) { return (x.type === "in" ? "⬆️ 등록: " : "⬇️ 말소: ") + x.player; }).join("\n") };
+        return { text: dateKey + "에는 1군 엔트리 등록·말소가 없었어 (KBO 공식 일자별 등록·말소 기준)." };
+      }
+      var cnt = (ENTRIES_DOC && ENTRIES_DOC.counts) || {};
+      var rds = Object.keys((ENTRIES_DOC && ENTRIES_DOC.byDate) || {}).sort().slice(-5).reverse();
+      return { text: "📋 2026 두산 베어스 1군 엔트리 등록·말소 — 등록 " + (cnt["in"] || 0) + "건 · 말소 " + (cnt.out || 0) + "건 (등록·말소가 있던 " + (cnt.dates || 0) + "일 · KBO 공식 일자별 등록·말소 199일 조회)\n선수 이름을 붙여 물어보면 그 선수의 이력을 보여줄게 (예: \"곽빈 엔트리\").\n최근 변동일: " + rds.map(function (dt) { return dt.slice(5).replace("-", "."); }).join(", ") };
+    }
+    // 3) BvP 맞대결 (우리 타자 vs 상대 투수 / 우리 투수 vs 상대 타자)
+    if (B && B.playerVsPitcher) {
+      var hits = [];
+      B.playerVsPitcher.rows.forEach(function (r) { if (nq.indexOf(norm(r.batter)) !== -1 && nq.indexOf(norm(r.pitcher)) !== -1) hits.push({ k: "pvp", r: r }); });
+      B.playerVsBatter.rows.forEach(function (r) { if (nq.indexOf(norm(r.pitcher)) !== -1 && nq.indexOf(norm(r.batter)) !== -1) hits.push({ k: "pvb", r: r }); });
+      if (hits.length) {
+        var out = hits.slice(0, 6).map(function (h) {
+          var r = h.r;
+          if (h.k === "pvp") return "⚔️ " + r.batter + " vs " + r.pitcher + "(" + r.pitTeam + ") 2026 맞대결: " + r.pa + "타석 " + r.ab + "타수 " + r.h + "안타 " + r.hr + "홈런 " + r.rbi + "타점 " + r.bb + "볼넷 " + r.so + "삼진 · 타율 " + r.avg + " · OPS " + r.ops;
+          return "⚔️ " + r.pitcher + " vs " + r.batter + "(" + r.hitTeam + "): " + r.batter + "의 " + r.pitcher + " 상대 2026 맞대결 " + r.pa + "타석 " + r.ab + "타수 " + r.h + "안타 " + r.hr + "홈런 " + r.rbi + "타점 · 상대 타율 " + r.avg + " · OPS " + r.ops;
+        }).join("\n");
+        return { text: out + "\n(KBO 공식 기록실 ‘투수 VS 타자’ 2026년 최종 기준)" };
+      }
+    }
+    return null;
+  }
+
   function localChatReply(q) {
     var nq = norm(q);
     if (/^(안녕|하이|ㅎㅇ|헬로|반가)/.test(nq)) {
@@ -3366,6 +3759,9 @@
     // 1) v4 연속(스트릭)·연투 엔진 (박스스코어 정확 계산 · 조건부 연속 일반화)
     var sk = streakChatReply(q, nq, dateKey);
     if (sk) return sk;
+    // 1.5) v4.1 BvP 맞대결 · 1군 엔트리 등록/말소 · 팀 승률 종합
+    var v41 = v41ChatReply(q, nq, dateKey);
+    if (v41) return v41;
     // 2) 숫자 비교·집계 엔진 (박스스코어 정확 계산)
     var num = numericChatReply(q, nq, dateKey);
     if (num) return num;
@@ -3434,6 +3830,7 @@
     loadNews2026();
     loadEvents2026();
     loadSeasonsIndex();
+    loadV41Data();
     renderSeasonControls();
     openFromUrl();
   }

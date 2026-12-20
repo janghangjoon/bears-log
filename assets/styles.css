@@ -1069,3 +1069,96 @@ details.series-item[open] summary { border-bottom: 1px solid var(--line); backgr
 .chat-item.chat-link { text-decoration: none; }
 .chat-item.chat-link:hover .ci-main { color: var(--red); }
 .chat-item .ci-rank { max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ==========================================================================
+   v4.1: 팀 승률 종합 요약 · 맞대결 2×3 매트릭스 · 엔트리 등록/말소
+   ========================================================================== */
+/* ① 팀 승률 종합 요약 카드 */
+.team-summary-card { margin-bottom: 14px; }
+.ts-head { display: flex; gap: 14px; justify-content: space-between; align-items: stretch; flex-wrap: wrap; }
+.ts-title { min-width: 220px; flex: 1 1 280px; }
+.ts-kicker { display: inline-block; font-size: 10.5px; font-weight: 900; letter-spacing: .06em; color: var(--red); }
+.ts-title h3 { font-size: 18px; font-weight: 900; color: var(--navy); margin: 2px 0 4px; }
+.ts-desc { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.6; }
+.ts-overall { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; background: linear-gradient(135deg, #131230 0%, #23265c 100%); color: #fff; border-radius: 14px; padding: 10px 16px; min-width: 210px; box-shadow: var(--shadow-sm); }
+.ts-ov-k { font-size: 11px; font-weight: 800; color: #b9bede; }
+.ts-ov-pct { font-size: 34px; font-weight: 900; line-height: 1.05; color: #fff; font-variant-numeric: tabular-nums; }
+.ts-ov-rec { font-size: 13px; font-weight: 800; color: #ffd84a; }
+.ts-ov-note { font-size: 10.5px; color: #aab0d6; margin-top: 2px; }
+.ts-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.ts-item { border: 1px solid var(--line); border-radius: 12px; padding: 10px 10px 8px; background: #fbfcff; min-width: 0; }
+.ts-item.is-none { opacity: .6; }
+.ts-label { font-size: 12px; font-weight: 800; color: var(--navy); display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap; }
+.ts-sub { font-size: 10.5px; color: var(--muted-2); font-weight: 700; }
+.ts-pct { font-size: 26px; font-weight: 900; color: var(--navy); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.ts-rec { font-size: 12px; font-weight: 800; color: var(--ink-2); }
+.ts-rec .ts-n { font-weight: 600; color: var(--muted-2); }
+.ts-bar { height: 5px; border-radius: 999px; background: #e6e9f3; overflow: hidden; margin-top: 5px; }
+.ts-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--red), #ff7a59); }
+
+/* ② 맞대결 2×3 매트릭스 */
+.mx-card { margin-bottom: 14px; }
+.mx-intro { font-size: 12px; color: var(--muted); margin: 0 0 10px; line-height: 1.6; }
+.mx-row { border: 1px solid var(--line); border-radius: 14px; padding: 10px; margin-bottom: 12px; background: #fbfcff; }
+.mx-rowhead { display: flex; align-items: center; gap: 8px; font-size: 13.5px; margin-bottom: 8px; flex-wrap: wrap; color: var(--navy); }
+.mx-row-tag { font-size: 11px; font-weight: 900; border-radius: 999px; padding: 2px 9px; color: #fff; }
+.mx-row-tag.our { background: var(--navy); }
+.mx-row-tag.player { background: var(--red); }
+.mx-vs { color: var(--muted-2); font-weight: 900; }
+.mx-row-opp { color: var(--muted); font-weight: 800; }
+.mx-cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.mx-cell { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px; min-width: 0; }
+.mx-cell-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+.mx-cell-head h4 { font-size: 13px; font-weight: 900; color: var(--navy); }
+.mx-tag { font-size: 10.5px; font-weight: 900; border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
+.mx-tag.t1 { background: #e8ebf7; color: var(--navy); }
+.mx-tag.t2 { background: #e6f3ef; color: #0f6b52; }
+.mx-tag.t3 { background: #fff1d6; color: #8a5a00; }
+.mx-cnt { font-size: 11px; color: var(--muted-2); font-weight: 800; }
+.mx-desc { font-size: 11.5px; color: var(--muted); margin: 0 0 6px; line-height: 1.55; }
+.mx-mini { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.mx-chip { font-size: 11px; font-weight: 800; border-radius: 999px; padding: 2px 8px; background: #eef1f8; color: var(--navy-2); }
+.mx-chip.win { background: var(--red-soft); color: #b50f16; }
+.mx-chip.loss { background: #e8eaf6; color: var(--navy-2); }
+.mx-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.mx-controls label { font-size: 11.5px; font-weight: 800; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+.mx-controls select { font: inherit; font-size: 12px; font-weight: 800; padding: 4px 6px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--navy); max-width: 170px; }
+.mx-count-n { font-size: 11px; color: var(--muted-2); font-weight: 700; }
+.mx-linkbtn, .mx-more-btn { border: 1px solid var(--line); background: var(--white); color: var(--navy); font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+.mx-linkbtn:hover, .mx-more-btn:hover { background: var(--navy); color: #fff; }
+.mx-more-btn { margin-top: 6px; width: 100%; }
+.mx-table { font-size: 12px; }
+.mx-table th, .mx-table td { padding: 6px 7px; }
+.mx-table .sticky-l1 { min-width: 62px; }
+.mx-foot { margin-top: 2px; }
+
+/* ③ 캘린더 · 데이 모달 엔트리 배지 */
+.ev-badge.ev-entry { background: #e9e6ff; color: #3f2fa8; }
+.cal-ents { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 2px; }
+.cal-ents .ce { font-size: 9px; font-weight: 800; padding: 0 3px; border-radius: 4px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; line-height: 1.5; }
+.cal-ents .ce-in { background: #e6f3ef; color: #0f6b52; }
+.cal-ents .ce-out { background: #ffe9ea; color: #b50f16; }
+.cal-ents .ce-more { background: #eef1f8; color: var(--muted); }
+.entry-day-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.entry-chip { font-size: 12.5px; font-weight: 800; border-radius: 999px; padding: 4px 10px; }
+.entry-chip.in { background: #e6f3ef; color: #0f6b52; }
+.entry-chip.out { background: #ffe9ea; color: #b50f16; }
+
+/* ④ 선수 상세 등록/말소 미니 타임라인 */
+.entry-tl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 4px 0 2px; }
+.etl-item { display: inline-flex; align-items: center; gap: 5px; background: #f6f8fd; border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; }
+.etl-date { font-size: 11.5px; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; }
+.etl-badge { font-size: 11px; font-weight: 900; border-radius: 999px; padding: 1px 7px; }
+.etl-badge.in { background: #e6f3ef; color: #0f6b52; }
+.etl-badge.out { background: #ffe9ea; color: #b50f16; }
+.etl-arrow { color: var(--muted-2); font-style: normal; font-size: 11px; }
+
+@media (max-width: 980px) {
+  .ts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mx-cells { grid-template-columns: 1fr; }
+}
+@media (max-width: 460px) {
+  .ts-overall { width: 100%; align-items: flex-start; }
+  .ts-ov-pct { font-size: 30px; }
+  .ts-pct { font-size: 22px; }
+}

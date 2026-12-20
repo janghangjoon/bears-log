@@ -1,0 +1,2726 @@
+{
+ "season": "2026",
+ "team": "두산 베어스",
+ "updated": "2026-12-20",
+ "source": {
+  "label": "KBO 공식 기록실 — 선수 등록 현황 (일자별 등·말소 현황)",
+  "url": "https://www.koreabaseball.com/Player/Register.aspx"
+ },
+ "note": "KBO 공식 홈페이지 '선수 등록 현황 > 구단별 등록 현황 > 두산'의 '당일 1군 등록된 선수 / 당일 1군 말소된 선수' 표를 2026-03-28 ~ 2026-10-12 199일 전 날짜에 대해 하루씩 조회해 옮겼습니다. 실제 등록·말소가 있던 79일치만 이벤트로 수록했습니다. 개막일(3월 28일)의 초기 1군 엔트리 구성은 KBO가 '당일 등록' 이벤트로 표시하지 않아 이 이력에 포함되지 않습니다.",
+ "range": {
+  "from": "2026-03-28",
+  "to": "2026-10-12",
+  "daysChecked": 199,
+  "datesWithEvents": 79
+ },
+ "events": [
+  {
+   "date": "2026-04-01",
+   "type": "in",
+   "player": "최승용",
+   "playerId": "51264"
+  },
+  {
+   "date": "2026-04-01",
+   "type": "out",
+   "player": "최준호",
+   "playerId": "53259"
+  },
+  {
+   "date": "2026-04-02",
+   "type": "in",
+   "player": "윤태호",
+   "playerId": "52202"
+  },
+  {
+   "date": "2026-04-02",
+   "type": "in",
+   "player": "최민석",
+   "playerId": "55268"
+  },
+  {
+   "date": "2026-04-02",
+   "type": "out",
+   "player": "최원준",
+   "playerId": "67263"
+  },
+  {
+   "date": "2026-04-02",
+   "type": "out",
+   "player": "김기연",
+   "playerId": "66112"
+  },
+  {
+   "date": "2026-04-04",
+   "type": "in",
+   "player": "김정우",
+   "playerId": "68830"
+  },
+  {
+   "date": "2026-04-04",
+   "type": "in",
+   "player": "박정수",
+   "playerId": "65639"
+  },
+  {
+   "date": "2026-04-04",
+   "type": "out",
+   "player": "플렉센",
+   "playerId": "50234"
+  },
+  {
+   "date": "2026-04-04",
+   "type": "out",
+   "player": "최지강",
+   "playerId": "52206"
+  },
+  {
+   "date": "2026-04-07",
+   "type": "out",
+   "player": "박치국",
+   "playerId": "67266"
+  },
+  {
+   "date": "2026-04-10",
+   "type": "in",
+   "player": "이교훈",
+   "playerId": "69205"
+  },
+  {
+   "date": "2026-04-14",
+   "type": "in",
+   "player": "손아섭",
+   "playerId": "77532"
+  },
+  {
+   "date": "2026-04-14",
+   "type": "out",
+   "player": "이교훈",
+   "playerId": "69205"
+  },
+  {
+   "date": "2026-04-15",
+   "type": "in",
+   "player": "이영하",
+   "playerId": "66291"
+  },
+  {
+   "date": "2026-04-15",
+   "type": "out",
+   "player": "오명진",
+   "playerId": "50208"
+  },
+  {
+   "date": "2026-04-16",
+   "type": "in",
+   "player": "김기연",
+   "playerId": "66112"
+  },
+  {
+   "date": "2026-04-16",
+   "type": "out",
+   "player": "안재석",
+   "playerId": "51203"
+  },
+  {
+   "date": "2026-04-17",
+   "type": "in",
+   "player": "최준호",
+   "playerId": "53259"
+  },
+  {
+   "date": "2026-04-17",
+   "type": "out",
+   "player": "이용찬",
+   "playerId": "77211"
+  },
+  {
+   "date": "2026-04-20",
+   "type": "out",
+   "player": "박신지",
+   "playerId": "68249"
+  },
+  {
+   "date": "2026-04-21",
+   "type": "in",
+   "player": "벤자민",
+   "playerId": "52043"
+  },
+  {
+   "date": "2026-04-22",
+   "type": "in",
+   "player": "최지강",
+   "playerId": "52206"
+  },
+  {
+   "date": "2026-04-22",
+   "type": "out",
+   "player": "박정수",
+   "playerId": "65639"
+  },
+  {
+   "date": "2026-04-25",
+   "type": "in",
+   "player": "임종성",
+   "playerId": "54236"
+  },
+  {
+   "date": "2026-04-25",
+   "type": "out",
+   "player": "김택연",
+   "playerId": "54263"
+  },
+  {
+   "date": "2026-04-29",
+   "type": "in",
+   "player": "최주형",
+   "playerId": "56215"
+  },
+  {
+   "date": "2026-04-29",
+   "type": "in",
+   "player": "오명진",
+   "playerId": "50208"
+  },
+  {
+   "date": "2026-04-29",
+   "type": "in",
+   "player": "안재석",
+   "playerId": "51203"
+  },
+  {
+   "date": "2026-04-29",
+   "type": "out",
+   "player": "강승호",
+   "playerId": "63123"
+  },
+  {
+   "date": "2026-04-29",
+   "type": "out",
+   "player": "임종성",
+   "playerId": "54236"
+  },
+  {
+   "date": "2026-04-29",
+   "type": "out",
+   "player": "손아섭",
+   "playerId": "77532"
+  },
+  {
+   "date": "2026-05-01",
+   "type": "in",
+   "player": "박치국",
+   "playerId": "67266"
+  },
+  {
+   "date": "2026-05-01",
+   "type": "in",
+   "player": "김명신",
+   "playerId": "67246"
+  },
+  {
+   "date": "2026-05-01",
+   "type": "out",
+   "player": "최지강",
+   "playerId": "52206"
+  },
+  {
+   "date": "2026-05-01",
+   "type": "out",
+   "player": "윤태호",
+   "playerId": "52202"
+  },
+  {
+   "date": "2026-05-04",
+   "type": "out",
+   "player": "양석환",
+   "playerId": "64153"
+  },
+  {
+   "date": "2026-05-05",
+   "type": "in",
+   "player": "홍성호",
+   "playerId": "66233"
+  },
+  {
+   "date": "2026-05-07",
+   "type": "in",
+   "player": "박신지",
+   "playerId": "68249"
+  },
+  {
+   "date": "2026-05-07",
+   "type": "out",
+   "player": "김명신",
+   "playerId": "67246"
+  },
+  {
+   "date": "2026-05-08",
+   "type": "in",
+   "player": "박정수",
+   "playerId": "65639"
+  },
+  {
+   "date": "2026-05-08",
+   "type": "out",
+   "player": "최민석",
+   "playerId": "55268"
+  },
+  {
+   "date": "2026-05-09",
+   "type": "in",
+   "player": "강승호",
+   "playerId": "63123"
+  },
+  {
+   "date": "2026-05-09",
+   "type": "out",
+   "player": "안재석",
+   "playerId": "51203"
+  },
+  {
+   "date": "2026-05-14",
+   "type": "in",
+   "player": "임종성",
+   "playerId": "54236"
+  },
+  {
+   "date": "2026-05-14",
+   "type": "in",
+   "player": "손아섭",
+   "playerId": "77532"
+  },
+  {
+   "date": "2026-05-14",
+   "type": "out",
+   "player": "이유찬",
+   "playerId": "67207"
+  },
+  {
+   "date": "2026-05-14",
+   "type": "out",
+   "player": "홍성호",
+   "playerId": "66233"
+  },
+  {
+   "date": "2026-05-16",
+   "type": "in",
+   "player": "박성재",
+   "playerId": "51298"
+  },
+  {
+   "date": "2026-05-16",
+   "type": "out",
+   "player": "박준순",
+   "playerId": "55252"
+  },
+  {
+   "date": "2026-05-18",
+   "type": "out",
+   "player": "박신지",
+   "playerId": "68249"
+  },
+  {
+   "date": "2026-05-19",
+   "type": "in",
+   "player": "최민석",
+   "playerId": "55268"
+  },
+  {
+   "date": "2026-05-25",
+   "type": "out",
+   "player": "박성재",
+   "playerId": "51298"
+  },
+  {
+   "date": "2026-05-26",
+   "type": "in",
+   "player": "이용찬",
+   "playerId": "77211"
+  },
+  {
+   "date": "2026-05-26",
+   "type": "in",
+   "player": "이유찬",
+   "playerId": "67207"
+  },
+  {
+   "date": "2026-05-26",
+   "type": "out",
+   "player": "타무라",
+   "playerId": "56218"
+  },
+  {
+   "date": "2026-05-30",
+   "type": "in",
+   "player": "류승민",
+   "playerId": "53404"
+  },
+  {
+   "date": "2026-05-30",
+   "type": "out",
+   "player": "곽빈",
+   "playerId": "68220"
+  },
+  {
+   "date": "2026-06-01",
+   "type": "out",
+   "player": "양재훈",
+   "playerId": "55215"
+  },
+  {
+   "date": "2026-06-01",
+   "type": "out",
+   "player": "임종성",
+   "playerId": "54236"
+  },
+  {
+   "date": "2026-06-02",
+   "type": "in",
+   "player": "최지강",
+   "playerId": "52206"
+  },
+  {
+   "date": "2026-06-02",
+   "type": "in",
+   "player": "안재석",
+   "playerId": "51203"
+  },
+  {
+   "date": "2026-06-03",
+   "type": "in",
+   "player": "박신지",
+   "playerId": "68249"
+  },
+  {
+   "date": "2026-06-03",
+   "type": "out",
+   "player": "류승민",
+   "playerId": "53404"
+  },
+  {
+   "date": "2026-06-04",
+   "type": "in",
+   "player": "김동주",
+   "playerId": "51230"
+  },
+  {
+   "date": "2026-06-04",
+   "type": "out",
+   "player": "김정우",
+   "playerId": "68830"
+  },
+  {
+   "date": "2026-06-06",
+   "type": "in",
+   "player": "김대한",
+   "playerId": "69238"
+  },
+  {
+   "date": "2026-06-06",
+   "type": "out",
+   "player": "최승용",
+   "playerId": "51264"
+  },
+  {
+   "date": "2026-06-08",
+   "type": "out",
+   "player": "김대한",
+   "playerId": "69238"
+  },
+  {
+   "date": "2026-06-09",
+   "type": "in",
+   "player": "곽빈",
+   "playerId": "68220"
+  },
+  {
+   "date": "2026-06-10",
+   "type": "in",
+   "player": "김택연",
+   "playerId": "54263"
+  },
+  {
+   "date": "2026-06-10",
+   "type": "out",
+   "player": "최주형",
+   "playerId": "56215"
+  },
+  {
+   "date": "2026-06-11",
+   "type": "in",
+   "player": "타카다",
+   "playerId": "56212"
+  },
+  {
+   "date": "2026-06-11",
+   "type": "out",
+   "player": "박정수",
+   "playerId": "65639"
+  },
+  {
+   "date": "2026-06-11",
+   "type": "out",
+   "player": "잭로그",
+   "playerId": "55239"
+  },
+  {
+   "date": "2026-06-12",
+   "type": "in",
+   "player": "이주엽",
+   "playerId": "50262"
+  },
+  {
+   "date": "2026-06-12",
+   "type": "in",
+   "player": "김한중",
+   "playerId": "55221"
+  },
+  {
+   "date": "2026-06-12",
+   "type": "out",
+   "player": "최준호",
+   "playerId": "53259"
+  },
+  {
+   "date": "2026-06-16",
+   "type": "in",
+   "player": "최승용",
+   "playerId": "51264"
+  },
+  {
+   "date": "2026-06-16",
+   "type": "in",
+   "player": "류승민",
+   "playerId": "53404"
+  },
+  {
+   "date": "2026-06-16",
+   "type": "out",
+   "player": "이주엽",
+   "playerId": "50262"
+  },
+  {
+   "date": "2026-06-16",
+   "type": "out",
+   "player": "김기연",
+   "playerId": "66112"
+  },
+  {
+   "date": "2026-06-18",
+   "type": "in",
+   "player": "김정우",
+   "playerId": "68830"
+  },
+  {
+   "date": "2026-06-18",
+   "type": "in",
+   "player": "양석환",
+   "playerId": "64153"
+  },
+  {
+   "date": "2026-06-18",
+   "type": "out",
+   "player": "최승용",
+   "playerId": "51264"
+  },
+  {
+   "date": "2026-06-18",
+   "type": "out",
+   "player": "강승호",
+   "playerId": "63123"
+  },
+  {
+   "date": "2026-06-21",
+   "type": "in",
+   "player": "잭로그",
+   "playerId": "55239"
+  },
+  {
+   "date": "2026-06-21",
+   "type": "in",
+   "player": "류현준",
+   "playerId": "54219"
+  },
+  {
+   "date": "2026-06-21",
+   "type": "out",
+   "player": "김한중",
+   "playerId": "55221"
+  },
+  {
+   "date": "2026-06-21",
+   "type": "out",
+   "player": "손아섭",
+   "playerId": "77532"
+  },
+  {
+   "date": "2026-06-22",
+   "type": "out",
+   "player": "양석환",
+   "playerId": "64153"
+  },
+  {
+   "date": "2026-06-23",
+   "type": "in",
+   "player": "박준순",
+   "playerId": "55252"
+  },
+  {
+   "date": "2026-06-24",
+   "type": "in",
+   "player": "전다민",
+   "playerId": "54214"
+  },
+  {
+   "date": "2026-06-24",
+   "type": "out",
+   "player": "타카다",
+   "playerId": "56212"
+  },
+  {
+   "date": "2026-06-26",
+   "type": "in",
+   "player": "김기연",
+   "playerId": "66112"
+  },
+  {
+   "date": "2026-06-26",
+   "type": "out",
+   "player": "류현준",
+   "playerId": "54219"
+  },
+  {
+   "date": "2026-06-27",
+   "type": "in",
+   "player": "박성재",
+   "playerId": "51298"
+  },
+  {
+   "date": "2026-06-27",
+   "type": "out",
+   "player": "오명진",
+   "playerId": "50208"
+  },
+  {
+   "date": "2026-06-28",
+   "type": "in",
+   "player": "최승용",
+   "playerId": "51264"
+  },
+  {
+   "date": "2026-06-28",
+   "type": "out",
+   "player": "카메론",
+   "playerId": "56251"
+  },
+  {
+   "date": "2026-06-29",
+   "type": "out",
+   "player": "최지강",
+   "playerId": "52206"
+  },
+  {
+   "date": "2026-06-30",
+   "type": "in",
+   "player": "강승호",
+   "playerId": "63123"
+  },
+  {
+   "date": "2026-07-01",
+   "type": "in",
+   "player": "김한중",
+   "playerId": "55221"
+  },
+  {
+   "date": "2026-07-01",
+   "type": "out",
+   "player": "박성재",
+   "playerId": "51298"
+  },
+  {
+   "date": "2026-07-02",
+   "type": "in",
+   "player": "손아섭",
+   "playerId": "77532"
+  },
+  {
+   "date": "2026-07-02",
+   "type": "out",
+   "player": "전다민",
+   "playerId": "54214"
+  },
+  {
+   "date": "2026-07-05",
+   "type": "in",
+   "player": "최주형",
+   "playerId": "56215"
+  },
+  {
+   "date": "2026-07-05",
+   "type": "out",
+   "player": "최승용",
+   "playerId": "51264"
+  },
+  {
+   "date": "2026-07-06",
+   "type": "out",
+   "player": "최민석",
+   "playerId": "55268"
+  },
+  {
+   "date": "2026-07-07",
+   "type": "in",
+   "player": "임종성",
+   "playerId": "54236"
+  },
+  {
+   "date": "2026-07-09",
+   "type": "in",
+   "player": "타카다",
+   "playerId": "56212"
+  },
+  {
+   "date": "2026-07-09",
+   "type": "out",
+   "player": "최주형",
+   "playerId": "56215"
+  },
+  {
+   "date": "2026-07-16",
+   "type": "in",
+   "player": "세베리노",
+   "playerId": "56236"
+  },
+  {
+   "date": "2026-07-17",
+   "type": "in",
+   "player": "최민석",
+   "playerId": "55268"
+  },
+  {
+   "date": "2026-07-17",
+   "type": "out",
+   "player": "임종성",
+   "playerId": "54236"
+  },
+  {
+   "date": "2026-07-18",
+   "type": "in",
+   "player": "김대한",
+   "playerId": "69238"
+  },
+  {
+   "date": "2026-07-18",
+   "type": "in",
+   "player": "홍성호",
+   "playerId": "66233"
+  },
+  {
+   "date": "2026-07-18",
+   "type": "out",
+   "player": "김인태",
+   "playerId": "63257"
+  },
+  {
+   "date": "2026-07-18",
+   "type": "out",
+   "player": "류승민",
+   "playerId": "53404"
+  },
+  {
+   "date": "2026-07-19",
+   "type": "in",
+   "player": "최승용",
+   "playerId": "51264"
+  },
+  {
+   "date": "2026-07-19",
+   "type": "out",
+   "player": "김동주",
+   "playerId": "51230"
+  },
+  {
+   "date": "2026-07-30",
+   "type": "in",
+   "player": "김인태",
+   "playerId": "63257"
+  },
+  {
+   "date": "2026-07-30",
+   "type": "out",
+   "player": "홍성호",
+   "playerId": "66233"
+  },
+  {
+   "date": "2026-07-31",
+   "type": "in",
+   "player": "오명진",
+   "playerId": "50208"
+  },
+  {
+   "date": "2026-07-31",
+   "type": "out",
+   "player": "손아섭",
+   "playerId": "77532"
+  },
+  {
+   "date": "2026-08-03",
+   "type": "out",
+   "player": "김한중",
+   "playerId": "55221"
+  },
+  {
+   "date": "2026-08-11",
+   "type": "in",
+   "player": "윤태호",
+   "playerId": "52202"
+  },
+  {
+   "date": "2026-08-13",
+   "type": "in",
+   "player": "류승민",
+   "playerId": "53404"
+  },
+  {
+   "date": "2026-08-13",
+   "type": "out",
+   "player": "세베리노",
+   "playerId": "56236"
+  },
+  {
+   "date": "2026-08-21",
+   "type": "in",
+   "player": "서준오",
+   "playerId": "56241"
+  },
+  {
+   "date": "2026-08-21",
+   "type": "out",
+   "player": "벤자민",
+   "playerId": "52043"
+  },
+  {
+   "date": "2026-08-22",
+   "type": "out",
+   "player": "이병헌",
+   "playerId": "52204"
+  },
+  {
+   "date": "2026-08-23",
+   "type": "in",
+   "player": "세베리노",
+   "playerId": "56236"
+  },
+  {
+   "date": "2026-08-25",
+   "type": "in",
+   "player": "김영현",
+   "playerId": "51097"
+  },
+  {
+   "date": "2026-08-25",
+   "type": "in",
+   "player": "김한중",
+   "playerId": "55221"
+  },
+  {
+   "date": "2026-08-25",
+   "type": "in",
+   "player": "류현준",
+   "playerId": "54219"
+  },
+  {
+   "date": "2026-08-25",
+   "type": "in",
+   "player": "임종성",
+   "playerId": "54236"
+  },
+  {
+   "date": "2026-08-28",
+   "type": "in",
+   "player": "전다민",
+   "playerId": "54214"
+  },
+  {
+   "date": "2026-08-28",
+   "type": "out",
+   "player": "김인태",
+   "playerId": "63257"
+  },
+  {
+   "date": "2026-09-04",
+   "type": "in",
+   "player": "양석환",
+   "playerId": "64153"
+  },
+  {
+   "date": "2026-09-04",
+   "type": "in",
+   "player": "손아섭",
+   "playerId": "77532"
+  },
+  {
+   "date": "2026-09-04",
+   "type": "out",
+   "player": "류현준",
+   "playerId": "54219"
+  },
+  {
+   "date": "2026-09-04",
+   "type": "out",
+   "player": "전다민",
+   "playerId": "54214"
+  },
+  {
+   "date": "2026-09-10",
+   "type": "in",
+   "player": "이병헌",
+   "playerId": "52204"
+  },
+  {
+   "date": "2026-09-10",
+   "type": "in",
+   "player": "벤자민",
+   "playerId": "52043"
+  },
+  {
+   "date": "2026-09-10",
+   "type": "out",
+   "player": "곽빈",
+   "playerId": "68220"
+  },
+  {
+   "date": "2026-09-10",
+   "type": "out",
+   "player": "김한중",
+   "playerId": "55221"
+  },
+  {
+   "date": "2026-09-14",
+   "type": "out",
+   "player": "최민석",
+   "playerId": "55268"
+  },
+  {
+   "date": "2026-09-14",
+   "type": "out",
+   "player": "박준순",
+   "playerId": "55252"
+  },
+  {
+   "date": "2026-09-16",
+   "type": "in",
+   "player": "김동주",
+   "playerId": "51230"
+  },
+  {
+   "date": "2026-09-16",
+   "type": "in",
+   "player": "전다민",
+   "playerId": "54214"
+  },
+  {
+   "date": "2026-09-21",
+   "type": "out",
+   "player": "김동주",
+   "playerId": "51230"
+  },
+  {
+   "date": "2026-09-21",
+   "type": "out",
+   "player": "박신지",
+   "playerId": "68249"
+  },
+  {
+   "date": "2026-09-22",
+   "type": "in",
+   "player": "김한중",
+   "playerId": "55221"
+  },
+  {
+   "date": "2026-09-22",
+   "type": "in",
+   "player": "류현준",
+   "playerId": "54219"
+  },
+  {
+   "date": "2026-09-28",
+   "type": "out",
+   "player": "임종성",
+   "playerId": "54236"
+  },
+  {
+   "date": "2026-09-29",
+   "type": "in",
+   "player": "박준순",
+   "playerId": "55252"
+  },
+  {
+   "date": "2026-10-01",
+   "type": "in",
+   "player": "최민석",
+   "playerId": "55268"
+  },
+  {
+   "date": "2026-10-01",
+   "type": "out",
+   "player": "전다민",
+   "playerId": "54214"
+  },
+  {
+   "date": "2026-10-06",
+   "type": "in",
+   "player": "곽빈",
+   "playerId": "68220"
+  },
+  {
+   "date": "2026-10-06",
+   "type": "out",
+   "player": "서준오",
+   "playerId": "56241"
+  },
+  {
+   "date": "2026-10-06",
+   "type": "out",
+   "player": "박준순",
+   "playerId": "55252"
+  },
+  {
+   "date": "2026-10-07",
+   "type": "in",
+   "player": "김인태",
+   "playerId": "63257"
+  }
+ ],
+ "byDate": {
+  "2026-04-01": [
+   {
+    "type": "in",
+    "player": "최승용",
+    "playerId": "51264"
+   },
+   {
+    "type": "out",
+    "player": "최준호",
+    "playerId": "53259"
+   }
+  ],
+  "2026-04-02": [
+   {
+    "type": "in",
+    "player": "윤태호",
+    "playerId": "52202"
+   },
+   {
+    "type": "in",
+    "player": "최민석",
+    "playerId": "55268"
+   },
+   {
+    "type": "out",
+    "player": "최원준",
+    "playerId": "67263"
+   },
+   {
+    "type": "out",
+    "player": "김기연",
+    "playerId": "66112"
+   }
+  ],
+  "2026-04-04": [
+   {
+    "type": "in",
+    "player": "김정우",
+    "playerId": "68830"
+   },
+   {
+    "type": "in",
+    "player": "박정수",
+    "playerId": "65639"
+   },
+   {
+    "type": "out",
+    "player": "플렉센",
+    "playerId": "50234"
+   },
+   {
+    "type": "out",
+    "player": "최지강",
+    "playerId": "52206"
+   }
+  ],
+  "2026-04-07": [
+   {
+    "type": "out",
+    "player": "박치국",
+    "playerId": "67266"
+   }
+  ],
+  "2026-04-10": [
+   {
+    "type": "in",
+    "player": "이교훈",
+    "playerId": "69205"
+   }
+  ],
+  "2026-04-14": [
+   {
+    "type": "in",
+    "player": "손아섭",
+    "playerId": "77532"
+   },
+   {
+    "type": "out",
+    "player": "이교훈",
+    "playerId": "69205"
+   }
+  ],
+  "2026-04-15": [
+   {
+    "type": "in",
+    "player": "이영하",
+    "playerId": "66291"
+   },
+   {
+    "type": "out",
+    "player": "오명진",
+    "playerId": "50208"
+   }
+  ],
+  "2026-04-16": [
+   {
+    "type": "in",
+    "player": "김기연",
+    "playerId": "66112"
+   },
+   {
+    "type": "out",
+    "player": "안재석",
+    "playerId": "51203"
+   }
+  ],
+  "2026-04-17": [
+   {
+    "type": "in",
+    "player": "최준호",
+    "playerId": "53259"
+   },
+   {
+    "type": "out",
+    "player": "이용찬",
+    "playerId": "77211"
+   }
+  ],
+  "2026-04-20": [
+   {
+    "type": "out",
+    "player": "박신지",
+    "playerId": "68249"
+   }
+  ],
+  "2026-04-21": [
+   {
+    "type": "in",
+    "player": "벤자민",
+    "playerId": "52043"
+   }
+  ],
+  "2026-04-22": [
+   {
+    "type": "in",
+    "player": "최지강",
+    "playerId": "52206"
+   },
+   {
+    "type": "out",
+    "player": "박정수",
+    "playerId": "65639"
+   }
+  ],
+  "2026-04-25": [
+   {
+    "type": "in",
+    "player": "임종성",
+    "playerId": "54236"
+   },
+   {
+    "type": "out",
+    "player": "김택연",
+    "playerId": "54263"
+   }
+  ],
+  "2026-04-29": [
+   {
+    "type": "in",
+    "player": "최주형",
+    "playerId": "56215"
+   },
+   {
+    "type": "in",
+    "player": "오명진",
+    "playerId": "50208"
+   },
+   {
+    "type": "in",
+    "player": "안재석",
+    "playerId": "51203"
+   },
+   {
+    "type": "out",
+    "player": "강승호",
+    "playerId": "63123"
+   },
+   {
+    "type": "out",
+    "player": "임종성",
+    "playerId": "54236"
+   },
+   {
+    "type": "out",
+    "player": "손아섭",
+    "playerId": "77532"
+   }
+  ],
+  "2026-05-01": [
+   {
+    "type": "in",
+    "player": "박치국",
+    "playerId": "67266"
+   },
+   {
+    "type": "in",
+    "player": "김명신",
+    "playerId": "67246"
+   },
+   {
+    "type": "out",
+    "player": "최지강",
+    "playerId": "52206"
+   },
+   {
+    "type": "out",
+    "player": "윤태호",
+    "playerId": "52202"
+   }
+  ],
+  "2026-05-04": [
+   {
+    "type": "out",
+    "player": "양석환",
+    "playerId": "64153"
+   }
+  ],
+  "2026-05-05": [
+   {
+    "type": "in",
+    "player": "홍성호",
+    "playerId": "66233"
+   }
+  ],
+  "2026-05-07": [
+   {
+    "type": "in",
+    "player": "박신지",
+    "playerId": "68249"
+   },
+   {
+    "type": "out",
+    "player": "김명신",
+    "playerId": "67246"
+   }
+  ],
+  "2026-05-08": [
+   {
+    "type": "in",
+    "player": "박정수",
+    "playerId": "65639"
+   },
+   {
+    "type": "out",
+    "player": "최민석",
+    "playerId": "55268"
+   }
+  ],
+  "2026-05-09": [
+   {
+    "type": "in",
+    "player": "강승호",
+    "playerId": "63123"
+   },
+   {
+    "type": "out",
+    "player": "안재석",
+    "playerId": "51203"
+   }
+  ],
+  "2026-05-14": [
+   {
+    "type": "in",
+    "player": "임종성",
+    "playerId": "54236"
+   },
+   {
+    "type": "in",
+    "player": "손아섭",
+    "playerId": "77532"
+   },
+   {
+    "type": "out",
+    "player": "이유찬",
+    "playerId": "67207"
+   },
+   {
+    "type": "out",
+    "player": "홍성호",
+    "playerId": "66233"
+   }
+  ],
+  "2026-05-16": [
+   {
+    "type": "in",
+    "player": "박성재",
+    "playerId": "51298"
+   },
+   {
+    "type": "out",
+    "player": "박준순",
+    "playerId": "55252"
+   }
+  ],
+  "2026-05-18": [
+   {
+    "type": "out",
+    "player": "박신지",
+    "playerId": "68249"
+   }
+  ],
+  "2026-05-19": [
+   {
+    "type": "in",
+    "player": "최민석",
+    "playerId": "55268"
+   }
+  ],
+  "2026-05-25": [
+   {
+    "type": "out",
+    "player": "박성재",
+    "playerId": "51298"
+   }
+  ],
+  "2026-05-26": [
+   {
+    "type": "in",
+    "player": "이용찬",
+    "playerId": "77211"
+   },
+   {
+    "type": "in",
+    "player": "이유찬",
+    "playerId": "67207"
+   },
+   {
+    "type": "out",
+    "player": "타무라",
+    "playerId": "56218"
+   }
+  ],
+  "2026-05-30": [
+   {
+    "type": "in",
+    "player": "류승민",
+    "playerId": "53404"
+   },
+   {
+    "type": "out",
+    "player": "곽빈",
+    "playerId": "68220"
+   }
+  ],
+  "2026-06-01": [
+   {
+    "type": "out",
+    "player": "양재훈",
+    "playerId": "55215"
+   },
+   {
+    "type": "out",
+    "player": "임종성",
+    "playerId": "54236"
+   }
+  ],
+  "2026-06-02": [
+   {
+    "type": "in",
+    "player": "최지강",
+    "playerId": "52206"
+   },
+   {
+    "type": "in",
+    "player": "안재석",
+    "playerId": "51203"
+   }
+  ],
+  "2026-06-03": [
+   {
+    "type": "in",
+    "player": "박신지",
+    "playerId": "68249"
+   },
+   {
+    "type": "out",
+    "player": "류승민",
+    "playerId": "53404"
+   }
+  ],
+  "2026-06-04": [
+   {
+    "type": "in",
+    "player": "김동주",
+    "playerId": "51230"
+   },
+   {
+    "type": "out",
+    "player": "김정우",
+    "playerId": "68830"
+   }
+  ],
+  "2026-06-06": [
+   {
+    "type": "in",
+    "player": "김대한",
+    "playerId": "69238"
+   },
+   {
+    "type": "out",
+    "player": "최승용",
+    "playerId": "51264"
+   }
+  ],
+  "2026-06-08": [
+   {
+    "type": "out",
+    "player": "김대한",
+    "playerId": "69238"
+   }
+  ],
+  "2026-06-09": [
+   {
+    "type": "in",
+    "player": "곽빈",
+    "playerId": "68220"
+   }
+  ],
+  "2026-06-10": [
+   {
+    "type": "in",
+    "player": "김택연",
+    "playerId": "54263"
+   },
+   {
+    "type": "out",
+    "player": "최주형",
+    "playerId": "56215"
+   }
+  ],
+  "2026-06-11": [
+   {
+    "type": "in",
+    "player": "타카다",
+    "playerId": "56212"
+   },
+   {
+    "type": "out",
+    "player": "박정수",
+    "playerId": "65639"
+   },
+   {
+    "type": "out",
+    "player": "잭로그",
+    "playerId": "55239"
+   }
+  ],
+  "2026-06-12": [
+   {
+    "type": "in",
+    "player": "이주엽",
+    "playerId": "50262"
+   },
+   {
+    "type": "in",
+    "player": "김한중",
+    "playerId": "55221"
+   },
+   {
+    "type": "out",
+    "player": "최준호",
+    "playerId": "53259"
+   }
+  ],
+  "2026-06-16": [
+   {
+    "type": "in",
+    "player": "최승용",
+    "playerId": "51264"
+   },
+   {
+    "type": "in",
+    "player": "류승민",
+    "playerId": "53404"
+   },
+   {
+    "type": "out",
+    "player": "이주엽",
+    "playerId": "50262"
+   },
+   {
+    "type": "out",
+    "player": "김기연",
+    "playerId": "66112"
+   }
+  ],
+  "2026-06-18": [
+   {
+    "type": "in",
+    "player": "김정우",
+    "playerId": "68830"
+   },
+   {
+    "type": "in",
+    "player": "양석환",
+    "playerId": "64153"
+   },
+   {
+    "type": "out",
+    "player": "최승용",
+    "playerId": "51264"
+   },
+   {
+    "type": "out",
+    "player": "강승호",
+    "playerId": "63123"
+   }
+  ],
+  "2026-06-21": [
+   {
+    "type": "in",
+    "player": "잭로그",
+    "playerId": "55239"
+   },
+   {
+    "type": "in",
+    "player": "류현준",
+    "playerId": "54219"
+   },
+   {
+    "type": "out",
+    "player": "김한중",
+    "playerId": "55221"
+   },
+   {
+    "type": "out",
+    "player": "손아섭",
+    "playerId": "77532"
+   }
+  ],
+  "2026-06-22": [
+   {
+    "type": "out",
+    "player": "양석환",
+    "playerId": "64153"
+   }
+  ],
+  "2026-06-23": [
+   {
+    "type": "in",
+    "player": "박준순",
+    "playerId": "55252"
+   }
+  ],
+  "2026-06-24": [
+   {
+    "type": "in",
+    "player": "전다민",
+    "playerId": "54214"
+   },
+   {
+    "type": "out",
+    "player": "타카다",
+    "playerId": "56212"
+   }
+  ],
+  "2026-06-26": [
+   {
+    "type": "in",
+    "player": "김기연",
+    "playerId": "66112"
+   },
+   {
+    "type": "out",
+    "player": "류현준",
+    "playerId": "54219"
+   }
+  ],
+  "2026-06-27": [
+   {
+    "type": "in",
+    "player": "박성재",
+    "playerId": "51298"
+   },
+   {
+    "type": "out",
+    "player": "오명진",
+    "playerId": "50208"
+   }
+  ],
+  "2026-06-28": [
+   {
+    "type": "in",
+    "player": "최승용",
+    "playerId": "51264"
+   },
+   {
+    "type": "out",
+    "player": "카메론",
+    "playerId": "56251"
+   }
+  ],
+  "2026-06-29": [
+   {
+    "type": "out",
+    "player": "최지강",
+    "playerId": "52206"
+   }
+  ],
+  "2026-06-30": [
+   {
+    "type": "in",
+    "player": "강승호",
+    "playerId": "63123"
+   }
+  ],
+  "2026-07-01": [
+   {
+    "type": "in",
+    "player": "김한중",
+    "playerId": "55221"
+   },
+   {
+    "type": "out",
+    "player": "박성재",
+    "playerId": "51298"
+   }
+  ],
+  "2026-07-02": [
+   {
+    "type": "in",
+    "player": "손아섭",
+    "playerId": "77532"
+   },
+   {
+    "type": "out",
+    "player": "전다민",
+    "playerId": "54214"
+   }
+  ],
+  "2026-07-05": [
+   {
+    "type": "in",
+    "player": "최주형",
+    "playerId": "56215"
+   },
+   {
+    "type": "out",
+    "player": "최승용",
+    "playerId": "51264"
+   }
+  ],
+  "2026-07-06": [
+   {
+    "type": "out",
+    "player": "최민석",
+    "playerId": "55268"
+   }
+  ],
+  "2026-07-07": [
+   {
+    "type": "in",
+    "player": "임종성",
+    "playerId": "54236"
+   }
+  ],
+  "2026-07-09": [
+   {
+    "type": "in",
+    "player": "타카다",
+    "playerId": "56212"
+   },
+   {
+    "type": "out",
+    "player": "최주형",
+    "playerId": "56215"
+   }
+  ],
+  "2026-07-16": [
+   {
+    "type": "in",
+    "player": "세베리노",
+    "playerId": "56236"
+   }
+  ],
+  "2026-07-17": [
+   {
+    "type": "in",
+    "player": "최민석",
+    "playerId": "55268"
+   },
+   {
+    "type": "out",
+    "player": "임종성",
+    "playerId": "54236"
+   }
+  ],
+  "2026-07-18": [
+   {
+    "type": "in",
+    "player": "김대한",
+    "playerId": "69238"
+   },
+   {
+    "type": "in",
+    "player": "홍성호",
+    "playerId": "66233"
+   },
+   {
+    "type": "out",
+    "player": "김인태",
+    "playerId": "63257"
+   },
+   {
+    "type": "out",
+    "player": "류승민",
+    "playerId": "53404"
+   }
+  ],
+  "2026-07-19": [
+   {
+    "type": "in",
+    "player": "최승용",
+    "playerId": "51264"
+   },
+   {
+    "type": "out",
+    "player": "김동주",
+    "playerId": "51230"
+   }
+  ],
+  "2026-07-30": [
+   {
+    "type": "in",
+    "player": "김인태",
+    "playerId": "63257"
+   },
+   {
+    "type": "out",
+    "player": "홍성호",
+    "playerId": "66233"
+   }
+  ],
+  "2026-07-31": [
+   {
+    "type": "in",
+    "player": "오명진",
+    "playerId": "50208"
+   },
+   {
+    "type": "out",
+    "player": "손아섭",
+    "playerId": "77532"
+   }
+  ],
+  "2026-08-03": [
+   {
+    "type": "out",
+    "player": "김한중",
+    "playerId": "55221"
+   }
+  ],
+  "2026-08-11": [
+   {
+    "type": "in",
+    "player": "윤태호",
+    "playerId": "52202"
+   }
+  ],
+  "2026-08-13": [
+   {
+    "type": "in",
+    "player": "류승민",
+    "playerId": "53404"
+   },
+   {
+    "type": "out",
+    "player": "세베리노",
+    "playerId": "56236"
+   }
+  ],
+  "2026-08-21": [
+   {
+    "type": "in",
+    "player": "서준오",
+    "playerId": "56241"
+   },
+   {
+    "type": "out",
+    "player": "벤자민",
+    "playerId": "52043"
+   }
+  ],
+  "2026-08-22": [
+   {
+    "type": "out",
+    "player": "이병헌",
+    "playerId": "52204"
+   }
+  ],
+  "2026-08-23": [
+   {
+    "type": "in",
+    "player": "세베리노",
+    "playerId": "56236"
+   }
+  ],
+  "2026-08-25": [
+   {
+    "type": "in",
+    "player": "김영현",
+    "playerId": "51097"
+   },
+   {
+    "type": "in",
+    "player": "김한중",
+    "playerId": "55221"
+   },
+   {
+    "type": "in",
+    "player": "류현준",
+    "playerId": "54219"
+   },
+   {
+    "type": "in",
+    "player": "임종성",
+    "playerId": "54236"
+   }
+  ],
+  "2026-08-28": [
+   {
+    "type": "in",
+    "player": "전다민",
+    "playerId": "54214"
+   },
+   {
+    "type": "out",
+    "player": "김인태",
+    "playerId": "63257"
+   }
+  ],
+  "2026-09-04": [
+   {
+    "type": "in",
+    "player": "양석환",
+    "playerId": "64153"
+   },
+   {
+    "type": "in",
+    "player": "손아섭",
+    "playerId": "77532"
+   },
+   {
+    "type": "out",
+    "player": "류현준",
+    "playerId": "54219"
+   },
+   {
+    "type": "out",
+    "player": "전다민",
+    "playerId": "54214"
+   }
+  ],
+  "2026-09-10": [
+   {
+    "type": "in",
+    "player": "이병헌",
+    "playerId": "52204"
+   },
+   {
+    "type": "in",
+    "player": "벤자민",
+    "playerId": "52043"
+   },
+   {
+    "type": "out",
+    "player": "곽빈",
+    "playerId": "68220"
+   },
+   {
+    "type": "out",
+    "player": "김한중",
+    "playerId": "55221"
+   }
+  ],
+  "2026-09-14": [
+   {
+    "type": "out",
+    "player": "최민석",
+    "playerId": "55268"
+   },
+   {
+    "type": "out",
+    "player": "박준순",
+    "playerId": "55252"
+   }
+  ],
+  "2026-09-16": [
+   {
+    "type": "in",
+    "player": "김동주",
+    "playerId": "51230"
+   },
+   {
+    "type": "in",
+    "player": "전다민",
+    "playerId": "54214"
+   }
+  ],
+  "2026-09-21": [
+   {
+    "type": "out",
+    "player": "김동주",
+    "playerId": "51230"
+   },
+   {
+    "type": "out",
+    "player": "박신지",
+    "playerId": "68249"
+   }
+  ],
+  "2026-09-22": [
+   {
+    "type": "in",
+    "player": "김한중",
+    "playerId": "55221"
+   },
+   {
+    "type": "in",
+    "player": "류현준",
+    "playerId": "54219"
+   }
+  ],
+  "2026-09-28": [
+   {
+    "type": "out",
+    "player": "임종성",
+    "playerId": "54236"
+   }
+  ],
+  "2026-09-29": [
+   {
+    "type": "in",
+    "player": "박준순",
+    "playerId": "55252"
+   }
+  ],
+  "2026-10-01": [
+   {
+    "type": "in",
+    "player": "최민석",
+    "playerId": "55268"
+   },
+   {
+    "type": "out",
+    "player": "전다민",
+    "playerId": "54214"
+   }
+  ],
+  "2026-10-06": [
+   {
+    "type": "in",
+    "player": "곽빈",
+    "playerId": "68220"
+   },
+   {
+    "type": "out",
+    "player": "서준오",
+    "playerId": "56241"
+   },
+   {
+    "type": "out",
+    "player": "박준순",
+    "playerId": "55252"
+   }
+  ],
+  "2026-10-07": [
+   {
+    "type": "in",
+    "player": "김인태",
+    "playerId": "63257"
+   }
+  ]
+ },
+ "byPlayer": {
+  "최승용": [
+   {
+    "date": "2026-04-01",
+    "type": "in"
+   },
+   {
+    "date": "2026-06-06",
+    "type": "out"
+   },
+   {
+    "date": "2026-06-16",
+    "type": "in"
+   },
+   {
+    "date": "2026-06-18",
+    "type": "out"
+   },
+   {
+    "date": "2026-06-28",
+    "type": "in"
+   },
+   {
+    "date": "2026-07-05",
+    "type": "out"
+   },
+   {
+    "date": "2026-07-19",
+    "type": "in"
+   }
+  ],
+  "최준호": [
+   {
+    "date": "2026-04-01",
+    "type": "out"
+   },
+   {
+    "date": "2026-04-17",
+    "type": "in"
+   },
+   {
+    "date": "2026-06-12",
+    "type": "out"
+   }
+  ],
+  "윤태호": [
+   {
+    "date": "2026-04-02",
+    "type": "in"
+   },
+   {
+    "date": "2026-05-01",
+    "type": "out"
+   },
+   {
+    "date": "2026-08-11",
+    "type": "in"
+   }
+  ],
+  "최민석": [
+   {
+    "date": "2026-04-02",
+    "type": "in"
+   },
+   {
+    "date": "2026-05-08",
+    "type": "out"
+   },
+   {
+    "date": "2026-05-19",
+    "type": "in"
+   },
+   {
+    "date": "2026-07-06",
+    "type": "out"
+   },
+   {
+    "date": "2026-07-17",
+    "type": "in"
+   },
+   {
+    "date": "2026-09-14",
+    "type": "out"
+   },
+   {
+    "date": "2026-10-01",
+    "type": "in"
+   }
+  ],
+  "최원준": [
+   {
+    "date": "2026-04-02",
+    "type": "out"
+   }
+  ],
+  "김기연": [
+   {
+    "date": "2026-04-02",
+    "type": "out"
+   },
+   {
+    "date": "2026-04-16",
+    "type": "in"
+   },
+   {
+    "date": "2026-06-16",
+    "type": "out"
+   },
+   {
+    "date": "2026-06-26",
+    "type": "in"
+   }
+  ],
+  "김정우": [
+   {
+    "date": "2026-04-04",
+    "type": "in"
+   },
+   {
+    "date": "2026-06-04",
+    "type": "out"
+   },
+   {
+    "date": "2026-06-18",
+    "type": "in"
+   }
+  ],
+  "박정수": [
+   {
+    "date": "2026-04-04",
+    "type": "in"
+   },
+   {
+    "date": "2026-04-22",
+    "type": "out"
+   },
+   {
+    "date": "2026-05-08",
+    "type": "in"
+   },
+   {
+    "date": "2026-06-11",
+    "type": "out"
+   }
+  ],
+  "플렉센": [
+   {
+    "date": "2026-04-04",
+    "type": "out"
+   }
+  ],
+  "최지강": [
+   {
+    "date": "2026-04-04",
+    "type": "out"
+   },
+   {
+    "date": "2026-04-22",
+    "type": "in"
+   },
+   {
+    "date": "2026-05-01",
+    "type": "out"
+   },
+   {
+    "date": "2026-06-02",
+    "type": "in"
+   },
+   {
+    "date": "2026-06-29",
+    "type": "out"
+   }
+  ],
+  "박치국": [
+   {
+    "date": "2026-04-07",
+    "type": "out"
+   },
+   {
+    "date": "2026-05-01",
+    "type": "in"
+   }
+  ],
+  "이교훈": [
+   {
+    "date": "2026-04-10",
+    "type": "in"
+   },
+   {
+    "date": "2026-04-14",
+    "type": "out"
+   }
+  ],
+  "손아섭": [
+   {
+    "date": "2026-04-14",
+    "type": "in"
+   },
+   {
+    "date": "2026-04-29",
+    "type": "out"
+   },
+   {
+    "date": "2026-05-14",
+    "type": "in"
+   },
+   {
+    "date": "2026-06-21",
+    "type": "out"
+   },
+   {
+    "date": "2026-07-02",
+    "type": "in"
+   },
+   {
+    "date": "2026-07-31",
+    "type": "out"
+   },
+   {
+    "date": "2026-09-04",
+    "type": "in"
+   }
+  ],
+  "이영하": [
+   {
+    "date": "2026-04-15",
+    "type": "in"
+   }
+  ],
+  "오명진": [
+   {
+    "date": "2026-04-15",
+    "type": "out"
+   },
+   {
+    "date": "2026-04-29",
+    "type": "in"
+   },
+   {
+    "date": "2026-06-27",
+    "type": "out"
+   },
+   {
+    "date": "2026-07-31",
+    "type": "in"
+   }
+  ],
+  "안재석": [
+   {
+    "date": "2026-04-16",
+    "type": "out"
+   },
+   {
+    "date": "2026-04-29",
+    "type": "in"
+   },
+   {
+    "date": "2026-05-09",
+    "type": "out"
+   },
+   {
+    "date": "2026-06-02",
+    "type": "in"
+   }
+  ],
+  "이용찬": [
+   {
+    "date": "2026-04-17",
+    "type": "out"
+   },
+   {
+    "date": "2026-05-26",
+    "type": "in"
+   }
+  ],
+  "박신지": [
+   {
+    "date": "2026-04-20",
+    "type": "out"
+   },
+   {
+    "date": "2026-05-07",
+    "type": "in"
+   },
+   {
+    "date": "2026-05-18",
+    "type": "out"
+   },
+   {
+    "date": "2026-06-03",
+    "type": "in"
+   },
+   {
+    "date": "2026-09-21",
+    "type": "out"
+   }
+  ],
+  "벤자민": [
+   {
+    "date": "2026-04-21",
+    "type": "in"
+   },
+   {
+    "date": "2026-08-21",
+    "type": "out"
+   },
+   {
+    "date": "2026-09-10",
+    "type": "in"
+   }
+  ],
+  "임종성": [
+   {
+    "date": "2026-04-25",
+    "type": "in"
+   },
+   {
+    "date": "2026-04-29",
+    "type": "out"
+   },
+   {
+    "date": "2026-05-14",
+    "type": "in"
+   },
+   {
+    "date": "2026-06-01",
+    "type": "out"
+   },
+   {
+    "date": "2026-07-07",
+    "type": "in"
+   },
+   {
+    "date": "2026-07-17",
+    "type": "out"
+   },
+   {
+    "date": "2026-08-25",
+    "type": "in"
+   },
+   {
+    "date": "2026-09-28",
+    "type": "out"
+   }
+  ],
+  "김택연": [
+   {
+    "date": "2026-04-25",
+    "type": "out"
+   },
+   {
+    "date": "2026-06-10",
+    "type": "in"
+   }
+  ],
+  "최주형": [
+   {
+    "date": "2026-04-29",
+    "type": "in"
+   },
+   {
+    "date": "2026-06-10",
+    "type": "out"
+   },
+   {
+    "date": "2026-07-05",
+    "type": "in"
+   },
+   {
+    "date": "2026-07-09",
+    "type": "out"
+   }
+  ],
+  "강승호": [
+   {
+    "date": "2026-04-29",
+    "type": "out"
+   },
+   {
+    "date": "2026-05-09",
+    "type": "in"
+   },
+   {
+    "date": "2026-06-18",
+    "type": "out"
+   },
+   {
+    "date": "2026-06-30",
+    "type": "in"
+   }
+  ],
+  "김명신": [
+   {
+    "date": "2026-05-01",
+    "type": "in"
+   },
+   {
+    "date": "2026-05-07",
+    "type": "out"
+   }
+  ],
+  "양석환": [
+   {
+    "date": "2026-05-04",
+    "type": "out"
+   },
+   {
+    "date": "2026-06-18",
+    "type": "in"
+   },
+   {
+    "date": "2026-06-22",
+    "type": "out"
+   },
+   {
+    "date": "2026-09-04",
+    "type": "in"
+   }
+  ],
+  "홍성호": [
+   {
+    "date": "2026-05-05",
+    "type": "in"
+   },
+   {
+    "date": "2026-05-14",
+    "type": "out"
+   },
+   {
+    "date": "2026-07-18",
+    "type": "in"
+   },
+   {
+    "date": "2026-07-30",
+    "type": "out"
+   }
+  ],
+  "이유찬": [
+   {
+    "date": "2026-05-14",
+    "type": "out"
+   },
+   {
+    "date": "2026-05-26",
+    "type": "in"
+   }
+  ],
+  "박성재": [
+   {
+    "date": "2026-05-16",
+    "type": "in"
+   },
+   {
+    "date": "2026-05-25",
+    "type": "out"
+   },
+   {
+    "date": "2026-06-27",
+    "type": "in"
+   },
+   {
+    "date": "2026-07-01",
+    "type": "out"
+   }
+  ],
+  "박준순": [
+   {
+    "date": "2026-05-16",
+    "type": "out"
+   },
+   {
+    "date": "2026-06-23",
+    "type": "in"
+   },
+   {
+    "date": "2026-09-14",
+    "type": "out"
+   },
+   {
+    "date": "2026-09-29",
+    "type": "in"
+   },
+   {
+    "date": "2026-10-06",
+    "type": "out"
+   }
+  ],
+  "타무라": [
+   {
+    "date": "2026-05-26",
+    "type": "out"
+   }
+  ],
+  "류승민": [
+   {
+    "date": "2026-05-30",
+    "type": "in"
+   },
+   {
+    "date": "2026-06-03",
+    "type": "out"
+   },
+   {
+    "date": "2026-06-16",
+    "type": "in"
+   },
+   {
+    "date": "2026-07-18",
+    "type": "out"
+   },
+   {
+    "date": "2026-08-13",
+    "type": "in"
+   }
+  ],
+  "곽빈": [
+   {
+    "date": "2026-05-30",
+    "type": "out"
+   },
+   {
+    "date": "2026-06-09",
+    "type": "in"
+   },
+   {
+    "date": "2026-09-10",
+    "type": "out"
+   },
+   {
+    "date": "2026-10-06",
+    "type": "in"
+   }
+  ],
+  "양재훈": [
+   {
+    "date": "2026-06-01",
+    "type": "out"
+   }
+  ],
+  "김동주": [
+   {
+    "date": "2026-06-04",
+    "type": "in"
+   },
+   {
+    "date": "2026-07-19",
+    "type": "out"
+   },
+   {
+    "date": "2026-09-16",
+    "type": "in"
+   },
+   {
+    "date": "2026-09-21",
+    "type": "out"
+   }
+  ],
+  "김대한": [
+   {
+    "date": "2026-06-06",
+    "type": "in"
+   },
+   {
+    "date": "2026-06-08",
+    "type": "out"
+   },
+   {
+    "date": "2026-07-18",
+    "type": "in"
+   }
+  ],
+  "타카다": [
+   {
+    "date": "2026-06-11",
+    "type": "in"
+   },
+   {
+    "date": "2026-06-24",
+    "type": "out"
+   },
+   {
+    "date": "2026-07-09",
+    "type": "in"
+   }
+  ],
+  "잭로그": [
+   {
+    "date": "2026-06-11",
+    "type": "out"
+   },
+   {
+    "date": "2026-06-21",
+    "type": "in"
+   }
+  ],
+  "이주엽": [
+   {
+    "date": "2026-06-12",
+    "type": "in"
+   },
+   {
+    "date": "2026-06-16",
+    "type": "out"
+   }
+  ],
+  "김한중": [
+   {
+    "date": "2026-06-12",
+    "type": "in"
+   },
+   {
+    "date": "2026-06-21",
+    "type": "out"
+   },
+   {
+    "date": "2026-07-01",
+    "type": "in"
+   },
+   {
+    "date": "2026-08-03",
+    "type": "out"
+   },
+   {
+    "date": "2026-08-25",
+    "type": "in"
+   },
+   {
+    "date": "2026-09-10",
+    "type": "out"
+   },
+   {
+    "date": "2026-09-22",
+    "type": "in"
+   }
+  ],
+  "류현준": [
+   {
+    "date": "2026-06-21",
+    "type": "in"
+   },
+   {
+    "date": "2026-06-26",
+    "type": "out"
+   },
+   {
+    "date": "2026-08-25",
+    "type": "in"
+   },
+   {
+    "date": "2026-09-04",
+    "type": "out"
+   },
+   {
+    "date": "2026-09-22",
+    "type": "in"
+   }
+  ],
+  "전다민": [
+   {
+    "date": "2026-06-24",
+    "type": "in"
+   },
+   {
+    "date": "2026-07-02",
+    "type": "out"
+   },
+   {
+    "date": "2026-08-28",
+    "type": "in"
+   },
+   {
+    "date": "2026-09-04",
+    "type": "out"
+   },
+   {
+    "date": "2026-09-16",
+    "type": "in"
+   },
+   {
+    "date": "2026-10-01",
+    "type": "out"
+   }
+  ],
+  "카메론": [
+   {
+    "date": "2026-06-28",
+    "type": "out"
+   }
+  ],
+  "세베리노": [
+   {
+    "date": "2026-07-16",
+    "type": "in"
+   },
+   {
+    "date": "2026-08-13",
+    "type": "out"
+   },
+   {
+    "date": "2026-08-23",
+    "type": "in"
+   }
+  ],
+  "김인태": [
+   {
+    "date": "2026-07-18",
+    "type": "out"
+   },
+   {
+    "date": "2026-07-30",
+    "type": "in"
+   },
+   {
+    "date": "2026-08-28",
+    "type": "out"
+   },
+   {
+    "date": "2026-10-07",
+    "type": "in"
+   }
+  ],
+  "서준오": [
+   {
+    "date": "2026-08-21",
+    "type": "in"
+   },
+   {
+    "date": "2026-10-06",
+    "type": "out"
+   }
+  ],
+  "이병헌": [
+   {
+    "date": "2026-08-22",
+    "type": "out"
+   },
+   {
+    "date": "2026-09-10",
+    "type": "in"
+   }
+  ],
+  "김영현": [
+   {
+    "date": "2026-08-25",
+    "type": "in"
+   }
+  ]
+ },
+ "counts": {
+  "events": 163,
+  "in": 84,
+  "out": 79,
+  "dates": 79,
+  "players": 47
+ }
+}
