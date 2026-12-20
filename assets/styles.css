@@ -742,8 +742,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 }
 
 /* 앵커 이동 시 스티키 헤더에 제목이 가려지지 않게 */
-#search, #calendar, #filters, #games, #players, #news, #report { scroll-margin-top: 72px; }
-@media (max-width: 760px) { #search, #calendar, #filters, #games, #players, #news, #report { scroll-margin-top: 60px; } }
+#search, #calendarSec, #filters, #games, #playersSec, #newsSec, #report { scroll-margin-top: 72px; }
+@media (max-width: 760px) { #search, #calendarSec, #filters, #games, #playersSec, #newsSec, #report { scroll-margin-top: 60px; } }
 
 /* ==========================================================================
    v3 — 1~12월 캘린더 배지 · 수록 경기 접기 · 전체 선수단/개인 캘린더 · 한 줄 즉답 · 국제전
@@ -1168,4 +1168,153 @@ details.series-item[open] summary { border-bottom: 1px solid var(--line); backgr
 @media (max-width: 760px) {
   .cal-ents .ce { font-size: 8.2px; padding: 0 1px; letter-spacing: -.04em; }
   .cal-ents { gap: 1px; }
+}
+
+/* ==========================================================================
+   v5: 상단 5개 탭 분리 · 컴팩트 히어로/전역 검색 · 내 직관 · 구단 이벤트
+   ========================================================================== */
+.tab-nav {
+  max-width: 1240px; margin: 0 auto; padding: 0 20px 9px;
+  display: flex; flex-wrap: nowrap; gap: 6px;
+  overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+.tab-nav::-webkit-scrollbar { display: none; }
+.tab-btn {
+  flex: 0 0 auto; white-space: nowrap; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .07);
+  color: rgba(255, 255, 255, .86); border-radius: 999px; padding: 8px 15px;
+  font-size: 13.5px; font-weight: 800; line-height: 1.25; letter-spacing: -.01em;
+  transition: background .14s ease, color .14s ease, border-color .14s ease, box-shadow .14s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.tab-btn:hover { background: rgba(255, 255, 255, .15); color: #fff; }
+.tab-btn.is-active { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 0 4px 14px rgba(237, 28, 36, .35); }
+.tab-panel[hidden] { display: none !important; }
+.tab-panel.is-active { display: block; }
+.tab-panel > .section:first-child { padding-top: 18px; }
+
+/* 컴팩트 히어로 / 상태 라인 (5개 탭 공통) */
+.hero-compact .hero-inner { padding: 14px 20px 12px; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+.hero-compact .hero-kicker { margin-bottom: 4px; font-size: 10.5px; }
+.hero-compact h1 { align-items: baseline; gap: 10px; }
+.hero-compact .hero-name { font-size: clamp(22px, 2.6vw, 30px); }
+.hero-compact .hero-en { font-size: 11px; letter-spacing: .24em; }
+.hero-compact .hero-tagline-inline { margin-top: 0; font-size: 12.5px; font-weight: 600; color: rgba(236, 239, 255, .8); }
+.hero-compact .hero-stats { margin-top: 10px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; max-width: 900px; }
+.hero-compact .hero-stat { padding: 6px 10px 6px; border-radius: 11px; }
+.hero-compact .hero-stat .k { font-size: 10px; }
+.hero-compact .hero-stat .v { font-size: 15px; margin-top: 0; }
+.hero-compact .hero-stat .s { font-size: 10.5px; }
+.hero-compact .hero-stat.wide { grid-column: span 2; }
+.hero-compact .hero-stat.wide .v { font-size: 11.5px; line-height: 1.35; white-space: normal; }
+.hero-compact .hero-mascot img { width: 58px; animation: none; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .3)); }
+.hero-compact .mascot-glow { display: none; }
+
+/* 컴팩트 전역 검색 (모든 탭 공통 · 결과는 검색창 바로 아래) */
+.global-search { padding: 10px 20px 4px; }
+.global-search .search-head { margin-bottom: 7px; }
+.global-search .search-title { font-size: 16px !important; gap: 8px; }
+.global-search .search-sub { font-size: 12px; margin-top: 2px; max-width: none; }
+.global-search .search-box { padding: 5px; border-radius: 13px; max-width: 900px; }
+.global-search .search-box input { padding: 6px 8px; font-size: 15px; }
+.global-search .search-box .btn { padding: 7px 13px; font-size: 13px; }
+.global-search .example-chips { margin-top: 7px; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+.global-search .example-chips::-webkit-scrollbar { display: none; }
+.global-search .example-chips .chip { flex: 0 0 auto; padding: 4px 10px; font-size: 12px; }
+.global-search .search-status { margin-top: 6px; min-height: 0; font-size: 12.5px; }
+.global-search .search-status:empty { display: none; }
+.global-search .search-results { margin-top: 8px; }
+.global-search .search-results:empty { display: none; }
+
+/* 헤더 높이에 맞춘 스크롤/스티키 오프셋 (JS가 --sticky-h를 실제 높이로 갱신) */
+.filter-toolbar { top: calc(var(--sticky-h, 112px) + 6px); }
+#search, #calendarSec, #filters, #games, #playersSec, #newsSec, #report, #analysis, #onthisday, #events, #international, #stampsSec, #tabPanels {
+  scroll-margin-top: calc(var(--sticky-h, 112px) + 12px);
+}
+
+/* 내 직관 탭 */
+.stamp-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; box-shadow: var(--shadow-sm);
+}
+.stamp-card .induction-badge { font-size: 14.5px; }
+.stamp-card .stamp-actions { justify-content: flex-end; }
+.stamp-insight { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 12px 0 4px; }
+.stamp-insight:empty { display: none; }
+.stamp-kpi { background: var(--white); border: 1px solid var(--line); border-radius: 13px; padding: 10px 11px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.stamp-kpi .sk { font-size: 11px; font-weight: 800; color: var(--muted-2); letter-spacing: .02em; }
+.stamp-kpi .sv { font-size: 15px; font-weight: 900; color: var(--navy); line-height: 1.3; }
+.stamp-kpi .sv.red { color: var(--red); }
+.stamp-list { display: grid; gap: 8px; }
+.stamp-list:empty { display: none; }
+.stamp-row {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: var(--white); border: 1px solid var(--line); border-left: 5px solid var(--navy-2);
+  border-radius: 13px; padding: 10px 12px; box-shadow: var(--shadow-sm);
+}
+.stamp-row.r-win { border-left-color: var(--red); }
+.stamp-row.r-draw { border-left-color: var(--draw); }
+.stamp-row.r-cancel { border-left-color: #a9b0c4; }
+.stamp-date { display: flex; flex-direction: column; align-items: center; min-width: 76px; padding: 4px 8px; background: var(--slate); border-radius: 10px; line-height: 1.25; }
+.stamp-date b { font-size: 13px; font-weight: 900; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stamp-date span { font-size: 10.5px; color: var(--muted); font-weight: 700; }
+.stamp-main { flex: 1 1 220px; min-width: 0; }
+.stamp-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 13.5px; color: var(--navy); }
+.stamp-top b { font-weight: 900; }
+.stamp-venue { font-size: 11px; font-weight: 700; color: var(--muted); background: var(--slate); border-radius: 999px; padding: 1px 7px; }
+.stamp-title { font-size: 12.5px; color: var(--muted); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+.stamp-row-actions { display: flex; gap: 5px; flex-wrap: wrap; margin-left: auto; }
+.stamp-row-actions .btn { padding: 6px 10px; font-size: 12px; }
+
+/* 구단·KBO 이벤트 목록 (소식·인터뷰 탭) */
+.event-chips { margin-bottom: 12px; }
+.event-chips .chip.is-active { background: #5b47c7; border-color: #5b47c7; color: #fff; }
+.event-chips .chip.is-active .cnt { background: rgba(255, 255, 255, .25); color: #fff; }
+.event-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
+.event-item { display: flex; gap: 10px; background: #fbfaff; border: 1px solid #dcd6ff; border-left: 5px solid #5b47c7; border-radius: 12px; padding: 11px 12px; min-width: 0; }
+.event-date { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 0 0 auto; min-width: 54px; padding: 4px 6px; background: #efeaff; border-radius: 9px; line-height: 1.2; }
+.event-date b { font-size: 13px; font-weight: 900; color: #3b2a9e; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.event-date span { font-size: 10px; font-weight: 700; color: #6b5fb0; }
+.event-body { min-width: 0; flex: 1 1 auto; }
+.event-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11px; font-weight: 800; color: #3b2a9e; }
+.event-top .event-cat { background: #eae6ff; border-radius: 999px; padding: 2px 8px; }
+.event-top .event-iso { color: var(--muted); font-weight: 700; }
+.event-title { font-size: 14.5px; font-weight: 900; color: var(--navy); margin-top: 4px; }
+.event-desc { font-size: 12.5px; color: var(--ink-2); margin-top: 3px; line-height: 1.6; }
+.event-foot { font-size: 11.5px; color: var(--muted); margin-top: 5px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.event-foot a { color: var(--navy-2); font-weight: 800; text-decoration: none; }
+
+@media (max-width: 980px) {
+  .stamp-insight { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .tab-nav { padding: 0 12px 8px; gap: 5px; }
+  .tab-btn { padding: 7px 12px; font-size: 12.5px; }
+  .hero-compact .hero-inner { padding: 10px 14px 10px; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .hero-compact .hero-kicker { font-size: 9px; letter-spacing: .12em; margin-bottom: 3px; }
+  .hero-compact .hero-name { font-size: 21px; }
+  .hero-compact .hero-en { font-size: 9.5px; letter-spacing: .18em; }
+  .hero-compact .hero-tagline-inline { font-size: 11.5px; flex-basis: 100%; }
+  .hero-compact .hero-stats { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; max-width: none; scrollbar-width: none; padding-bottom: 2px; }
+  .hero-compact .hero-stats::-webkit-scrollbar { display: none; }
+  .hero-compact .hero-stat { flex: 0 0 auto; padding: 5px 9px; }
+  .hero-compact .hero-stat .v { font-size: 13px; }
+  .hero-compact .hero-stat.wide { grid-column: auto; max-width: 240px; }
+  .hero-compact .hero-stat.wide .v { font-size: 10.5px; }
+  .hero-compact .hero-mascot img { width: 44px; }
+  .hero-compact .hero-mascot { order: 0; justify-content: flex-end; }
+  .global-search { padding: 8px 14px 2px; }
+  .global-search .search-title { font-size: 14.5px !important; }
+  .global-search .search-sub { display: none; }
+  .global-search .search-box { padding: 4px; }
+  .global-search .search-box input { font-size: 14px; padding: 7px 5px; }
+  .global-search .search-box .btn { padding: 8px 10px; font-size: 12.5px; }
+  .stamp-insight { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stamp-row { gap: 8px; padding: 9px 10px; }
+  .stamp-row-actions { width: 100%; margin-left: 0; }
+  .stamp-row-actions .btn { flex: 1 1 40%; }
+  .event-list { grid-template-columns: 1fr; }
+  .tab-panel > .section:first-child { padding-top: 14px; }
+  .filter-toolbar { top: calc(var(--sticky-h, 104px) + 6px); }
 }

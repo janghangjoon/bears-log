@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#calendar">본문으로 건너뛰기</a>
+  <a class="skip-link" href="#tabPanels">본문으로 건너뛰기</a>
 
   <header class="site-header" id="top">
     <div class="header-inner">
@@ -21,57 +21,46 @@
           <span class="brand-en">BEARS LOG</span>
         </span>
       </button>
-      <nav class="top-nav" aria-label="주요 섹션">
-        <a href="#calendar">캘린더</a>
-        <a href="#analysis">전적·징크스</a>
-        <a href="#filters">태그 필터</a>
-        <a href="#games">수록 경기</a>
-        <a href="#players">선수 기록</a>
-        <a href="#news">구단 소식</a>
-        <a href="#report">제보</a>
-      </nav>
       <label class="season-select-wrap" aria-label="시즌 연도 선택">
         <span class="season-select-label">시즌</span>
         <select id="seasonSelect" title="시즌 연도 선택"></select>
       </label>
     </div>
+    <nav class="tab-nav" id="tabNav" role="tablist" aria-label="베어스 로그 5개 탭">
+      <button type="button" role="tab" class="tab-btn is-active" id="tabBtn-calendar" data-tab="calendar" aria-selected="true" aria-controls="tab-calendar">📅 캘린더·경기</button>
+      <button type="button" role="tab" class="tab-btn" id="tabBtn-players" data-tab="players" aria-selected="false" aria-controls="tab-players">👥 선수·기록</button>
+      <button type="button" role="tab" class="tab-btn" id="tabBtn-stats" data-tab="stats" aria-selected="false" aria-controls="tab-stats">📊 전적·분석</button>
+      <button type="button" role="tab" class="tab-btn" id="tabBtn-news" data-tab="news" aria-selected="false" aria-controls="tab-news">📰 소식·인터뷰</button>
+      <button type="button" role="tab" class="tab-btn" id="tabBtn-stamps" data-tab="stamps" aria-selected="false" aria-controls="tab-stamps">🎟️ 내 직관</button>
+    </nav>
   </header>
 
   <main>
-    <!-- HERO -->
-    <section class="hero" aria-labelledby="heroTitle">
+    <!-- COMPACT HERO / STATUS LINE (5개 탭 공통) -->
+    <section class="hero hero-compact" aria-labelledby="heroTitle">
       <div class="hero-inner">
         <div class="hero-copy">
           <p class="hero-kicker">2026 SHINHAN SOL KBO LEAGUE · DOOSAN BEARS ARCHIVE</p>
-          <h1 id="heroTitle"><span class="hero-name">베어스 로그</span><span class="hero-en">BEARS LOG</span></h1>
-          <p class="hero-tagline">오늘 그 경기, 친구처럼 찾아주는 두산 베어스 아카이브</p>
-          <p class="hero-desc">2026 정규시즌 실제 경기 기록·하이라이트·직캠을 태그로 찾고, 한글 오타·자모 퍼지 검색으로도 다시 꺼내 보는 팬 프로토타입.</p>
+          <h1 id="heroTitle"><span class="hero-name">베어스 로그</span><span class="hero-en">BEARS LOG</span><span class="hero-tagline hero-tagline-inline">오늘 그 경기, 친구처럼 찾아주는 두산 베어스 아카이브</span></h1>
           <div class="hero-stats" id="heroStats" aria-label="2026 시즌 요약"></div>
         </div>
         <div class="hero-mascot" aria-hidden="true">
           <div class="mascot-glow"></div>
-          <img src="assets/mascot.svg" alt="" width="230" height="251">
+          <img src="assets/mascot.svg" alt="" width="64" height="70">
         </div>
       </div>
     </section>
 
-    <!-- ON THIS DAY (v4) -->
-    <section class="section otd-section" id="onthisday" aria-labelledby="otdTitle">
-      <h2 id="otdTitle" class="sr-only">과거 오늘의 베어스</h2>
-      <div class="otd-card" id="otdCard"></div>
-    </section>
-
-    <!-- SEARCH -->
-    <section class="section search-section" id="search" aria-labelledby="searchTitle">
-      <div class="section-head">
+    <!-- GLOBAL SEARCH (모든 탭 공통 · 결과는 검색창 바로 아래 표시) -->
+    <section class="section search-section global-search" id="search" aria-labelledby="searchTitle">
+      <div class="section-head search-head">
         <div>
-          <p class="section-kicker">SMART SEARCH</p>
           <h2 id="searchTitle">🔍 스마트 검색 <span class="count-badge" id="searchModeBadge">로컬 검색</span></h2>
-          <p class="section-sub">한글 자모 오타 보정(예: <em>괵빈</em>, <em>끝내긔</em>, <em>역젼만루홀런</em>) + 상황 동의어 사전(<em>3연투</em>, <em>불펜털림</em>) 내장. 선수 기록 질문(예: <em>곽빈 2026 시즌 누적 삼진 수</em>, <em>양의지 안타</em>, <em>양의지 타율</em>)을 입력하면 최상단에 <b>⚡ 한 줄 즉답</b> 카드가 바로 뜹니다. 방문자 Gemini 호출 0회 · 의미 검색은 배포 시 Cloudflare Workers AI로 자동 보강.</p>
+          <p class="section-sub search-sub">한글 자모 오타 보정(예: <em>괵빈</em>, <em>끝내긔</em>, <em>역젼만루홀런</em>) + 상황 동의어 사전(<em>3연투</em>, <em>불펜털림</em>) + 선수 기록 <b>⚡ 한 줄 즉답</b> — 방문자 Gemini 호출 0회 · 어느 탭에서든 검색 결과가 바로 아래에 떠요.</p>
         </div>
       </div>
       <form class="search-box" id="searchForm" role="search" autocomplete="off">
-        <input type="search" id="searchInput" name="q" placeholder="예: 끝내기, 역전승, 잠실직캠, 무실점호투, 괵빈" aria-label="경기 검색" enterkeyhint="search">
+        <input type="search" id="searchInput" name="q" placeholder="예: 끝내기, 역전승, 잠실직캠, 무실점호투, 괵빈, 곽빈 2026 시즌 누적 삼진 수" aria-label="경기·선수 통합 검색" enterkeyhint="search">
         <button type="submit" class="btn btn-primary">찾기</button>
         <button type="button" class="btn btn-ghost" id="searchClear" hidden>지우기</button>
       </form>
@@ -80,267 +69,304 @@
       <div class="search-results" id="searchResults"></div>
     </section>
 
-    <!-- CALENDAR -->
-    <section class="section calendar-section" id="calendar" aria-labelledby="calendarTitle">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">2026 FULL-YEAR CALENDAR · 365 DAYS</p>
-          <h2 id="calendarTitle">📅 2026 시즌 캘린더 (1~12월)</h2>
-          <p class="section-sub">2026년 1~12월 365일 전체 캘린더입니다. 정규시즌 경기 결과(★ 상세 수록) 위에 그날의 📰 소식·인터뷰, 🎬 BEARS TV 콘텐츠(업로드 날짜 배치), 🌏 국제전을 배지로 표시합니다. <b>어느 날짜를 눌러도</b> 같은 모달에서 그날의 기사·콘텐츠·(경기 있는 날은) 경기 상세(하이라이트·잠실직캠·박스스코어·MVP 투표)를 전부 볼 수 있어요.</p>
-        </div>
-        <div class="cal-head-right">
-          <div class="year-toggle" id="yearToggle" role="tablist" aria-label="시즌 연도 선택">
-            <button type="button" role="tab" data-year="2026" aria-selected="true" class="is-active">2026 시즌</button>
-            <button type="button" role="tab" data-year="2027" aria-selected="false">2027 예정</button>
+    <div class="tab-panels" id="tabPanels" tabindex="-1">
+      <div class="tab-panel is-active" id="tab-calendar" data-tab-panel="calendar" role="tabpanel" aria-labelledby="tabBtn-calendar">
+      <section class="section otd-section" id="onthisday" aria-labelledby="otdTitle">
+        <h2 id="otdTitle" class="sr-only">과거 오늘의 베어스</h2>
+        <div class="otd-card" id="otdCard"></div>
+      </section>
+      <section class="section calendar-section" id="calendarSec" aria-labelledby="calendarTitle">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">2026 FULL-YEAR CALENDAR · 365 DAYS</p>
+            <h2 id="calendarTitle">📅 2026 시즌 캘린더 (1~12월)</h2>
+            <p class="section-sub">2026년 1~12월 365일 전체 캘린더입니다. 정규시즌 경기 결과(★ 상세 수록) 위에 그날의 📰 소식·인터뷰, 🎬 BEARS TV 콘텐츠(업로드 날짜 배치), 🌏 국제전을 배지로 표시합니다. <b>어느 날짜를 눌러도</b> 같은 모달에서 그날의 기사·콘텐츠·(경기 있는 날은) 경기 상세(하이라이트·잠실직캠·박스스코어·MVP 투표)를 전부 볼 수 있어요.</p>
           </div>
-          <div class="cal-controls">
-            <button type="button" class="icon-btn" id="calPrev" aria-label="이전 달">◀</button>
-            <div class="cal-title" id="calTitle">2026년 9월</div>
-            <button type="button" class="icon-btn" id="calNext" aria-label="다음 달">▶</button>
+          <div class="cal-head-right">
+            <div class="year-toggle" id="yearToggle" role="tablist" aria-label="시즌 연도 선택">
+              <button type="button" role="tab" data-year="2026" aria-selected="true" class="is-active">2026 시즌</button>
+              <button type="button" role="tab" data-year="2027" aria-selected="false">2027 예정</button>
+            </div>
+            <div class="cal-controls">
+              <button type="button" class="icon-btn" id="calPrev" aria-label="이전 달">◀</button>
+              <div class="cal-title" id="calTitle">2026년 9월</div>
+              <button type="button" class="icon-btn" id="calNext" aria-label="다음 달">▶</button>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="cal-note-2027" id="calNote2027" hidden></div>
-      <div class="month-pills" id="monthPills" aria-label="월 선택"></div>
-      <div class="chips cal-filter" id="calFilter" role="group" aria-label="캘린더 표시 필터"></div>
-      <div class="cal-legend" aria-hidden="true">
-        <span><i class="dot win"></i>승</span>
-        <span><i class="dot loss"></i>패</span>
-        <span><i class="dot draw"></i>무</span>
-        <span><i class="dot cancel"></i>우천취소</span>
-        <span><i class="dot detail"></i>상세 수록</span>
-      </div>
-      <div class="cal-summary" id="calSummary"></div>
-      <div class="cal-wrap">
-        <div class="cal-dow" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
-        <div class="cal-grid" id="calGrid"></div>
-      </div>
-    </section>
-
-    <!-- ANALYSIS (v4): 상대 전적 · 월별 흐름 · 요일/구장 징크스 · 시리즈 스코어 -->
-    <section class="section analysis-section" id="analysis" aria-labelledby="analysisTitle">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">HEAD-TO-HEAD · MONTHLY FLOW · JINX · SERIES</p>
-          <h2 id="analysisTitle">🏟️ 상대 전적 · 월별 흐름 · 징크스</h2>
-          <p class="section-sub">2026 정규시즌 144경기 기록을 자동 집계했습니다(추가 수집 0). <b>팀 이름을 누르면</b> 그 상대와의 경기만 ‘수록 경기’에 필터되고 자동으로 펼쳐져요. 모든 수치는 아래 캘린더·수록 경기와 같은 원천 데이터에서 계산합니다.</p>
+        <div class="cal-note-2027" id="calNote2027" hidden></div>
+        <div class="month-pills" id="monthPills" aria-label="월 선택"></div>
+        <div class="chips cal-filter" id="calFilter" role="group" aria-label="캘린더 표시 필터"></div>
+        <div class="cal-legend" aria-hidden="true">
+          <span><i class="dot win"></i>승</span>
+          <span><i class="dot loss"></i>패</span>
+          <span><i class="dot draw"></i>무</span>
+          <span><i class="dot cancel"></i>우천취소</span>
+          <span><i class="dot detail"></i>상세 수록</span>
         </div>
-        <button type="button" class="btn btn-toggle" data-action="random-game" id="randomGameBtn">🎲 랜덤 명경기 뽑기</button>
-      </div>
-      <!-- v4.1: 2026 팀 승률 종합 요약 카드 (144경기 games.json 실시간 검산) -->
-      <div class="analysis-card team-summary-card" id="teamSummaryCard" aria-label="2026 두산 베어스 팀 승률 종합 요약"></div>
-      <div class="analysis-grid two">
-        <div class="analysis-card h2h-card" id="h2hCard">
-          <h3>🆚 우리 팀(두산) vs 상대 팀 <span class="sub">9개 구단 상대 전적</span></h3>
-          <div class="table-wrap" id="h2hTableWrap"></div>
-          <p class="analysis-foot" id="h2hFoot"></p>
+        <div class="cal-summary" id="calSummary"></div>
+        <div class="cal-wrap">
+          <div class="cal-dow" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+          <div class="cal-grid" id="calGrid"></div>
         </div>
-        <div class="analysis-card month-card">
-          <h3>📈 월별 성적 흐름 <span class="sub">승/패/무 막대 + 승률 선</span></h3>
-          <div id="monthChart"></div>
-        </div>
-      </div>
-      <!-- v4.1: 맞대결 2×3 매트릭스 (우리 팀·우리 선수 × 상대 팀·상대 투수·상대 타자) -->
-      <div class="analysis-card mx-card" id="matchupMatrixCard">
-        <h3>⚔️ 맞대결 2×3 매트릭스 <span class="sub">우리 팀 · 우리 선수 × 상대 팀 · 상대 투수 · 상대 타자</span></h3>
-        <p class="mx-intro">‘우리 팀(두산) vs 상대 투수/타자’는 2026 정규시즌 <b>144경기 박스스코어 자동 집계</b>(추가 수집 0)이고, ‘우리 선수 vs 상대 투수/타자’는 <b>KBO 공식 기록실 ‘투수 VS 타자’ 공개 조회</b>로 확인한 핵심 쌍입니다. 로그인·유료 데이터 없이 공개 조회된 범위만 정직하게 담았습니다.</p>
-        <div id="matchupMatrix"></div>
-      </div>
-      <div class="analysis-grid two">
-        <div class="analysis-card">
-          <h3>📅 요일별 징크스 <span class="sub">화~일</span></h3>
-          <div id="dowJinx" class="jinx-grid"></div>
-        </div>
-        <div class="analysis-card">
-          <h3>🏟️ 구장별 징크스 <span class="sub">9개 구장</span></h3>
-          <div id="venueJinx" class="jinx-grid"></div>
-        </div>
-      </div>
-      <div class="analysis-card series-card">
-        <h3>🆚 시리즈 스코어 요약 <span class="sub">2·3연전 단위 · 접어서 보기</span></h3>
-        <div id="seriesList" class="series-list"></div>
-      </div>
-    </section>
-
-    <!-- TAG FILTERS -->
-    <section class="section filter-section" id="filters" aria-labelledby="filtersTitle">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">MULTI TAG FILTER</p>
-          <h2 id="filtersTitle">🏷️ 세부 다중 태그 필터</h2>
-          <p class="section-sub">5대 분류에서 태그를 여러 개 고르세요. 한 경기에 해당 사실이 모두 있으면 그 경기의 태그로 전부 붙어 있습니다.</p>
-        </div>
-      </div>
-      <div class="filter-toolbar" id="filterToolbar">
-        <div class="filter-state">
-          <span class="pill pill-selected" id="selectedCount">선택 0개</span>
-          <span class="pill pill-result" id="filterResultCount">28 / 28경기</span>
-        </div>
-        <div class="filter-actions">
-          <button type="button" class="btn btn-toggle" id="modeToggle" aria-pressed="true">조건: 모두 포함 (AND)</button>
-          <button type="button" class="btn btn-ghost" id="filterReset">초기화</button>
-          <button type="button" class="btn btn-ghost tag-guide-btn" id="tagGuideBtn" aria-haspopup="dialog">? 태그 기준 보기</button>
-        </div>
-      </div>
-      <div id="tagGroups" class="tag-groups"></div>
-    </section>
-
-    <!-- GAME CARDS -->
-    <section class="section games-section" id="games" aria-labelledby="gamesTitle">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">ARCHIVED GAMES</p>
-          <h2 id="gamesTitle">🗂️ 수록 경기 <span class="count-badge" id="gamesCountBadge">145경기</span></h2>
-          <p class="section-sub">실제 확인된 보도·KBO 기록·공식 영상으로만 정리했습니다. 카드를 누르면 경기 이야기·박스스코어·영상·우리 MVP 투표가 열립니다. <b>기본은 접혀 있고</b>, 위 검색창에 검색어를 입력하거나 태그 필터를 고르면 자동으로 펼쳐집니다.</p>
-        </div>
-        <button type="button" class="btn btn-toggle games-toggle" id="gamesToggle" aria-expanded="false" aria-controls="gamesCollapse">수록 경기 145건 펼치기 ▾</button>
-      </div>
-      <div class="fan-toolbar" id="fanToolbar" aria-label="팬 인터랙션">
-        <div class="induction-badge" id="inductionBadge" aria-live="polite"></div>
-        <div class="fan-toolbar-actions">
-          <button type="button" class="btn btn-ghost" id="inductionBackup">⬇️ 직관 기록 백업(JSON)</button>
-          <button type="button" class="btn btn-ghost" id="inductionRestoreBtn">⬆️ 복원(JSON 불러오기)</button>
-          <input type="file" id="inductionRestoreFile" accept="application/json,.json" hidden>
-          <button type="button" class="btn btn-toggle" data-action="random-game" id="randomGameBtn2">🎲 랜덤 명경기 뽑기</button>
-        </div>
-      </div>
-      <div id="gamesCollapse" hidden>
-        <div class="game-grid" id="gameGrid"></div>
-      </div>
-      <p class="empty-state" id="gamesEmpty" hidden>조건에 맞는 수록 경기가 없어요. 태그를 줄이거나 검색어를 바꿔 보세요.</p>
-    </section>
-
-    <!-- PLAYER STATS -->
-    <section class="section players-section" id="players" aria-labelledby="playersTitle">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">2026 PLAYER STATS · FULL ROSTER</p>
-          <h2 id="playersTitle">📊 선수별 기록 <span class="count-badge" id="playersBadge">전체 선수단</span></h2>
-          <p class="section-sub">2026 두산 베어스 전체 선수단입니다 — <b>KBO 공식 기록실 52명</b>(2026 1군 기록 보유) + 2026 1군 기록이 없는 공식 명단 11명. <b>포지션 필터(전체/투수/포수/내야수/외야수)</b>로 골라 보고, 핵심 지표만 먼저 보여주고 <b>자세히 보기 ▾</b>로 최근 5경기·기간별 성적·상대팀별 전적·<b>⚔️ 상대 투수/타자 맞대결(BvP)</b>·<b>🛡️ 수비 기록</b>·<b>🌱 퓨처스(2군) 기록</b>·<b>📋 1군 등록/말소 이력</b>·통산 기록까지 펼칩니다. <b>선수 개인 캘린더 · 1년 전체 출장 일지</b>도 함께 제공합니다.</p>
-        </div>
-      </div>
-      <div class="player-search-row">
-        <form class="search-box player-search-box" id="playerSearchForm" role="search" autocomplete="off" onsubmit="return false;">
-          <input type="search" id="playerSearchInput" placeholder="선수 기록 즉답 검색: 예) 곽빈 2026 시즌 누적 삼진 수 · 양의지 안타 · 양의지 타율 · 박준순" aria-label="선수 기록 검색" enterkeyhint="search">
-        </form>
-        <div class="chips" id="playerPosChips" role="group" aria-label="포지션 필터"></div>
-      </div>
-      <div id="playerQuickAnswer"></div>
-      <div class="player-shell" id="playerShell">
-        <div class="player-topbar">
-          <label class="player-select-wrap"><span class="ps-label">팀</span>
-            <select id="playerTeam" aria-label="팀 선택" disabled><option>두산 베어스</option></select>
-          </label>
-          <label class="player-select-wrap"><span class="ps-label">선수</span>
-            <select id="playerSelect" aria-label="선수 선택"></select>
-          </label>
-          <label class="player-select-wrap"><span class="ps-label">연도</span>
-            <select id="playerYear" aria-label="연도 선택">
-              <option value="2026" selected>2026</option>
-              <option value="2027" disabled>2027 (시즌 후 업데이트)</option>
-            </select>
-          </label>
-        </div>
-        <div class="player-meta" id="playerMeta"></div>
-        <div class="player-block-head"><h3>시즌 주요기록</h3><span class="pbl-right" id="playerSeasonLabel">2026시즌 기록</span></div>
-        <div class="kpi-card" id="playerKpi"></div>
-        <div class="player-detail-toggle-row">
-          <button type="button" class="btn btn-toggle" id="playerDetailToggle" aria-expanded="false" aria-controls="playerDetail">자세히 보기 ▾</button>
-        </div>
-        <div id="playerDetail" hidden>
-          <div class="player-block-head"><h3>최근 5경기</h3><span class="pbl-right">2026시즌 기록</span></div>
-          <div class="stat-scroll" id="recent5Wrap"></div>
-          <div class="player-block-head"><h3>기간별 성적</h3><span class="pbl-right">2026시즌 기록</span></div>
-          <div class="stat-scroll" id="splitsWrap"></div>
-          <div class="player-block-head"><h3>🆚 상대팀별 전적</h3><span class="pbl-right" id="playerVsOppLabel"></span></div>
-          <div class="stat-scroll" id="playerVsOpp"></div>
-          <div class="player-block-head"><h3>⚔️ 상대 투수/타자 맞대결(BvP)</h3><span class="pbl-right" id="playerBvpLabel"></span></div>
-          <div class="stat-scroll" id="playerBvp"></div>
-          <div class="player-block-head"><h3>🛡️ 수비 기록</h3><span class="pbl-right" id="playerDefenseLabel"></span></div>
-          <div class="stat-scroll" id="playerDefense"></div>
-          <div class="player-block-head"><h3>🌱 퓨처스(2군) 기록</h3><span class="pbl-right" id="playerFuturesLabel"></span></div>
-          <div class="stat-scroll" id="playerFutures"></div>
-          <div class="player-block-head"><h3>📋 2026 1군 등록/말소 이력</h3><span class="pbl-right" id="playerEntryLabel"></span></div>
-          <div id="playerEntry"></div>
-          <div class="player-block-head"><h3>추가 시즌 기록</h3><span class="pbl-right">2026 정규시즌</span></div>
-          <div class="more-grid" id="playerMore"></div>
-          <div class="player-block-head"><h3>통산 기록</h3><span class="pbl-right">KBO 공식 기록실</span></div>
-          <div class="stat-scroll" id="careerWrap"></div>
-          <p class="player-footnote" id="playerFootnote"></p>
-        </div>
-
-        <div class="player-block-head"><h3>📅 선수 개인 캘린더</h3><span class="pbl-right" id="pcCount"></span></div>
-        <div class="pcal-wrap">
-          <div class="pcal-controls">
-            <button type="button" class="icon-btn" id="pcPrev" aria-label="이전 달">◀</button>
-            <div class="cal-title" id="pcTitle">2026년 9월</div>
-            <button type="button" class="icon-btn" id="pcNext" aria-label="다음 달">▶</button>
-            <span class="pcal-legend"><i class="pcal-dot is-bat"></i>야수 출전 <i class="pcal-dot is-pit"></i>투수 등판</span>
+      </section>
+      <section class="section filter-section" id="filters" aria-labelledby="filtersTitle">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">MULTI TAG FILTER</p>
+            <h2 id="filtersTitle">🏷️ 세부 다중 태그 필터</h2>
+            <p class="section-sub">5대 분류에서 태그를 여러 개 고르세요. 한 경기에 해당 사실이 모두 있으면 그 경기의 태그로 전부 붙어 있습니다.</p>
           </div>
-          <div class="pcal-dow" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
-          <div class="pcal-grid" id="playerCalGrid"></div>
-          <div id="playerCalDay"></div>
         </div>
-
-        <div class="player-block-head"><h3>🗓️ 2026 전 경기 출장 일지</h3><span class="pbl-right" id="playerLogCount"></span></div>
-        <div class="stat-scroll" id="playerGamesLog"></div>
-        <p class="player-footnote">출장 일지는 144경기 박스스코어 기준입니다. 이닝별 교체(PBP) 세부 내역은 원천 데이터에 없어 표기하지 않았고, 대타/대주자 등 교체 출전은 타순 ‘—’·‘대타/교체’로 표시했습니다. 행을 누르면 그날 경기 모달이 열립니다.</p>
-      </div>
-    </section>
-
-    <!-- INTERNATIONAL -->
-    <section class="section intl-section" id="international" aria-labelledby="intlTitle">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">2026 INTERNATIONAL GAMES</p>
-          <h2 id="intlTitle">🌏 국제전 <span class="count-badge" id="intlCountBadge">2026</span></h2>
-          <p class="section-sub">2026년 두산 베어스 소속 선수가 뛴 실제 국제대회(2026 WBC · 2026 아이치·나고야 아시안게임) 공식 경기만 정리했습니다. 확인되지 않은 세부 기록은 정직하게 ‘미확인’으로 표기했습니다.</p>
-        </div>
-      </div>
-      <div id="intlCards"></div>
-    </section>
-
-    <!-- NEWS -->
-    <section class="section news-section" id="news" aria-labelledby="newsTitle">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">CLUB NEWS &amp; INTERVIEWS</p>
-          <h2 id="newsTitle">📰 구단 소식 &amp; 인터뷰</h2>
-          <p class="section-sub">2026년 1년치 두산 베어스 소식·인터뷰를 삭제 없이 영구 누적하는 <code>data/news-2026.json</code>에서 최신 날짜 순으로 보여줍니다. 선수·감독·코치 인터뷰를 특히 충실히 모았고, 제목·한 줄 요약은 직접 정리했으며 본문은 원문 매체에서 확인하세요. <span id="newsYearInfo" class="news-year-info"></span></p>
-        </div>
-      </div>
-      <div class="chips news-chips" id="newsChips" role="tablist" aria-label="뉴스 카테고리"></div>
-      <div class="news-grid" id="newsGrid"></div>
-    </section>
-
-    <!-- REPORT -->
-    <section class="section report-section" id="report" aria-labelledby="reportTitle">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">FAN BEHIND-THE-SCENES</p>
-          <h2 id="reportTitle">📝 팬 비하인드 제보</h2>
-        </div>
-      </div>
-      <div class="report-card">
-        <p class="report-prompt">"공식 기사에 없는 비하인드(예: 감독님이 마운드에서 쫄리냐고 다독인 날)를 제보해 주세요!"</p>
-        <form id="reportForm" class="report-form" autocomplete="off">
-          <div class="report-row">
-            <label for="reportGame">관련 경기 (선택)</label>
-            <select id="reportGame" name="game"><option value="">선택 안 함</option></select>
+        <div class="filter-toolbar" id="filterToolbar">
+          <div class="filter-state">
+            <span class="pill pill-selected" id="selectedCount">선택 0개</span>
+            <span class="pill pill-result" id="filterResultCount">28 / 28경기</span>
           </div>
-          <div class="report-row">
-            <label for="reportText">제보 내용</label>
-            <textarea id="reportText" name="text" rows="3" maxlength="500" required placeholder="그날 그라운드·덕아웃에서 있었던 이야기를 들려주세요."></textarea>
+          <div class="filter-actions">
+            <button type="button" class="btn btn-toggle" id="modeToggle" aria-pressed="true">조건: 모두 포함 (AND)</button>
+            <button type="button" class="btn btn-ghost" id="filterReset">초기화</button>
+            <button type="button" class="btn btn-ghost tag-guide-btn" id="tagGuideBtn" aria-haspopup="dialog">? 태그 기준 보기</button>
           </div>
-          <div class="report-row report-row-inline">
-            <input type="text" id="reportNick" name="nick" maxlength="20" placeholder="닉네임 (선택)" aria-label="닉네임 (선택)">
-            <button type="submit" class="btn btn-primary">제보 남기기</button>
+        </div>
+        <div id="tagGroups" class="tag-groups"></div>
+      </section>
+      <section class="section games-section" id="games" aria-labelledby="gamesTitle">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">ARCHIVED GAMES</p>
+            <h2 id="gamesTitle">🗂️ 수록 경기 <span class="count-badge" id="gamesCountBadge">145경기</span></h2>
+            <p class="section-sub">실제 확인된 보도·KBO 기록·공식 영상으로만 정리했습니다. 카드를 누르면 경기 이야기·박스스코어·영상·우리 MVP 투표가 열립니다. <b>기본은 접혀 있고</b>, 위 검색창에 검색어를 입력하거나 태그 필터를 고르면 자동으로 펼쳐집니다.</p>
           </div>
-        </form>
-        <p class="report-note">로컬 데모에서는 이 브라우저에만 저장됩니다. 배포 시 <code>functions/api/reports.js</code>(Cloudflare KV)로 그대로 연결할 수 있게 설계했어요.</p>
-        <ul class="report-list" id="reportList" aria-live="polite"></ul>
+          <button type="button" class="btn btn-toggle games-toggle" id="gamesToggle" aria-expanded="false" aria-controls="gamesCollapse">수록 경기 145건 펼치기 ▾</button>
+        </div>
+        <div class="fan-toolbar" id="fanToolbar" aria-label="팬 인터랙션">
+          <div class="fan-toolbar-actions">
+            <button type="button" class="btn btn-toggle" data-action="random-game" id="randomGameBtn2">🎲 랜덤 명경기 뽑기</button>
+            <button type="button" class="btn btn-ghost" data-goto-main-tab="stamps">🎟️ 내 직관 기록 보기 →</button>
+          </div>
+        </div>
+        <div id="gamesCollapse" hidden>
+          <div class="game-grid" id="gameGrid"></div>
+        </div>
+        <p class="empty-state" id="gamesEmpty" hidden>조건에 맞는 수록 경기가 없어요. 태그를 줄이거나 검색어를 바꿔 보세요.</p>
+      </section>
       </div>
-    </section>
+
+      <div class="tab-panel" id="tab-players" data-tab-panel="players" role="tabpanel" aria-labelledby="tabBtn-players" hidden>
+      <section class="section players-section" id="playersSec" aria-labelledby="playersTitle">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">2026 PLAYER STATS · FULL ROSTER</p>
+            <h2 id="playersTitle">📊 선수별 기록 <span class="count-badge" id="playersBadge">전체 선수단</span></h2>
+            <p class="section-sub">2026 두산 베어스 전체 선수단입니다 — <b>KBO 공식 기록실 52명</b>(2026 1군 기록 보유) + 2026 1군 기록이 없는 공식 명단 11명. <b>포지션 필터(전체/투수/포수/내야수/외야수)</b>로 골라 보고, 핵심 지표만 먼저 보여주고 <b>자세히 보기 ▾</b>로 최근 5경기·기간별 성적·상대팀별 전적·<b>⚔️ 상대 투수/타자 맞대결(BvP)</b>·<b>🛡️ 수비 기록</b>·<b>🌱 퓨처스(2군) 기록</b>·<b>📋 1군 등록/말소 이력</b>·통산 기록까지 펼칩니다. <b>선수 개인 캘린더 · 1년 전체 출장 일지</b>도 함께 제공합니다.</p>
+          </div>
+        </div>
+        <div class="player-search-row">
+          <form class="search-box player-search-box" id="playerSearchForm" role="search" autocomplete="off" onsubmit="return false;">
+            <input type="search" id="playerSearchInput" placeholder="선수 기록 즉답 검색: 예) 곽빈 2026 시즌 누적 삼진 수 · 양의지 안타 · 양의지 타율 · 박준순" aria-label="선수 기록 검색" enterkeyhint="search">
+          </form>
+          <div class="chips" id="playerPosChips" role="group" aria-label="포지션 필터"></div>
+        </div>
+        <div id="playerQuickAnswer"></div>
+        <div class="player-shell" id="playerShell">
+          <div class="player-topbar">
+            <label class="player-select-wrap"><span class="ps-label">팀</span>
+              <select id="playerTeam" aria-label="팀 선택" disabled><option>두산 베어스</option></select>
+            </label>
+            <label class="player-select-wrap"><span class="ps-label">선수</span>
+              <select id="playerSelect" aria-label="선수 선택"></select>
+            </label>
+            <label class="player-select-wrap"><span class="ps-label">연도</span>
+              <select id="playerYear" aria-label="연도 선택">
+                <option value="2026" selected>2026</option>
+                <option value="2027" disabled>2027 (시즌 후 업데이트)</option>
+              </select>
+            </label>
+          </div>
+          <div class="player-meta" id="playerMeta"></div>
+          <div class="player-block-head"><h3>시즌 주요기록</h3><span class="pbl-right" id="playerSeasonLabel">2026시즌 기록</span></div>
+          <div class="kpi-card" id="playerKpi"></div>
+          <div class="player-detail-toggle-row">
+            <button type="button" class="btn btn-toggle" id="playerDetailToggle" aria-expanded="false" aria-controls="playerDetail">자세히 보기 ▾</button>
+          </div>
+          <div id="playerDetail" hidden>
+            <div class="player-block-head"><h3>최근 5경기</h3><span class="pbl-right">2026시즌 기록</span></div>
+            <div class="stat-scroll" id="recent5Wrap"></div>
+            <div class="player-block-head"><h3>기간별 성적</h3><span class="pbl-right">2026시즌 기록</span></div>
+            <div class="stat-scroll" id="splitsWrap"></div>
+            <div class="player-block-head"><h3>🆚 상대팀별 전적</h3><span class="pbl-right" id="playerVsOppLabel"></span></div>
+            <div class="stat-scroll" id="playerVsOpp"></div>
+            <div class="player-block-head"><h3>⚔️ 상대 투수/타자 맞대결(BvP)</h3><span class="pbl-right" id="playerBvpLabel"></span></div>
+            <div class="stat-scroll" id="playerBvp"></div>
+            <div class="player-block-head"><h3>🛡️ 수비 기록</h3><span class="pbl-right" id="playerDefenseLabel"></span></div>
+            <div class="stat-scroll" id="playerDefense"></div>
+            <div class="player-block-head"><h3>🌱 퓨처스(2군) 기록</h3><span class="pbl-right" id="playerFuturesLabel"></span></div>
+            <div class="stat-scroll" id="playerFutures"></div>
+            <div class="player-block-head"><h3>📋 2026 1군 등록/말소 이력</h3><span class="pbl-right" id="playerEntryLabel"></span></div>
+            <div id="playerEntry"></div>
+            <div class="player-block-head"><h3>추가 시즌 기록</h3><span class="pbl-right">2026 정규시즌</span></div>
+            <div class="more-grid" id="playerMore"></div>
+            <div class="player-block-head"><h3>통산 기록</h3><span class="pbl-right">KBO 공식 기록실</span></div>
+            <div class="stat-scroll" id="careerWrap"></div>
+            <p class="player-footnote" id="playerFootnote"></p>
+          </div>
+
+          <div class="player-block-head"><h3>📅 선수 개인 캘린더</h3><span class="pbl-right" id="pcCount"></span></div>
+          <div class="pcal-wrap">
+            <div class="pcal-controls">
+              <button type="button" class="icon-btn" id="pcPrev" aria-label="이전 달">◀</button>
+              <div class="cal-title" id="pcTitle">2026년 9월</div>
+              <button type="button" class="icon-btn" id="pcNext" aria-label="다음 달">▶</button>
+              <span class="pcal-legend"><i class="pcal-dot is-bat"></i>야수 출전 <i class="pcal-dot is-pit"></i>투수 등판</span>
+            </div>
+            <div class="pcal-dow" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+            <div class="pcal-grid" id="playerCalGrid"></div>
+            <div id="playerCalDay"></div>
+          </div>
+
+          <div class="player-block-head"><h3>🗓️ 2026 전 경기 출장 일지</h3><span class="pbl-right" id="playerLogCount"></span></div>
+          <div class="stat-scroll" id="playerGamesLog"></div>
+          <p class="player-footnote">출장 일지는 144경기 박스스코어 기준입니다. 이닝별 교체(PBP) 세부 내역은 원천 데이터에 없어 표기하지 않았고, 대타/대주자 등 교체 출전은 타순 ‘—’·‘대타/교체’로 표시했습니다. 행을 누르면 그날 경기 모달이 열립니다.</p>
+        </div>
+      </section>
+      </div>
+
+      <div class="tab-panel" id="tab-stats" data-tab-panel="stats" role="tabpanel" aria-labelledby="tabBtn-stats" hidden>
+      <section class="section analysis-section" id="analysis" aria-labelledby="analysisTitle">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">HEAD-TO-HEAD · MONTHLY FLOW · JINX · SERIES</p>
+            <h2 id="analysisTitle">🏟️ 상대 전적 · 월별 흐름 · 징크스</h2>
+            <p class="section-sub">2026 정규시즌 144경기 기록을 자동 집계했습니다(추가 수집 0). <b>팀 이름을 누르면</b> 그 상대와의 경기만 ‘수록 경기’에 필터되고 자동으로 펼쳐져요. 모든 수치는 아래 캘린더·수록 경기와 같은 원천 데이터에서 계산합니다.</p>
+          </div>
+          <button type="button" class="btn btn-toggle" data-action="random-game" id="randomGameBtn">🎲 랜덤 명경기 뽑기</button>
+        </div>
+        <!-- v4.1: 2026 팀 승률 종합 요약 카드 (144경기 games.json 실시간 검산) -->
+        <div class="analysis-card team-summary-card" id="teamSummaryCard" aria-label="2026 두산 베어스 팀 승률 종합 요약"></div>
+        <div class="analysis-grid two">
+          <div class="analysis-card h2h-card" id="h2hCard">
+            <h3>🆚 우리 팀(두산) vs 상대 팀 <span class="sub">9개 구단 상대 전적</span></h3>
+            <div class="table-wrap" id="h2hTableWrap"></div>
+            <p class="analysis-foot" id="h2hFoot"></p>
+          </div>
+          <div class="analysis-card month-card">
+            <h3>📈 월별 성적 흐름 <span class="sub">승/패/무 막대 + 승률 선</span></h3>
+            <div id="monthChart"></div>
+          </div>
+        </div>
+        <!-- v4.1: 맞대결 2×3 매트릭스 (우리 팀·우리 선수 × 상대 팀·상대 투수·상대 타자) -->
+        <div class="analysis-card mx-card" id="matchupMatrixCard">
+          <h3>⚔️ 맞대결 2×3 매트릭스 <span class="sub">우리 팀 · 우리 선수 × 상대 팀 · 상대 투수 · 상대 타자</span></h3>
+          <p class="mx-intro">‘우리 팀(두산) vs 상대 투수/타자’는 2026 정규시즌 <b>144경기 박스스코어 자동 집계</b>(추가 수집 0)이고, ‘우리 선수 vs 상대 투수/타자’는 <b>KBO 공식 기록실 ‘투수 VS 타자’ 공개 조회</b>로 확인한 핵심 쌍입니다. 로그인·유료 데이터 없이 공개 조회된 범위만 정직하게 담았습니다.</p>
+          <div id="matchupMatrix"></div>
+        </div>
+        <div class="analysis-grid two">
+          <div class="analysis-card">
+            <h3>📅 요일별 징크스 <span class="sub">화~일</span></h3>
+            <div id="dowJinx" class="jinx-grid"></div>
+          </div>
+          <div class="analysis-card">
+            <h3>🏟️ 구장별 징크스 <span class="sub">9개 구장</span></h3>
+            <div id="venueJinx" class="jinx-grid"></div>
+          </div>
+        </div>
+        <div class="analysis-card series-card">
+          <h3>🆚 시리즈 스코어 요약 <span class="sub">2·3연전 단위 · 접어서 보기</span></h3>
+          <div id="seriesList" class="series-list"></div>
+        </div>
+      </section>
+      </div>
+
+      <div class="tab-panel" id="tab-news" data-tab-panel="news" role="tabpanel" aria-labelledby="tabBtn-news" hidden>
+      <section class="section news-section" id="newsSec" aria-labelledby="newsTitle">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">CLUB NEWS &amp; INTERVIEWS</p>
+            <h2 id="newsTitle">📰 구단 소식 &amp; 인터뷰</h2>
+            <p class="section-sub">2026년 1년치 두산 베어스 소식·인터뷰를 삭제 없이 영구 누적하는 <code>data/news-2026.json</code>에서 최신 날짜 순으로 보여줍니다. 선수·감독·코치 인터뷰를 특히 충실히 모았고, 제목·한 줄 요약은 직접 정리했으며 본문은 원문 매체에서 확인하세요. <span id="newsYearInfo" class="news-year-info"></span></p>
+          </div>
+        </div>
+        <div class="chips news-chips" id="newsChips" role="tablist" aria-label="뉴스 카테고리"></div>
+        <div class="news-grid" id="newsGrid"></div>
+      </section>
+      <!-- CLUB & KBO EVENTS (소식·인터뷰 탭) -->
+      <section class="section events-section" id="events" aria-labelledby="eventsTitle">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">CLUB &amp; KBO EVENTS</p>
+            <h2 id="eventsTitle">🏛️ 구단·KBO 주요 이벤트 <span class="count-badge" id="eventsCountBadge">35건</span></h2>
+            <p class="section-sub">2026년 두산 베어스·KBO 공식 발표 기준 주요 일정을 날짜순으로 정리했습니다. 카테고리 칩으로 골라 볼 수 있어요.</p>
+          </div>
+        </div>
+        <div class="chips event-chips" id="eventChips" role="tablist" aria-label="이벤트 카테고리"></div>
+        <div class="event-list" id="eventList"></div>
+        <p class="empty-state" id="eventEmpty" hidden>해당 카테고리의 이벤트가 없어요.</p>
+      </section>
+      <section class="section intl-section" id="international" aria-labelledby="intlTitle">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">2026 INTERNATIONAL GAMES</p>
+            <h2 id="intlTitle">🌏 국제전 <span class="count-badge" id="intlCountBadge">2026</span></h2>
+            <p class="section-sub">2026년 두산 베어스 소속 선수가 뛴 실제 국제대회(2026 WBC · 2026 아이치·나고야 아시안게임) 공식 경기만 정리했습니다. 확인되지 않은 세부 기록은 정직하게 ‘미확인’으로 표기했습니다.</p>
+          </div>
+        </div>
+        <div id="intlCards"></div>
+      </section>
+      <section class="section report-section" id="report" aria-labelledby="reportTitle">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">FAN BEHIND-THE-SCENES</p>
+            <h2 id="reportTitle">📝 팬 비하인드 제보</h2>
+          </div>
+        </div>
+        <div class="report-card">
+          <p class="report-prompt">"공식 기사에 없는 비하인드(예: 감독님이 마운드에서 쫄리냐고 다독인 날)를 제보해 주세요!"</p>
+          <form id="reportForm" class="report-form" autocomplete="off">
+            <div class="report-row">
+              <label for="reportGame">관련 경기 (선택)</label>
+              <select id="reportGame" name="game"><option value="">선택 안 함</option></select>
+            </div>
+            <div class="report-row">
+              <label for="reportText">제보 내용</label>
+              <textarea id="reportText" name="text" rows="3" maxlength="500" required placeholder="그날 그라운드·덕아웃에서 있었던 이야기를 들려주세요."></textarea>
+            </div>
+            <div class="report-row report-row-inline">
+              <input type="text" id="reportNick" name="nick" maxlength="20" placeholder="닉네임 (선택)" aria-label="닉네임 (선택)">
+              <button type="submit" class="btn btn-primary">제보 남기기</button>
+            </div>
+          </form>
+          <p class="report-note">로컬 데모에서는 이 브라우저에만 저장됩니다. 배포 시 <code>functions/api/reports.js</code>(Cloudflare KV)로 그대로 연결할 수 있게 설계했어요.</p>
+          <ul class="report-list" id="reportList" aria-live="polite"></ul>
+        </div>
+      </section>
+      </div>
+
+      <div class="tab-panel" id="tab-stamps" data-tab-panel="stamps" role="tabpanel" aria-labelledby="tabBtn-stamps" hidden>
+      <!-- MY BALLPARK STAMPS (내 직관 탭) -->
+      <section class="section stamps-section" id="stampsSec" aria-labelledby="stampsTitle">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">MY BALLPARK STAMPS · LOCAL STORAGE</p>
+            <h2 id="stampsTitle">🎟️ 내 직관 <span class="count-badge" id="stampsCountBadge">0경기</span></h2>
+            <p class="section-sub">경기 상세 모달의 <b>🎟️ 직관했어요</b> 버튼으로 직관 도장을 찍으면 이 브라우저(localStorage)에 저장됩니다. 직관한 경기의 승률·목록을 한눈에 보고, JSON으로 백업·복원할 수 있어요.</p>
+          </div>
+        </div>
+        <div class="stamp-card">
+          <div class="induction-badge" id="inductionBadge" aria-live="polite"></div>
+          <div class="fan-toolbar-actions stamp-actions">
+            <button type="button" class="btn btn-ghost" id="inductionBackup">⬇️ 직관 기록 백업(JSON)</button>
+            <button type="button" class="btn btn-ghost" id="inductionRestoreBtn">⬆️ 복원(JSON 불러오기)</button>
+            <input type="file" id="inductionRestoreFile" accept="application/json,.json" hidden>
+          </div>
+        </div>
+        <div class="stamp-insight" id="stampInsight"></div>
+        <div class="player-block-head"><h3>🎟️ 직관한 경기 목록</h3><span class="pbl-right" id="stampListCount"></span></div>
+        <div class="stamp-list" id="stampList"></div>
+        <p class="empty-state" id="stampEmpty" hidden>아직 직관 도장을 찍은 경기가 없어요. 경기 상세 모달에서 ‘🎟️ 직관했어요’를 눌러 첫 도장을 찍어 보세요.</p>
+      </section>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">

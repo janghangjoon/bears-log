@@ -70,6 +70,8 @@
     tagMode: "AND",
     query: "",
     newsCat: "all",
+    eventCat: "all",
+    activeTab: "calendar",
     openGameId: null,
     modalDayIso: null,
     modalTab: "story",
@@ -135,7 +137,7 @@
     fetch("data/events-2026.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (doc) {
       if (!doc || !doc.events) return;
       EVENTS_DOC = doc; EVENTS = doc.events.slice(); if (doc.categories && doc.categories.length) EVENT_CATS = doc.categories;
-      indexV3(); renderCalendar();
+      indexV3(); renderCalendar(); renderEvents();
     }).catch(function () { /* 오프라인: DATA.events2026 폴백 유지 */ });
   }
   function loadSeasonsIndex() {
@@ -573,7 +575,7 @@
     rebuildSeasonIndex();
     state.year = y; state.month = (doc.season && doc.season.startMonth) || 3;
     state.oppFilter = null; state.selectedTags = []; state.query = "";
-    renderSeasonControls(); renderHero(); renderCalLegend(); renderCalendar(); renderTagGroups(); renderGames(); renderNews(); renderAnalysis(); renderOtd(); renderInductionBadge();
+    renderSeasonControls(); renderHero(); renderCalLegend(); renderCalendar(); renderTagGroups(); renderGames(); renderNews(); renderEvents(); renderAnalysis(); renderOtd(); renderInductionBadge();
     if (PLAYERS.length) renderPlayerSection(state.playerName || PLAYERS[0].name);
     toast(y + " 시즌을 불러왔어요");
   }
@@ -1423,14 +1425,27 @@
     var eLb = $("#playerEntryLabel"); if (eLb) eLb.textContent = "KBO 공식 일자별 등록·말소";
   }
 
+  function setPlayerDetailOpen(open) {
+    state.playerDetailOpen = !!open;
+    var dt = $("#playerDetail"); if (dt) dt.hidden = !state.playerDetailOpen;
+    var tb = $("#playerDetailToggle");
+    if (tb) {
+      tb.textContent = state.playerDetailOpen ? "자세히 보기 닫기 ▴" : "자세히 보기 ▾";
+      tb.setAttribute("aria-expanded", state.playerDetailOpen ? "true" : "false");
+    }
+  }
   function focusPlayer(name) {
     if (!PLAYER_BY_NAME[name]) return;
+    // v5: 전역 검색·분석 탭에서 선수 카드를 누르면 #players 탭으로 전환하고 해당 선수 상세를 자동으로 연다.
+    if (state.activeTab !== "players") activateTab("players", { scroll: false });
     state.playerPos = "all"; renderPlayerPosChips(); renderPlayerSelect();
     renderPlayerSection(name);
-    var sec = $("#players"); if (!sec) return;
-    sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    setPlayerDetailOpen(true);
     var shell = $("#playerShell");
-    shell.classList.remove("flash"); void shell.offsetWidth; shell.classList.add("flash");
+    if (shell) {
+      scrollToEl(shell, 10);
+      shell.classList.remove("flash"); void shell.offsetWidth; shell.classList.add("flash");
+    }
     toast(name + " 선수 2026 시즌 기록으로 이동했어요");
   }
 
@@ -1860,7 +1875,9 @@
     state.oppFilter = (state.oppFilter === opp) ? null : opp;
     renderGames(); renderAnalysis();
     if (state.oppFilter) {
-      var sec = $("#games"); if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      // v5: 전적·분석 탭에서 상대 팀을 누르면 캘린더·경기 탭의 '수록 경기' 필터로 이동한다.
+      if (state.activeTab !== "calendar") activateTab("calendar", { scroll: false });
+      var sec = $("#games"); if (sec) scrollToEl(sec, 10);
       toast(state.oppFilter + " 상대 " + filteredGames().length + "경기만 표시해요");
     } else toast("상대 필터를 해제했어요");
   }
@@ -1959,10 +1976,61 @@
     return { keys: keys, n: keys.length, w: w, d: d, l: l, pctTxt: fmtPctPct(w, l) };
   }
   function renderInductionBadge() {
-    var el = $("#inductionBadge"); if (!el) return;
+    var el = $("#inductionBadge");
     var st = stadiumStats();
-    if (!st.n) { el.innerHTML = '<span class="ib-emoji">🎟️</span><span class="ib-title">내 직관 기록</span><span class="ib-empty">아직 직관 기록이 없어요 — 경기 모달에서 ‘직관했어요 🎟️’를 눌러보세요</span>'; return; }
-    el.innerHTML = '<span class="ib-emoji">🎟️</span><span class="ib-title">내 직관 기록</span><span class="ib-num">' + st.n + '경기 · ' + st.w + '승 ' + st.l + '패 ' + st.d + '무</span><span class="ib-pct">승률 ' + st.pctTxt + '</span>';
+    if (el) {
+      if (!st.n) { el.innerHTML = '<span class="ib-emoji">🎟️</span><span class="ib-title">내 직관 기록</span><span class="ib-empty">아직 직관 기록이 없어요 — 경기 모달에서 ‘직관했어요 🎟️’를 눌러보세요</span>'; }
+      else el.innerHTML = '<span class="ib-emoji">🎟️</span><span class="ib-title">내 직관 기록</span><span class="ib-num">' + st.n + '경기 · ' + st.w + '승 ' + st.l + '패 ' + st.d + '무</span><span class="ib-pct">승률 ' + st.pctTxt + '</span>';
+    }
+    renderStampList();
+  }
+  // v5: 내 직관 탭 — 직관 승률 요약 + 직관한 경기 목록
+  function renderStampList() {
+    var listEl = $("#stampList"), empty = $("#stampEmpty"), badge = $("#stampsCountBadge"), cntEl = $("#stampListCount"), ins = $("#stampInsight");
+    if (!listEl) return;
+    var map = stadiumMap();
+    var keys = Object.keys(map).filter(function (k) { return map[k]; }).sort().reverse();
+    var st = stadiumStats();
+    // 홈·원정 직관 성적
+    var hw = 0, hd = 0, hl = 0, aw = 0, ad = 0, al = 0;
+    keys.forEach(function (iso) {
+      var c = CAL_MAP[iso]; if (!c || !c.result || c.result === "취소") return;
+      var home = c.ha === "홈";
+      if (c.result === "승") { if (home) hw++; else aw++; }
+      else if (c.result === "패") { if (home) hl++; else al++; }
+      else if (c.result === "무") { if (home) hd++; else ad++; }
+    });
+    if (badge) badge.textContent = st.n + "경기";
+    if (cntEl) cntEl.textContent = st.n ? (st.n + "경기 · 최신 직관순") : "";
+    if (ins) {
+      if (!st.n) ins.innerHTML = "";
+      else ins.innerHTML =
+        '<div class="stamp-kpi"><span class="sk">직관 경기</span><b class="sv">' + st.n + '경기</b></div>' +
+        '<div class="stamp-kpi"><span class="sk">직관 성적</span><b class="sv">' + st.w + '승 ' + st.d + '무 ' + st.l + '패</b></div>' +
+        '<div class="stamp-kpi"><span class="sk">직관 승률</span><b class="sv red">' + esc(st.pctTxt) + '</b></div>' +
+        '<div class="stamp-kpi"><span class="sk">홈 (잠실)</span><b class="sv">' + (hw + hd + hl) + '경기 · ' + hw + '승 ' + hd + '무 ' + hl + '패</b></div>' +
+        '<div class="stamp-kpi"><span class="sk">원정</span><b class="sv">' + (aw + ad + al) + '경기 · ' + aw + '승 ' + ad + '무 ' + al + '패</b></div>';
+    }
+    if (empty) empty.hidden = keys.length !== 0;
+    listEl.innerHTML = keys.map(function (iso) {
+      var c = CAL_MAP[iso];
+      var g = c && c.gameId ? BY_ID[c.gameId] : null;
+      var rc = c && c.result ? resClass(c.result) : "cancel";
+      var d = iso.split("-");
+      var dateTxt = d[0] + "." + d[1] + "." + d[2];
+      var scoreTxt = c ? (c.result === "취소" ? "우천취소" : ("두산 " + c.ds + " : " + c.oppScore + " " + (c.ha === "홈" ? "vs " : "@ ") + c.opp)) : "이 시즌 경기 기록 없음";
+      var title = g ? g.headline : (c ? "경기 상세 기록이 없는 날" : "현재 시즌 데이터에 없는 직관 기록");
+      var venue = c && c.venue ? c.venue : (g && g.venue ? g.venue : "");
+      return '<div class="stamp-row r-' + rc + '">' +
+        '<div class="stamp-date"><b>' + esc(dateTxt) + '</b><span>' + esc(DOW_KO[isoDow(iso)] || "") + '요일</span></div>' +
+        '<div class="stamp-main"><div class="stamp-top">' + (c ? '<span class="res-badge ' + rc + '">' + esc(c.result) + '</span>' : '') +
+          '<b>' + esc(scoreTxt) + '</b>' + (venue ? '<span class="stamp-venue">' + esc(venue) + '</span>' : '') + '</div>' +
+          '<div class="stamp-title">' + esc(title) + '</div></div>' +
+        '<div class="stamp-row-actions">' +
+          (g ? '<button type="button" class="btn btn-toggle" data-stamp-open="' + esc(g.id) + '">경기 보기</button>' : '') +
+          '<button type="button" class="btn btn-ghost" data-stamp-remove="' + esc(iso) + '">도장 지우기</button>' +
+        '</div></div>';
+    }).join("");
   }
   function toggleStadium(iso) {
     var map = stadiumMap();
@@ -2001,6 +2069,13 @@
     return true;
   }
   function bindInduction() {
+    var sl = $("#stampList");
+    if (sl) sl.addEventListener("click", function (e) {
+      var rm = e.target.closest("[data-stamp-remove]");
+      if (rm) { toggleStadium(rm.dataset.stampRemove); return; }
+      var op = e.target.closest("[data-stamp-open]");
+      if (op) { openGame(op.dataset.stampOpen); }
+    });
     var bk = $("#inductionBackup"); if (bk) bk.addEventListener("click", backupStadium);
     var rb = $("#inductionRestoreBtn"), rf = $("#inductionRestoreFile");
     if (rb && rf) {
@@ -2109,6 +2184,42 @@
       renderNews();
       restoreScrollY(y);
       requestAnimationFrame(function () { restoreScrollY(y); });
+    });
+  }
+
+  // ======================================================================
+  // v5: 구단·KBO 주요 이벤트 목록 (소식·인터뷰 탭)
+  // ======================================================================
+  function renderEvents() {
+    var chips = $("#eventChips"), listEl = $("#eventList"), badge = $("#eventsCountBadge"), empty = $("#eventEmpty");
+    if (!chips || !listEl) return;
+    var counts = { all: EVENTS.length };
+    EVENTS.forEach(function (ev) { counts[ev.cat] = (counts[ev.cat] || 0) + 1; });
+    var cats = (EVENT_CATS && EVENT_CATS.length) ? EVENT_CATS : [{ id: "all", label: "전체", emoji: "🏛️" }];
+    chips.innerHTML = cats.map(function (c) {
+      var active = state.eventCat === c.id;
+      return '<button type="button" role="tab" aria-selected="' + (active ? "true" : "false") + '" class="chip' + (active ? " is-active" : "") + '" data-event-cat="' + esc(c.id) + '">' + esc(c.emoji || "🏛️") + ' ' + esc(c.label) + '<span class="cnt">' + (counts[c.id] || 0) + '</span></button>';
+    }).join("");
+    var evs = EVENTS.filter(function (ev) { return state.eventCat === "all" || ev.cat === state.eventCat; })
+      .slice().sort(function (a, b) { return a.iso < b.iso ? -1 : (a.iso > b.iso ? 1 : 0); });
+    listEl.innerHTML = evs.map(function (ev) {
+      var cat = eventCatOf(ev.cat);
+      var d = String(ev.iso || "").split("-");
+      return '<article class="event-item">' +
+        '<div class="event-date"><b>' + esc((d[1] || "") + "." + (d[2] || "")) + '</b><span>' + esc(d[0] || "") + '</span></div>' +
+        '<div class="event-body"><div class="event-top"><span class="event-cat">' + esc((cat.emoji || "🏛️") + " " + cat.label) + '</span><span class="event-iso">' + esc(isoDateLabel(ev.iso)) + '</span></div>' +
+        '<div class="event-title">' + esc(ev.title) + '</div>' +
+        '<div class="event-desc">' + esc(ev.desc || "") + '</div>' +
+        '<div class="event-foot"><a href="' + esc(ev.source) + '" target="_blank" rel="noopener noreferrer">출처 보기 →</a><span>' + esc(ev.sourceLabel || "") + '</span></div></div></article>';
+    }).join("");
+    if (badge) badge.textContent = (state.eventCat === "all") ? (EVENTS.length + "건") : (evs.length + "건 / " + EVENTS.length);
+    if (empty) empty.hidden = evs.length !== 0;
+  }
+  function bindEvents() {
+    var chips = $("#eventChips");
+    if (chips) chips.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-event-cat]"); if (!b) return;
+      state.eventCat = b.dataset.eventCat; renderEvents();
     });
   }
 
@@ -3826,6 +3937,114 @@
   }
 
   // ======================================================================
+  // v5: 상단 5개 탭 SPA 해시 라우팅 (#calendar #players #stats #news #stamps)
+  //   - 페이지 새로고침 0 · 탭 전환 즉시(instant) · location.hash는 history.replaceState로 갱신
+  //   - ?game= 딥링크(location.search)는 그대로 유지
+  // ======================================================================
+  var TAB_IDS = ["calendar", "players", "stats", "news", "stamps"];
+  var LEGACY_HASH_TAB = {
+    calendar: "calendar", onthisday: "calendar", filters: "calendar", games: "calendar", search: "calendar",
+    players: "players",
+    stats: "stats", analysis: "stats",
+    news: "news", events: "news", international: "news", report: "news",
+    stamps: "stamps"
+  };
+  function tabFromHash(hash) {
+    var h = String(hash || "").replace(/^#/, "").trim();
+    if (!h) return null;
+    if (TAB_IDS.indexOf(h) !== -1) return h;
+    return LEGACY_HASH_TAB[h] || null;
+  }
+  function headerHeight() {
+    var h = document.querySelector(".site-header");
+    return h ? h.getBoundingClientRect().height : 0;
+  }
+  function updateStickyVar() {
+    var hh = headerHeight();
+    if (hh) document.documentElement.style.setProperty("--sticky-h", Math.round(hh) + "px");
+  }
+  function scrollToEl(el, extra) {
+    if (!el) return;
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    var docTop = el.getBoundingClientRect().top + (window.pageYOffset || root.scrollTop || 0);
+    var y = docTop - headerHeight() - (extra == null ? 8 : extra);
+    window.scrollTo(0, Math.max(0, y));
+    root.style.scrollBehavior = prev;
+  }
+  function scrollToPanel(tabId) {
+    var panel = document.querySelector('.tab-panel[data-tab-panel="' + tabId + '"]');
+    if (panel) scrollToEl(panel, 8);
+  }
+  function syncTabBarScroll(tabId) {
+    var nav = $("#tabNav"), btn = document.querySelector('#tabNav .tab-btn[data-tab="' + tabId + '"]');
+    if (!nav || !btn || nav.scrollWidth <= nav.clientWidth) return;
+    var nr = nav.getBoundingClientRect(), br = btn.getBoundingClientRect();
+    var target = nav.scrollLeft + (br.left - nr.left) - (nav.clientWidth - br.width) / 2;
+    try { nav.scrollTo({ left: Math.max(0, target), behavior: "smooth" }); } catch (e) { nav.scrollLeft = Math.max(0, target); }
+  }
+  function activateTab(tabId, opts) {
+    opts = opts || {};
+    if (TAB_IDS.indexOf(tabId) === -1) tabId = "calendar";
+    state.activeTab = tabId;
+    $$(".tab-panel[data-tab-panel]").forEach(function (p) {
+      var on = p.getAttribute("data-tab-panel") === tabId;
+      p.hidden = !on;
+      p.classList.toggle("is-active", on);
+    });
+    $$("#tabNav .tab-btn").forEach(function (b) {
+      var on = b.getAttribute("data-tab") === tabId;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.tabIndex = on ? 0 : -1;
+    });
+    document.body.setAttribute("data-active-tab", tabId);
+    if (opts.hash !== false) {
+      var canon = tabId;
+      try { history.replaceState(null, "", window.location.pathname + window.location.search + "#" + canon); }
+      catch (e) { try { window.location.hash = "#" + canon; } catch (e2) {} }
+    }
+    updateStickyVar();
+    if (opts.scroll !== false) scrollToPanel(tabId);
+    syncTabBarScroll(tabId);
+  }
+  function initTabsRouting() {
+    var nav = $("#tabNav");
+    if (nav) nav.addEventListener("click", function (e) {
+      var btn = e.target.closest(".tab-btn[data-tab]"); if (!btn) return;
+      activateTab(btn.getAttribute("data-tab"));
+    });
+    if (nav) nav.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      var cur = state.activeTab, i = TAB_IDS.indexOf(cur);
+      if (i === -1) return;
+      e.preventDefault();
+      var next = TAB_IDS[(i + (e.key === "ArrowRight" ? 1 : TAB_IDS.length - 1)) % TAB_IDS.length];
+      activateTab(next);
+      var nb = document.querySelector('#tabNav .tab-btn[data-tab="' + next + '"]'); if (nb) nb.focus();
+    });
+    document.addEventListener("click", function (e) {
+      var g = e.target.closest("[data-goto-main-tab]"); if (!g) return;
+      activateTab(g.getAttribute("data-goto-main-tab"));
+    });
+    window.addEventListener("hashchange", function () {
+      var t = tabFromHash(window.location.hash);
+      if (t && t !== state.activeTab) activateTab(t, { hash: true });
+    });
+    window.addEventListener("resize", function () { updateStickyVar(); });
+    updateStickyVar();
+    var initial = tabFromHash(window.location.hash);
+    if (initial) {
+      var hadHash = !!window.location.hash;
+      activateTab(initial, { hash: true, scroll: false });
+      if (hadHash && initial !== "calendar") requestAnimationFrame(function () { scrollToPanel(initial); });
+    } else {
+      activateTab("calendar", { hash: true, scroll: false });
+    }
+  }
+
+  // ======================================================================
   // 전역 키보드
   // ======================================================================
   function bindGlobalKeys() {
@@ -3853,6 +4072,7 @@
     bindInduction();
     bindSearch();
     bindNews(); renderNews();
+    bindEvents(); renderEvents();
     renderInternational();
     bindReport();
     bindModal();
@@ -3860,6 +4080,7 @@
     bindPassModal();
     bindChat();
     bindGlobalKeys();
+    initTabsRouting();
     loadNews2026();
     loadEvents2026();
     loadSeasonsIndex();
