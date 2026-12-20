@@ -61,5 +61,6 @@ jobs:
             echo "변경 없음 — 커밋하지 않아요."
           else
             git commit -m "[bot] auto backfill ${{ steps.pick.outputs.year }} season"
+            git pull --rebase origin main
             git push
           fi
