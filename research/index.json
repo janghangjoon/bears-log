@@ -1,0 +1,490 @@
+{
+ "3/28": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-03-28-doosan-bears-vs-nc-dinos/",
+  "status": 200,
+  "bytes": 292069,
+  "file": "gamedata/2026-03-28.html",
+  "event": {
+   "date": "3/28",
+   "day": "토",
+   "ha": "원정",
+   "code": "NCD",
+   "short": "NC",
+   "full": "NC 다이노스",
+   "venue": "원정 경기",
+   "ds": 0,
+   "opp": 6,
+   "res": "패"
+  }
+ },
+ "3/29": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-03-29-doosan-bears-vs-nc-dinos/",
+  "status": 200,
+  "bytes": 296783,
+  "file": "gamedata/2026-03-29.html",
+  "event": {
+   "date": "3/29",
+   "day": "일",
+   "ha": "원정",
+   "code": "NCD",
+   "short": "NC",
+   "full": "NC 다이노스",
+   "venue": "원정 경기",
+   "ds": 9,
+   "opp": 6,
+   "res": "승"
+  }
+ },
+ "4/18": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-04-18-kia-tigers-vs-doosan-bears/",
+  "status": 200,
+  "bytes": 292739,
+  "file": "gamedata/2026-04-18.html",
+  "event": {
+   "date": "4/18",
+   "day": "토",
+   "ha": "홈",
+   "code": "KIA",
+   "short": "KIA",
+   "full": "KIA 타이거즈",
+   "venue": "홈 경기",
+   "ds": 5,
+   "opp": 4,
+   "res": "승"
+  }
+ },
+ "4/19": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-04-19-kia-tigers-vs-doosan-bears/",
+  "status": 200,
+  "bytes": 292355,
+  "file": "gamedata/2026-04-19.html",
+  "event": {
+   "date": "4/19",
+   "day": "일",
+   "ha": "홈",
+   "code": "KIA",
+   "short": "KIA",
+   "full": "KIA 타이거즈",
+   "venue": "홈 경기",
+   "ds": 6,
+   "opp": 3,
+   "res": "승"
+  }
+ },
+ "5/1": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-05-01-doosan-bears-vs-kiwoom-heroes/",
+  "status": 200,
+  "bytes": 294509,
+  "file": "gamedata/2026-05-01.html",
+  "event": {
+   "date": "5/1",
+   "day": "금",
+   "ha": "원정",
+   "code": "KWH",
+   "short": "키움",
+   "full": "키움 히어로즈",
+   "venue": "원정 경기",
+   "ds": 16,
+   "opp": 6,
+   "res": "승"
+  }
+ },
+ "5/16": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-05-16-lotte-giants-vs-doosan-bears/",
+  "status": 200,
+  "bytes": 294607,
+  "file": "gamedata/2026-05-16.html",
+  "event": {
+   "date": "5/16",
+   "day": "토",
+   "ha": "홈",
+   "code": "LTG",
+   "short": "롯데",
+   "full": "롯데 자이언츠",
+   "venue": "홈 경기",
+   "ds": 10,
+   "opp": 9,
+   "res": "승"
+  }
+ },
+ "5/20": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-05-20-nc-dinos-vs-doosan-bears/",
+  "status": "ERR",
+  "err": "HTTP Error 404: Not Found",
+  "event": {
+   "date": "5/20",
+   "day": "수",
+   "ha": "홈",
+   "code": "NCD",
+   "short": "NC",
+   "full": "NC 다이노스",
+   "venue": "홈 경기",
+   "status": "취소",
+   "raw": [
+    "취소",
+    "5/21",
+    "(목)"
+   ]
+  }
+ },
+ "5/21": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-05-21-nc-dinos-vs-doosan-bears/",
+  "status": 200,
+  "bytes": 290676,
+  "file": "gamedata/2026-05-21.html",
+  "event": {
+   "date": "5/21",
+   "day": "목",
+   "ha": "홈",
+   "code": "NCD",
+   "short": "NC",
+   "full": "NC 다이노스",
+   "venue": "홈 경기",
+   "ds": 1,
+   "opp": 0,
+   "res": "승"
+  }
+ },
+ "5/29": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-05-29-doosan-bears-vs-samsung-lions/",
+  "status": 200,
+  "bytes": 295541,
+  "file": "gamedata/2026-05-29.html",
+  "event": {
+   "date": "5/29",
+   "day": "금",
+   "ha": "원정",
+   "code": "SSL",
+   "short": "삼성",
+   "full": "삼성 라이온즈",
+   "venue": "원정 경기",
+   "ds": 9,
+   "opp": 7,
+   "res": "승"
+  }
+ },
+ "5/30": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-05-30-doosan-bears-vs-samsung-lions/",
+  "status": 200,
+  "bytes": 294297,
+  "file": "gamedata/2026-05-30.html",
+  "event": {
+   "date": "5/30",
+   "day": "토",
+   "ha": "원정",
+   "code": "SSL",
+   "short": "삼성",
+   "full": "삼성 라이온즈",
+   "venue": "원정 경기",
+   "ds": 8,
+   "opp": 7,
+   "res": "승"
+  }
+ },
+ "6/3": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-06-03-hanwha-eagles-vs-doosan-bears/",
+  "status": 200,
+  "bytes": 295403,
+  "file": "gamedata/2026-06-03.html",
+  "event": {
+   "date": "6/3",
+   "day": "수",
+   "ha": "홈",
+   "code": "HHE",
+   "short": "한화",
+   "full": "한화 이글스",
+   "venue": "홈 경기",
+   "ds": 3,
+   "opp": 3,
+   "res": "무"
+  }
+ },
+ "6/6": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-06-06-kiwoom-heroes-vs-doosan-bears/",
+  "status": 200,
+  "bytes": 292549,
+  "file": "gamedata/2026-06-06.html",
+  "event": {
+   "date": "6/6",
+   "day": "토",
+   "ha": "홈",
+   "code": "KWH",
+   "short": "키움",
+   "full": "키움 히어로즈",
+   "venue": "홈 경기",
+   "ds": 9,
+   "opp": 1,
+   "res": "승"
+  }
+ },
+ "7/9": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-07-09-ssg-landers-vs-doosan-bears/",
+  "status": 200,
+  "bytes": 292305,
+  "file": "gamedata/2026-07-09.html",
+  "event": {
+   "date": "7/9",
+   "day": "목",
+   "ha": "홈",
+   "code": "SSG",
+   "short": "SSG",
+   "full": "SSG 랜더스",
+   "venue": "홈 경기",
+   "ds": 7,
+   "opp": 0,
+   "res": "승"
+  }
+ },
+ "7/18": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-07-18-doosan-bears-vs-nc-dinos/",
+  "status": 200,
+  "bytes": 295114,
+  "file": "gamedata/2026-07-18.html",
+  "event": {
+   "date": "7/18",
+   "day": "토",
+   "ha": "원정",
+   "code": "NCD",
+   "short": "NC",
+   "full": "NC 다이노스",
+   "venue": "원정 경기",
+   "ds": 12,
+   "opp": 9,
+   "res": "승"
+  }
+ },
+ "7/24": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-07-24-samsung-lions-vs-doosan-bears/",
+  "status": 200,
+  "bytes": 294507,
+  "file": "gamedata/2026-07-24.html",
+  "event": {
+   "date": "7/24",
+   "day": "금",
+   "ha": "홈",
+   "code": "SSL",
+   "short": "삼성",
+   "full": "삼성 라이온즈",
+   "venue": "홈 경기",
+   "ds": 4,
+   "opp": 15,
+   "res": "패"
+  }
+ },
+ "7/31": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-07-31-lg-twins-vs-doosan-bears/",
+  "status": 200,
+  "bytes": 291932,
+  "file": "gamedata/2026-07-31.html",
+  "event": {
+   "date": "7/31",
+   "day": "금",
+   "ha": "홈",
+   "code": "LG",
+   "short": "LG",
+   "full": "LG 트윈스",
+   "venue": "홈 경기",
+   "ds": 4,
+   "opp": 2,
+   "res": "승"
+  }
+ },
+ "8/11": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-08-11-hanwha-eagles-vs-doosan-bears/",
+  "status": 200,
+  "bytes": 292526,
+  "file": "gamedata/2026-08-11.html",
+  "event": {
+   "date": "8/11",
+   "day": "화",
+   "ha": "홈",
+   "code": "HHE",
+   "short": "한화",
+   "full": "한화 이글스",
+   "venue": "홈 경기",
+   "ds": 6,
+   "opp": 3,
+   "res": "승"
+  }
+ },
+ "8/14": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-08-14-doosan-bears-vs-kia-tigers/",
+  "status": 200,
+  "bytes": 292160,
+  "file": "gamedata/2026-08-14.html",
+  "event": {
+   "date": "8/14",
+   "day": "금",
+   "ha": "원정",
+   "code": "KIA",
+   "short": "KIA",
+   "full": "KIA 타이거즈",
+   "venue": "원정 경기",
+   "ds": 10,
+   "opp": 4,
+   "res": "승"
+  }
+ },
+ "9/6": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-09-06-doosan-bears-vs-ssg-landers/",
+  "status": 200,
+  "bytes": 296351,
+  "file": "gamedata/2026-09-06.html",
+  "event": {
+   "date": "9/6",
+   "day": "일",
+   "ha": "원정",
+   "code": "SSG",
+   "short": "SSG",
+   "full": "SSG 랜더스",
+   "venue": "원정 경기",
+   "ds": 16,
+   "opp": 9,
+   "res": "승"
+  }
+ },
+ "9/10": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-09-10-kiwoom-heroes-vs-doosan-bears/",
+  "status": 200,
+  "bytes": 292248,
+  "file": "gamedata/2026-09-10.html",
+  "event": {
+   "date": "9/10",
+   "day": "목",
+   "ha": "홈",
+   "code": "KWH",
+   "short": "키움",
+   "full": "키움 히어로즈",
+   "venue": "홈 경기",
+   "ds": 5,
+   "opp": 0,
+   "res": "승"
+  }
+ },
+ "9/12": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-09-12-nc-dinos-vs-doosan-bears/",
+  "status": 200,
+  "bytes": 293588,
+  "file": "gamedata/2026-09-12.html",
+  "event": {
+   "date": "9/12",
+   "day": "토",
+   "ha": "홈",
+   "code": "NCD",
+   "short": "NC",
+   "full": "NC 다이노스",
+   "venue": "홈 경기",
+   "ds": 9,
+   "opp": 10,
+   "res": "패"
+  }
+ },
+ "9/13": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-09-13-nc-dinos-vs-doosan-bears/",
+  "status": 200,
+  "bytes": 295461,
+  "file": "gamedata/2026-09-13.html",
+  "event": {
+   "date": "9/13",
+   "day": "일",
+   "ha": "홈",
+   "code": "NCD",
+   "short": "NC",
+   "full": "NC 다이노스",
+   "venue": "홈 경기",
+   "ds": 9,
+   "opp": 2,
+   "res": "승"
+  }
+ },
+ "9/23": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-09-23-kia-tigers-vs-doosan-bears/",
+  "status": 200,
+  "bytes": 289925,
+  "file": "gamedata/2026-09-23.html",
+  "event": {
+   "date": "9/23",
+   "day": "수",
+   "ha": "홈",
+   "code": "KIA",
+   "short": "KIA",
+   "full": "KIA 타이거즈",
+   "venue": "홈 경기",
+   "ds": 3,
+   "opp": 2,
+   "res": "승"
+  }
+ },
+ "9/30": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-09-30-nc-dinos-vs-doosan-bears/",
+  "status": 200,
+  "bytes": 295201,
+  "file": "gamedata/2026-09-30.html",
+  "event": {
+   "date": "9/30",
+   "day": "수",
+   "ha": "홈",
+   "code": "NCD",
+   "short": "NC",
+   "full": "NC 다이노스",
+   "venue": "홈 경기",
+   "ds": 6,
+   "opp": 5,
+   "res": "승"
+  }
+ },
+ "10/1": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-10-01-nc-dinos-vs-doosan-bears/",
+  "status": 200,
+  "bytes": 293729,
+  "file": "gamedata/2026-10-01.html",
+  "event": {
+   "date": "10/1",
+   "day": "목",
+   "ha": "홈",
+   "code": "NCD",
+   "short": "NC",
+   "full": "NC 다이노스",
+   "venue": "홈 경기",
+   "ds": 9,
+   "opp": 7,
+   "res": "승"
+  }
+ },
+ "10/4": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-10-04-doosan-bears-vs-samsung-lions/",
+  "status": 200,
+  "bytes": 296151,
+  "file": "gamedata/2026-10-04.html",
+  "event": {
+   "date": "10/4",
+   "day": "일",
+   "ha": "원정",
+   "code": "SSL",
+   "short": "삼성",
+   "full": "삼성 라이온즈",
+   "venue": "원정 경기",
+   "ds": 12,
+   "opp": 0,
+   "res": "승"
+  }
+ },
+ "10/7": {
+  "url": "https://kbo-dashboard.co.kr/games/2026-10-07-doosan-bears-vs-lg-twins/",
+  "status": 200,
+  "bytes": 291972,
+  "file": "gamedata/2026-10-07.html",
+  "event": {
+   "date": "10/7",
+   "day": "수",
+   "ha": "원정",
+   "code": "LG",
+   "short": "LG",
+   "full": "LG 트윈스",
+   "venue": "원정 경기",
+   "ds": 5,
+   "opp": 7,
+   "res": "패"
+  }
+ }
+}

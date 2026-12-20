@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 240" width="220" height="240" role="img" aria-label="베어스 로그 곰돌이 야구 캐릭터">
+  <defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c58c5a"/>
+      <stop offset="1" stop-color="#9a6a3f"/>
+    </linearGradient>
+    <linearGradient id="jersey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c1e4a"/>
+      <stop offset="1" stop-color="#131230"/>
+    </linearGradient>
+  </defs>
+  <!-- 그림자 -->
+  <ellipse cx="110" cy="226" rx="70" ry="10" fill="#131230" opacity=".12"/>
+  <!-- 몸통(유니폼) -->
+  <path d="M56 226c0-40 16-72 54-72s54 32 54 72H56z" fill="url(#jersey)"/>
+  <path d="M86 160l24 26 24-26" fill="none" stroke="#ffffff" stroke-opacity=".9" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="110" cy="196" r="7" fill="#ed1c24"/>
+  <!-- 왼팔 & 야구공 -->
+  <path d="M62 176c-18 4-26 18-24 34 2 12 16 14 24 4" fill="url(#fur)"/>
+  <circle cx="40" cy="206" r="16" fill="#ffffff" stroke="#131230" stroke-opacity=".14" stroke-width="2"/>
+  <path d="M30 199c6 4 9 12 8 20M50 197c-6 5-8 12-7 19" fill="none" stroke="#ed1c24" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- 오른팔 & 배트 -->
+  <path d="M158 176c18 2 28 16 28 32-2 12-16 12-24 4" fill="url(#fur)"/>
+  <g transform="rotate(24 168 150)">
+    <rect x="160" y="64" width="14" height="118" rx="7" fill="#e9c58f" stroke="#9a6a3f" stroke-width="2"/>
+    <rect x="163" y="56" width="8" height="18" rx="4" fill="#ed1c24"/>
+    <rect x="161" y="150" width="12" height="18" rx="4" fill="#131230"/>
+  </g>
+  <!-- 머리 -->
+  <circle cx="74" cy="58" r="22" fill="url(#fur)"/>
+  <circle cx="146" cy="58" r="22" fill="url(#fur)"/>
+  <circle cx="74" cy="58" r="11" fill="#f3d2b3"/>
+  <circle cx="146" cy="58" r="11" fill="#f3d2b3"/>
+  <circle cx="110" cy="104" r="58" fill="url(#fur)"/>
+  <!-- 얼굴 -->
+  <ellipse cx="110" cy="122" rx="30" ry="22" fill="#f6dfc4"/>
+  <ellipse cx="110" cy="112" rx="11" ry="8" fill="#131230"/>
+  <path d="M110 120c0 8-8 12-16 8M110 120c0 8 8 12 16 8" fill="none" stroke="#131230" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="88" cy="94" r="6" fill="#131230"/>
+  <circle cx="132" cy="94" r="6" fill="#131230"/>
+  <circle cx="90" cy="92" r="2" fill="#ffffff"/>
+  <circle cx="134" cy="92" r="2" fill="#ffffff"/>
+  <circle cx="76" cy="110" r="7" fill="#ed1c24" opacity=".22"/>
+  <circle cx="144" cy="110" r="7" fill="#ed1c24" opacity=".22"/>
+  <!-- 야구모자 -->
+  <path d="M56 80c2-30 24-50 54-50s52 20 54 50c-18-10-36-14-54-14s-36 4-54 14z" fill="url(#jersey)"/>
+  <path d="M110 34v40" stroke="#ffffff" stroke-opacity=".14" stroke-width="2"/>
+  <path d="M160 78c22 2 34 10 36 20-18 2-36-4-44-14" fill="#ed1c24"/>
+  <circle cx="110" cy="58" r="15" fill="#ffffff"/>
+  <path d="M102 50h8c6.2 0 10.2 3.4 10.2 8.6s-4 8.4-10.2 8.4h-8V50zm4.6 4v9h3.2c3.2 0 5.2-1.6 5.2-4.5s-2-4.5-5.2-4.5h-3.2z" fill="#131230"/>
+  <!-- 7번 배지(이스터에그 힌트 없이 그냥 등번호 감성) -->
+  <text x="110" y="212" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff" opacity=".92">7</text>
+</svg>
