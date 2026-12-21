@@ -1,14 +1,29 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "defaultYear": 2026,
  "note": "베어스 로그 연도별 시즌 인덱스(v4). 연도 선택기·과거 오늘의 베어스(On This Day)가 이 파일을 기준으로 동작합니다. 새 시즌을 추가할 때는 status를 planned → active로 바꾸고 data/season-{연도}.json(또는 시즌 파일)을 같은 폴더에 두면 연도 탭이 자동으로 활성화됩니다.",
  "schema": {
-  "season": {"year": "int", "label": "string", "record": "string", "rank": "string", "pct": "string"},
+  "season": {
+   "year": "int",
+   "label": "string",
+   "record": "string",
+   "rank": "string",
+   "pct": "string"
+  },
   "calendar": "data/games.json의 calendar와 동일 형식(iso·mmdd·month·day·ha·opp·venue·result·ds·oppScore·gameId)",
   "games": "data/games.json의 games와 동일 형식(id·iso·tags·box·videos 등)",
   "news": "data/news-{연도}.json 형식"
  },
  "seasons": [
+  {
+   "year": 2027,
+   "label": "2027 예정",
+   "status": "schedule",
+   "available": true,
+   "loader": "data/schedule-2027.json",
+   "games": 135,
+   "note": "KBO가 2026-12-18 공식 발표한 2027 정규시즌 일정 135경기(잔여 9경기 미편성)."
+  },
   {
    "year": 2026,
    "label": "2026 시즌",
@@ -22,21 +37,15 @@
    "note": "2026 정규시즌 144경기 전체 수록(우천취소 1경기 포함 145개). 현재 기본 시즌."
   },
   {
-   "year": 2027,
-   "label": "2027 예정",
-   "status": "schedule",
-   "available": true,
-   "loader": "data/schedule-2027.json",
-   "games": 135,
-   "note": "KBO가 2026-12-18 공식 발표한 2027 정규시즌 일정 135경기(잔여 9경기 미편성)."
-  },
-  {
    "year": 2025,
    "label": "2025 시즌",
-   "status": "planned",
-   "available": false,
+   "status": "active",
+   "available": true,
    "loader": "data/season-2025.json",
-   "note": "다음 별도 작업('2025년 추가')에서 144경기 데이터를 수집해 data/season-2025.json으로 두면 연도 선택기·과거 오늘의 베어스에 자동 반영됩니다."
+   "note": "KBO 공식 일정·기록실에서 backfill_season.py 로 자동 수집(2026-12-21).",
+   "games": 144,
+   "calendarDays": 156,
+   "news": 0
   },
   {
    "year": 2024,
