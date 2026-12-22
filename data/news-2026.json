@@ -1,7 +1,7 @@
 {
  "year": 2026,
  "updated": "2026-12-22",
- "count": 103,
+ "count": 121,
  "note": "2026년 구단 소식·인터뷰 영구 누적 파일. 최신 날짜가 맨 위(최신순). 새 기사는 news 배열에 append.",
  "categories": [
   {
@@ -46,6 +46,70 @@
   }
  ],
  "news": [
+  {
+   "date": "2026-12-22",
+   "cat": "contract",
+   "outlet": "MHN스포츠",
+   "title": "타율 0.285 VS 0.214...두산의 선택은 왜 김민혁이 아닌 배정대 였을까, 김민혁은 곧 KT 잔류 발표?",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE13b3otb1BLVnlmWTE4S2hNVlZQVTV3N1FKU3FSZmlhUEJoOWkwdlBCbGk0ZEU1Y09HeHR1aklGUTQxSWZhai0wVlZPa241V3hpcHRPZjhHR2dJQ1d4SWRoOURBQQ?oc=5"
+  },
+  {
+   "date": "2026-12-22",
+   "cat": "player",
+   "outlet": "유스연합",
+   "title": "배정대에 박동원까지 품은 두산, 2027시즌 윈나우 선언하나",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE13U3ZnTlNySms5cWx0YkR1QUp6dlBMNHEwdXgwNm5lRmdqZUxfREJHd2xNSTJTRVp3TVdNaFRVUlZGRXRBa3p5eHFLejg2V0RUMFhr?oc=5"
+  },
+  {
+   "date": "2026-12-22",
+   "cat": "player",
+   "outlet": "스페셜타임스",
+   "title": "한국로날드맥도날드하우스, 두산 베어스 홈런 기부금 2400만 원 수혜",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9lTmVJU0ZEa3ZxQ1hWZWVpeWk1RnVMdjU3NGNIY2tWU3p5NTd2d1RRcUlXOFg2bi1NQTZpOWFwbjFIeHNKR0NWZDk0dlZKYXFlQmppS21MQzlSZVpMY2Y1bVBfaklleW04RUk5bjFZZ01GMGM?oc=5"
+  },
+  {
+   "date": "2026-12-22",
+   "cat": "official",
+   "outlet": "파이낸셜뉴스",
+   "title": "\"양의지가 마스크 벗으면 박동원이 쓴다\"… 105억 쏟아부은 두산, KBO 역사상 가장 사치스러운 안방",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB1RXBubC1Gb2d3aW55ZFJTSUwyMG96UDRPMEtja1JtSjhnSTA0MkRBSHNYSkZRc3BwRHN3c2FsUVB2UFpKdWlrRzA5N2xwcmdweHpnbjkyNFNpZw?oc=5"
+  },
+  {
+   "date": "2026-12-22",
+   "cat": "player",
+   "outlet": "이투데이",
+   "title": "두산 택한 박동원, LG 제안은 2년이었나?",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBDZC1RdFZZeU5jTzBvSG5jcWU5dWRqVndJWG1oV09ZZ3NScUFnNDZNQ0FqZnNUcENoLWl6VjJpdzZZSTgxNFNVTkhSLS1tUDktVnd0WQ?oc=5"
+  },
+  {
+   "date": "2026-12-22",
+   "cat": "player",
+   "outlet": "스포츠경향",
+   "title": "박동원 카드로 양의지 반등도 노린다…두산의 타선 강화 시나리오",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE11em1WS0hyRGZMRjd1Y0N6U3NkMjI1VlZIRlhWOVYxcjlxTG9vbDc5UU1Qa3g3TV8ycFdKUHF6aGZjQW84bmt5QmdDMURtOG8zdldPX2h5d1BXLXU4OUHSAWNBVV95cUxPdkRTUmt6Z0tnS2pKeElxNWJ4dWNQM2xpejhVd0xVS2E0UEtLOGNlSDkwbHlielE5azF4Z1lTVzlCNnYzQnZ4ejIyejNraWIyR29tcjhrWGZYTjBnWEZpUkR3Mm8?oc=5"
+  },
+  {
+   "date": "2026-12-22",
+   "cat": "player",
+   "outlet": "동아일보",
+   "title": "타선 보강 절실한 두산, ‘한지붕 라이벌’ LG 포수 박동원 품다",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE53WWZyVmV3aGlSWkRKUWJkY212eGhIenhLam1aRldxN0JnZm9wZFJuU2tHSndrUXBUQWgzVXkyUGNDNjc3OEdZUXBMZWpDRndHN0JqMzVTbFgxWDRzdHlJanpsbmt5eDBDbmdqSUV3ekdUREE00gFmQVVfeXFMT0JTVlRzdEY4XzRjVGJJdlAwcjVOMngwbTVpUnFjbnQwS3c0VjhvU2xpUDhsa3ZHRE5oUjMyY0R5WGRHLTNwbm1sQ2Y1VlF0VnBOa1M2R0hocGRSOWx0cmRoWkdLVVlB?oc=5"
+  },
+  {
+   "date": "2026-12-22",
+   "cat": "contract",
+   "outlet": "조선일보",
+   "title": "\"FA 미아만 되지 말게 해주세요\" 단장님은 왜, 14억 두산행 결정한 '창단 멤버'를 직접 만났을까",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOV2c4VVVaV1dSaFlKSWNlTE1IWHBfQmRaN0ZnUWQ5VnI0Y3dCZnMzd2V4U3JMLXdtRkRjR1pUME0wTGl0Ti1tMzBNMk9xTjY2VURLYllaNmdTUHl6Skp6SDdmM0NyckJkeEM5aVp5MWNid1JGbi1uOWtQQjR1UnlrRGUxWQ?oc=5"
+  },
   {
    "date": "2026-12-22",
    "cat": "player",
@@ -93,6 +157,78 @@
    "title": "LG 오스틴→'FA 두산행' 박동원 향해 직접 한글로 '작별 인사' 건넸다",
    "summary": "LG 오스틴이 SNS에 한글로 작별 인사 — \"참치 형. 함께했던 시간이 정말 소중했어…앞으로도 좋은 일만 가득하길\". 2023년 함께 LG에 합류한 두 사람, 내년엔 잠실 라이벌.",
    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE53Y01TdDJBanB6R2VxTlJrWkhCd2djREkzWVFjOGsxX1l3Z0xtN1BtLVUyOEZjRktza2tlWVZRUi1vS3V2VkFKOU5TTW9IQ0liQ0N2bXkySGZIYnItV0FoMFZYY0x1R0dXS0HSAW9BVV95cUxNZDFUdDNkeC1OMVFIcHJydmhhczZ4MFlNR0l5ZmNwN2o2MnZ4cUZJalVseTNtTVZUWTIwRUlOOTdnbjZ6aE5JMkxfSDJCTUdFc2YyVy10QjNTTXZBYzE3N0E2YnZabWRhRnhPb0lWYUU?oc=5"
+  },
+  {
+   "date": "2026-12-21",
+   "cat": "contract",
+   "outlet": "파이낸셜뉴스",
+   "title": "조용하다 했더니… 나흘 만에 108억 쏜 두산, '배정대+박동원' 영입으로 FA 시장 초토화",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1QbEo2T2oyNVcyWWhRcHVCSDlBZFRkT1U4cHloUXVGdU5PTm5OOVhtUm1qMUFkaUxEczNXY1lmVWRGY0RuVEF4VG1Zc3UzNDg0bmlxZTN0MVFDdw?oc=5"
+  },
+  {
+   "date": "2026-12-21",
+   "cat": "contract",
+   "outlet": "오마이스타",
+   "title": "'잠잠한 겨울' 보내던 두산, 하루에 FA 2명 영입",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFA0Ri1Xd0EwMzJmYk9hQUhOZ1ZBdHRFUjhmV2dhOWRzNl85Sk1XZTh0YkxCenZsNHZsbFFtZXQ0dS1KSkZTaGJ2WHVnQ3Z4Z2huOEcwYmdyc1N5ZFg4SW5jR2hJV2xEQ3p5MzhBSW1yaXVXcnJveDM1THltME95UdIBdEFVX3lxTE1XbXhKQlRhVUd4dUN6a3pPNTRLdHFqcTk2c3g5MXFVWktqb0VJTzRJYXBBRXg4dWN2d0piX3BVV3NXaW10T0dYcXBFZHhmZG5OWnFRNGRUYTYta3Z4a3gxOU1Vck9JdVJ3blZDOEZ3QlREblFs?oc=5"
+  },
+  {
+   "date": "2026-12-21",
+   "cat": "contract",
+   "outlet": "KBS 뉴스",
+   "title": "두산의 파격 승부수…FA시장 규모는 ‘역대 최대’",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBBTlRjaXVzVUtocjZKamd1ZmtrbXlGS25rSGlNaEpYcGR6MkFXUFNpT014YWRZckdHQ0czcmVqZVlrcTFvQWVuQVRJeGpsNTlvV21NMW8zWlZYNkU?oc=5"
+  },
+  {
+   "date": "2026-12-21",
+   "cat": "player",
+   "outlet": "매일경제",
+   "title": "“2027년 베어스 성적 바꾸고픈 마음 있어, 최정상에서 인사 드렸으면”…두산 유니폼 입게 된 박동원의 다짐",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9BVWh0SmhrdlBlRm9wZHdPTzZUM2w1UExwcTlpSU8weHRodDdjeXpvSVA3LXN1RHVFb1p6VWFVUXpnLUlSRXBRMDFRZ1NOVlJtNGpB?oc=5"
+  },
+  {
+   "date": "2026-12-21",
+   "cat": "official",
+   "outlet": "머니투데이",
+   "title": "[공식발표] 합성 아니다! 두산 속전속결→벌써 배정대 ‘옷피셜’ 공개 “베어스가 내게 관심있다고 해서 가슴 뛰었다”",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBfaFhBeWlnVXRyWlFZTzA0TmlJdEh4V3F3dHZpUjdTS2l6S1NsbFI1NWtHcHRqOUVvSl9adUdVU3BBbGhIUF82VkhHc0ZaZXo1dURZSzlXMndKYlJSY3pzM21PTWRBS2pUTVHSAW9BVV95cUxPVU91amNjQm1VRWxZRW5pdnczbDg0Q2I2SjEtZTExNUpvUDRIS0UzYmZVNnV2a0VrQ0wtR2FadEVuZVVJRWhfMXFZc1NWeFduZ1NTWHJNSnJTOFlJd21TT2NCOFY5T04yTmxHTHVKR1U?oc=5"
+  },
+  {
+   "date": "2026-12-21",
+   "cat": "player",
+   "outlet": "오마이스타",
+   "title": "'양의지+박동원' 포수왕국 두산... 2027 순위 판도 바꿀까?",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE55YVNObngyX3lKLVQtNzRSVXl1OWJUckNxMmtYMGM2TVBlUkFmTGdFcVA1SnloNnR5NTNaTWpGQkl6eWZYYjdJSko4MVc0SzhYVGJ3N2RmckJ2T3d3cEdUMzRzVjIyZml2SEZUYkdYMm9XU3AxbHd5WXNwNTlPd9IBdEFVX3lxTE5tX1p0Ql9nNzZJY1cxd2VZTlZKRkRxZXFVRUV6Wjl2M3hmZVplT0JVajJtNTJ2QnFiMWs3Z09HWTR6QkdfRWRtc0VfdkE5eDRSYkkweXBfal9XVnVUNDNqZWlWdkFpNkdfS0xfSHcycklzM3RX?oc=5"
+  },
+  {
+   "date": "2026-12-21",
+   "cat": "player",
+   "outlet": "일간스포츠",
+   "title": "두산 경기를 '끝내줬던' 배정대, 이제는 두산을 위해 '끝내줄까'",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE52YUcyMzBTQWl6azlKeVdUZWxiMlFUYnFhTEc1cVlFTmJhZXBuelZycGswVU0yUjVabTVzaXVnUFc0SWNOdlQ5cTkwTHlZaEM4Q04yU251Wkt3VGc?oc=5"
+  },
+  {
+   "date": "2026-12-21",
+   "cat": "player",
+   "outlet": "굿모닝경제",
+   "title": "두산, 박동원·배정대 품었다…포수진·외야진 보강",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5lZWl5ckJNei1sc2dBZmNJVWd0VHQ1WkVxa1I4ajBodmlpdnRfQVdPZ3B2bWNfd3hvdTlOSmxMSEFOWmhPS3dkSG9PSGN1dWxYWVQzUXZOeXI3UG8wb1RsMHQ2aVJFaHMwVzdPVQ?oc=5"
+  },
+  {
+   "date": "2026-12-21",
+   "cat": "player",
+   "outlet": "조선일보",
+   "title": "구자욱, 홍창기 놓쳐 패닉? 두산은 조용히 '플랜C'를 준비하고 있었다",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNdFFPV1BKTHd1WGRBbDZUdWFlSm1SaFprd0RFNXVlRGQ3S1dibXZDZ1ItYnBMd3VsRVV4UXRHVVNyT1g1Rm1FX1Vxa0tUMkNtNXkyLXVuaC11UWZmRlJJOWNXajVuVDZqb1ZuRnpxM1JuU0ZMRXF4OUp0WXctU3Bfb2xtZw?oc=5"
   },
   {
    "date": "2026-12-21",
@@ -151,6 +287,14 @@
    "title": "KT 위즈, 사인 앤드 트레이드로 FA 배정대 보내고 두산 김기연·천현재 품었다",
    "summary": "kt가 FA 외야수 배정대와 계약 후 두산으로 보내고 포수 김기연·외야수 천현재를 받는 사인 앤드 트레이드 — 배정대 3년 최대 14억원.",
    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9MeWFrb3YyY2NvMEg4VVVRdXFNQ1gtSjhSRDRPM05nZUhTYkl2VUJFZTJjcTlFNnd3Z3hTdy1uZ1hMdkZtYTFIN2J4NGFLWXU0TzloUm5WYk1OSWRXZEU1dGJn?oc=5"
+  },
+  {
+   "date": "2026-12-19",
+   "cat": "contract",
+   "outlet": "SPOTV NEWS",
+   "title": "\"여유있게 4년 계약 해주시면…\" 두산 100억 화답 놀랍지 않은 이유, 이것이 원클럽맨의 상징성인가",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE94Qk9PUFJOcDI5NFRRaUkzVFljbmRzM2YyaWEzM1p0Tm9ZZTAxMVpyZm1hRF9rSnVxS2ZhRlZHV1F6T01WVU9hQlhiZnp4M2dJcUt5eVpHUzN4OFpTM1IxXzJCaEpfeDNQNDctd0lIcFI?oc=5"
   },
   {
    "date": "2026-12-19",
