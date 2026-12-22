@@ -45,6 +45,14 @@
   {
    "date": "2026-12-22",
    "cat": "player",
+   "outlet": "스타뉴스",
+   "title": "박지훈, ‘단종 박지훈 말고 두산베어스’ #신병 #신병더무비",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE56YTBMZmFtWU9WQTg1b1BzTmlnc0gtNzJVeVB6SGk5WGV3TDFuNGtOZjFjOG4tLUQ5TVRPOVJVSEFoRHhWZWQzcUYxcGoyMk8tdXhIbmxweFpvRDdC?oc=5"
+  },
+  {
+   "date": "2026-12-22",
+   "cat": "player",
    "outlet": "한스경제",
    "title": "홈런 한 방에 50만원…KMI·두산베어스의 특별한 기부",
    "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
@@ -1305,7 +1313,7 @@
  ],
  "newsYears": {
   "2026": {
-   "count": 133,
+   "count": 134,
    "updated": "2026-12-22",
    "file": "data/news-2026.json"
   }
