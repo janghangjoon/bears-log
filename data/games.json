@@ -44,43 +44,109 @@
  "news": [
   {
    "date": "2026-12-22",
+   "cat": "player",
+   "outlet": "뉴시스",
+   "title": "'최강 포수진' 구축한 두산, 양의지·박동원 시너지 기대",
+   "summary": "박동원 영입으로 양의지와 리그 최강 안방 구축. 양의지 체력 안배·지명타자 기용으로 공격력 극대화 기대 — 박동원 최근 4시즌 연평균 940이닝 이상 소화.",
+   "url": "https://www.newsis.com/view/NISX20261221_0003918107",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-12-22",
+   "cat": "contract",
+   "outlet": "OSEN",
+   "title": "‘쇼핑 끝’ 두산 외부 FA 철수 선언! 구자욱-홍창기 놓쳤지만→단돈 64억에 공격 업그레이드 “계획 범위 내 전력 보강, 감독님도 흡족”",
+   "summary": "양의지·정수빈 잔류 99억 + 배정대·박동원 영입 64억. 박동원 계약 끝으로 외부 FA 시장 철수 — 남은 과제는 박치국 잔류 협상, 외인 비벤스·록클리어는 메디컬 후 발표 전망.",
+   "url": "https://www.osen.co.kr/article/G1112925839",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-12-22",
+   "cat": "player",
+   "outlet": "OSEN",
+   "title": "‘삐뚤빼뚤 자필 편지’ LG팬 향한 박동원의 작별 인사…“2년 뒤 은퇴 생각보다 4년 함께 할 팀을 선택했다\"",
+   "summary": "아내 SNS에 올린 자필 편지 — LG의 2년 제안 대신 \"4년 함께할 팀\"을 택한 이유와 LG 팬들에 대한 감사·작별 인사. \"매 시즌 900이닝 이상 뛰었기 때문에…\".",
+   "url": "https://www.osen.co.kr/article/G1112925952",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-12-22",
+   "cat": "event",
+   "outlet": "동아일보",
+   "title": "두산 베어스 홈런 48개가 만든 기적…환아 가족에 2400만 원 기부",
+   "summary": "KMI한국의학연구소가 두산 베어스 '홈런 적립' 캠페인으로 2400만 원을 한국로날드맥도날드하우스에 전달 — 잠실 홈경기 홈런 48개×50만 원, 중증질환 환아 가족 지원.",
+   "url": "https://www.donga.com/news/Society/article/all/20261222/135244501/2",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-12-22",
    "cat": "contract",
    "outlet": "머니투데이",
    "title": "LG 오스틴→'FA 두산행' 박동원 향해 직접 한글로 '작별 인사' 건넸다",
-   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "summary": "LG 오스틴이 SNS에 한글로 작별 인사 — \"참치 형. 함께했던 시간이 정말 소중했어…앞으로도 좋은 일만 가득하길\". 2023년 함께 LG에 합류한 두 사람, 내년엔 잠실 라이벌.",
    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE53Y01TdDJBanB6R2VxTlJrWkhCd2djREkzWVFjOGsxX1l3Z0xtN1BtLVUyOEZjRktza2tlWVZRUi1vS3V2VkFKOU5TTW9IQ0liQ0N2bXkySGZIYnItV0FoMFZYY0x1R0dXS0HSAW9BVV95cUxNZDFUdDNkeC1OMVFIcHJydmhhczZ4MFlNR0l5ZmNwN2o2MnZ4cUZJalVseTNtTVZUWTIwRUlOOTdnbjZ6aE5JMkxfSDJCTUdFc2YyVy10QjNTTXZBYzE3N0E2YnZabWRhRnhPb0lWYUU?oc=5"
+  },
+  {
+   "date": "2026-12-21",
+   "cat": "contract",
+   "outlet": "연합뉴스",
+   "title": "두산 베어스, FA 포수 박동원과 4년 최대 50억원 계약",
+   "summary": "구단 공식 발표 — 계약금 26억·연봉 총액 12억·인센티브 12억, 4년 최대 50억원. 통산 190홈런 거포 포수로 양의지와 한솥밥, 박동원 \"두산의 진심 느껴…V7 위해 최선\".",
+   "url": "https://www.yna.co.kr/view/AKR20261221108300007",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-12-21",
+   "cat": "contract",
+   "outlet": "연합뉴스",
+   "title": "프로야구 FA 배정대, kt 떠나 사인 앤드 트레이드로 두산행",
+   "summary": "kt와 3년 최대 14억원(계약금 3억·연봉 6억·인센티브 5억) FA 계약 후 두산이 승계. 두산은 포수 김기연·외야수 천현재를 kt로 보냈다.",
+   "url": "https://www.yna.co.kr/view/AKR20261221075800007",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-12-21",
+   "cat": "player",
+   "outlet": "뉴시스",
+   "title": "'50억원에 두산행' 박동원 \"최고 포수 양의지 형에게 많이 배우겠다\"",
+   "summary": "뉴시스와 통화 — \"정재훈 단장님이 나를 많이 원하셨다\", \"의지 형은 대한민국 최고 포수\". 내년 목표는 우승, 4년간 함께한 LG 팬들에 감사 인사.",
+   "url": "https://www.newsis.com/view/NISX20261221_0003917756",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-12-21",
+   "cat": "player",
+   "outlet": "매일경제",
+   "title": "“파이팅 있는 플레이+몸 사리지 않는 모습 보여드리겠다”…두산 유니폼 입게 된 배정대의 당찬 한 마디",
+   "summary": "베어스 TV 이적 소감 — \"두산에서 관심 있다 불러주셔서 가슴이 뛰었다\". \"두산 이름에 맞게 파이팅 있는 플레이와 몸 사리지 않는 모습 보여드리겠다\".",
+   "url": "https://www.mk.co.kr/news/sports/12239616",
+   "verified": true,
+   "httpStatus": 200
+  },
+  {
+   "date": "2026-12-21",
+   "cat": "player",
+   "outlet": "MHN스포츠(네이트)",
+   "title": "'종신 두산맨' 정수빈, 은퇴 전 마지막 꿈은 우승…\"새로운 잠실야구장에서의 '우승' 위해 남은 야구 인생 바치겠다\" [단독인터뷰]",
+   "summary": "FA 계약 후 단독인터뷰 — \"새로운 잠실야구장에서 꼭 우승할 수 있도록 남은 야구 인생 바치겠다\". 통산 1953경기·1714안타로 구단 최다, 2000경기·2000안타 도전.",
+   "url": "https://sports.news.nate.com/view/20261221n09051",
+   "verified": true,
+   "httpStatus": 200
   },
   {
    "date": "2026-12-21",
    "cat": "contract",
    "outlet": "경기신문",
    "title": "KT 위즈, 사인 앤드 트레이드로 FA 배정대 보내고 두산 김기연·천현재 품었다",
-   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "summary": "kt가 FA 외야수 배정대와 계약 후 두산으로 보내고 포수 김기연·외야수 천현재를 받는 사인 앤드 트레이드 — 배정대 3년 최대 14억원.",
    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9MeWFrb3YyY2NvMEg4VVVRdXFNQ1gtSjhSRDRPM05nZUhTYkl2VUJFZTJjcTlFNnd3Z3hTdy1uZ1hMdkZtYTFIN2J4NGFLWXU0TzloUm5WYk1OSWRXZEU1dGJn?oc=5"
-  },
-  {
-   "date": "2026-12-18",
-   "cat": "player",
-   "outlet": "조선일보",
-   "title": "와 이 선수가 진짜 두산으로? 당뇨 극복하고 메이저리거까지 '인간 승리'",
-   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNWGlpUTB3UzRCdnNrbmRJTGE2Vjc4NXlKVC12QkYtNWo4Ni1TUDNaeEpIN1NOUGlVcENLTzR3cXY4Snd6cWtscmYwSHpGaUxET25Ycmt4QS11NWFibmRhV3RMNGgwekhSUk5tdHd2dUhTNHpIVHZkRDNiTGhlM2p5cTB6SzVrdUZfWVVN?oc=5"
-  },
-  {
-   "date": "2026-12-17",
-   "cat": "player",
-   "outlet": "미주중앙일보",
-   "title": "‘14패 충격’ 韓최다패 불명예→얼마나 미안했을지 감도 안와…솔직 심경 고백 “내가 두산의 흠이 된 거 같았다”",
-   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
-   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5DVHFTOVhPdDV0XzZkTjg1UlBxZ05uQjBLOG90bU1meGo4c2xPVERIUjFReDV0WjhLZWZ5dnJ0N2ZtdG1jMmlyUWtYSldUMmZ6RjNrTm5CZUhjZ19rejdHSy1B?oc=5"
-  },
-  {
-   "date": "2026-12-15",
-   "cat": "official",
-   "outlet": "금강일보",
-   "title": "두산 베어스 고영섭 대표, 부회장 승진… '팬 퍼스트' 마케팅 성과",
-   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE52Q09JYl91M3czUWwxYUhBdzJpc1hEMGozX29sT1pfeENKMHlWZjNmc3N5VlNVVGFqZWliaTBBNkFVY3J6dlhmQ3FiR250Y3I5aDkzcFFJclRaOWFraXE5aElLWGp1WkxNNEE?oc=5"
   },
   {
    "date": "2026-12-19",
@@ -91,6 +157,14 @@
    "url": "https://www.osen.co.kr/article/G1112925297",
    "verified": true,
    "httpStatus": 200
+  },
+  {
+   "date": "2026-12-18",
+   "cat": "player",
+   "outlet": "조선일보",
+   "title": "와 이 선수가 진짜 두산으로? 당뇨 극복하고 메이저리거까지 '인간 승리'",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNWGlpUTB3UzRCdnNrbmRJTGE2Vjc4NXlKVC12QkYtNWo4Ni1TUDNaeEpIN1NOUGlVcENLTzR3cXY4Snd6cWtscmYwSHpGaUxET25Ycmt4QS11NWFibmRhV3RMNGgwekhSUk5tdHd2dUhTNHpIVHZkRDNiTGhlM2p5cTB6SzVrdUZfWVVN?oc=5"
   },
   {
    "date": "2026-12-18",
@@ -111,6 +185,22 @@
    "url": "https://www.mydaily.co.kr/page/view/2026121814181841915",
    "verified": true,
    "httpStatus": 200
+  },
+  {
+   "date": "2026-12-17",
+   "cat": "player",
+   "outlet": "미주중앙일보",
+   "title": "‘14패 충격’ 韓최다패 불명예→얼마나 미안했을지 감도 안와…솔직 심경 고백 “내가 두산의 흠이 된 거 같았다”",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5DVHFTOVhPdDV0XzZkTjg1UlBxZ05uQjBLOG90bU1meGo4c2xPVERIUjFReDV0WjhLZWZ5dnJ0N2ZtdG1jMmlyUWtYSldUMmZ6RjNrTm5CZUhjZ19rejdHSy1B?oc=5"
+  },
+  {
+   "date": "2026-12-15",
+   "cat": "official",
+   "outlet": "금강일보",
+   "title": "두산 베어스 고영섭 대표, 부회장 승진… '팬 퍼스트' 마케팅 성과",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE52Q09JYl91M3czUWwxYUhBdzJpc1hEMGozX29sT1pfeENKMHlWZjNmc3N5VlNVVGFqZWliaTBBNkFVY3J6dlhmQ3FiR250Y3I5aDkzcFFJclRaOWFraXE5aElLWGp1WkxNNEE?oc=5"
   },
   {
    "date": "2026-12-15",
@@ -975,7 +1065,7 @@
  ],
  "newsYears": {
   "2026": {
-   "count": 94,
+   "count": 103,
    "updated": "2026-12-22",
    "file": "data/news-2026.json"
   }

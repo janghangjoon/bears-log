@@ -39,6 +39,27 @@ DAUM_BEARS_VOD = ("https://m.daum.net/api/view/video/node/key/channel_cliplinks_
                   "?channelId=553041&size=20")
 YONHAP_SPORTS_RSS = "https://www.yna.co.kr/rss/sports.xml"
 GOOGLE_NEWS_RSS = ("https://news.google.com/rss/search?q={q}&hl=ko&gl=KR&ceid=KR:ko")
+# Google 뉴스 RSS 검색어 — "두산 베어스" 한 갈래만으로는 FA·인터뷰·외국인/퓨처스 등 다른 각도의 기사가
+# 첫 화면에 밀린다. 주제별로 나눠 훑는다(쿼리당 외부 요청 1회, 순차·간격 제한은 Polite 가 지킨다).
+GOOGLE_NEWS_QUERIES = (
+    '"두산 베어스"',
+    '"두산 베어스" (FA OR 계약 OR 영입 OR 트레이드 OR 오피셜)',
+    '"두산 베어스" (인터뷰 OR 소감 OR 다짐)',
+    '"두산 베어스" (외국인 OR 외인 OR 캠프 OR 2군 OR 퓨처스 OR 코치)',
+    '"베어스" (야구 OR 프로야구 OR KBO)',
+    # 두산 베어스 담당 기자별 추적 — 스포츠동아 강산, 스포츠조선 이종서, 엑스포츠뉴스 김근한
+    '"스포츠동아" 강산 두산',
+    '"이종서" 두산',
+    '"김근한" 두산',
+)
+
+
+def google_news_url(query: str, days: int = 0) -> str:
+    """Google 뉴스 RSS 검색 URL. days>0 이면 Google 뉴스 검색 문법 when:Nd 로 기간을 좁힌다."""
+    q = (query or "").strip()
+    if days and days > 0:
+        q = "%s when:%dd" % (q, days)
+    return GOOGLE_NEWS_RSS.format(q=urllib.parse.quote(q))
 
 # KBO 팀 약칭 → 전체 이름(구단 명칭 변천 포함: 현대·SK·넥센·히어로즈)
 OPP_FULL = {
@@ -1143,6 +1164,29 @@ _NEWS_RULES = [
 _NEWS_BLOCKLIST = ("두산에너빌리티", "두산건설", "두산밥캣", "두산로보틱스", "두산퓨얼셀", "두산중공업",
                    "두산매거진", "두산골프", "두산베어스골프")
 
+# '베어스'만 들어 있는 제목이 다른 종목(미식축구 등) 기사로 새지 않도록 거르는 야구 문맥 단어
+_BASEBALL_HINTS = ("야구", "프로야구", "KBO", "FA", "포수", "투수", "타자", "외야수", "내야수", "홈런", "타선",
+                   "마운드", "잠실", "구단", "감독", "선수", "시즌", "계약", "영입", "트레이드", "타율", "이닝")
+
+# 후보 정렬 우선순위용 — 공식 발표·계약·트레이드·연합뉴스 기사를 반응·후속 기사보다 먼저 받기 위한 단어
+_NEWS_OFFICIAL_KEYS = ("오피셜", "공식발표", "공식 발표", "공식", "영입", "계약", "트레이드", "사인 앤", "사인앤",
+                       "재계약", "방출", "이적", "승진", "선임", "취임", "발표")
+_NEWS_REACTION_KEYS = ("작별", "손편지", "자필", "응원", "근황", "화제", "반응", "감동", "축하", "생일",
+                       "결혼", "열애", "SNS", "인사말")
+# 같은 인물을 다룬 반응·후속 기사끼리 묶을 때 쓰는 토큰(story_signature 결과와 같은 모양).
+# '인사' 같은 흔한 낱말은 뺀다 — "박동원의 다짐"처럼 '인사 드렸으면'이 들어간 인터뷰까지 작별 기사로 묶이지 않도록.
+_REACTION_TOKENS = {"작별", "손편지", "자필", "자필편지"}
+# 영입·계약·트레이드 기사인지 가리는 제목 단어(같은 인물 이름 + 이 단어가 양쪽에 있으면 같은 계약 사건으로 본다)
+_SIGNING_HINTS = ("영입", "트레이드", "사인", "이적", "재계약", "방출", "FA 계약", "계약")
+# '인물 이름'으로 세지 않는 일반 토큰
+_GENERIC_STORY_TOKENS = {"앤드", "사인", "트레이드", "영입", "이적", "오피셜", "공식발표", "최대", "전격", "두산행",
+                         "잠실", "포수", "외야수", "투수", "타자", "시즌", "선수", "감독", "코치"}
+
+
+def _has_signing_hint(title: str) -> bool:
+    t = title or ""
+    return any(k in t for k in _SIGNING_HINTS)
+
 
 def classify_news(title: str) -> str:
     t = title or ""
@@ -1157,6 +1201,42 @@ def is_doosan_baseball_title(title: str) -> bool:
     if any(k in t for k in _NEWS_BLOCKLIST):
         return False
     return ("두산" in t) or ("베어스" in t)
+
+
+def is_doosan_news_title(title: str) -> bool:
+    """두산 베어스 야구 기사 제목인지. '두산' 없이 '베어스'만 있으면 야구 문맥 단어까지 있어야 통과."""
+    t = title or ""
+    if not is_doosan_baseball_title(t):
+        return False
+    if "두산" in t:
+        return True
+    return any(k in t for k in _BASEBALL_HINTS)
+
+
+def _title_without_brackets(title: str) -> str:
+    t = re.sub(r"\[[^\]]*\]|【[^】]*】|「[^」]*」", " ", title or "")
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def news_priority(title: str, outlet: str = "") -> int:
+    """뉴스 후보 정렬 우선순위(작을수록 먼저).
+
+    0 = 연합뉴스의 공식 발표·계약·트레이드 기사(대표 보도)
+    1 = 그 밖의 공식 발표·계약·트레이드 기사, 연합뉴스
+    2 = 일반 기사
+    3 = 작별 인사·손편지·응원·근황 같은 반응·후속 기사
+    대괄호 머리말([오피셜], [공식발표] 등)은 떼고 본다.
+    """
+    t = _title_without_brackets(title)
+    if any(k in t for k in _NEWS_REACTION_KEYS):
+        return 3
+    official = any(k in t for k in _NEWS_OFFICIAL_KEYS)
+    wire = "연합뉴스" in (outlet or "")
+    if official and wire:
+        return 0
+    if official or wire:
+        return 1
+    return 2
 
 
 _SUF = ["입니다", "이에요", "예요", "이다", "이었다", "이며", "이고", "이지만", "이라는", "이란",
@@ -1191,10 +1271,13 @@ def _stem_word(w: str) -> str:
 def story_signature(title: str):
     """제목에서 조사·흔한 단어를 걷어낸 핵심 토큰(인물·숫자·고유어) 집합."""
     t = unicodedata_nfc(title or "")
+    # '사인&트레이드' / '사인 앤 트레이드' / '사인앤드트레이드' 같은 표기 차이를 같은 토큰으로 맞춘다.
+    t = re.sub(r"사인\s*앤?\s*드?\s*트레이드", "사인 앤드 트레이드", t.replace("&", " "))
     t = re.sub(r"[\[\](){}<>\u201c\u201d\"\'\u2018\u2019\u00b7\u2026,.!?~\u2014\u2013\-:;|/\u2192\u2191\u2193]+", " ", t)
     out = set()
     for w in t.split():
         st = _stem_word(w)
+        st = re.sub(r"(억|만|천)원$", r"\1", st)  # 금액 표기 통일: 50억원 → 50억
         if len(st) < 2 or st in _STOP_WORDS:
             continue
         if re.fullmatch(r"[A-Za-z]+", w) or re.fullmatch(r"\d+", w):
@@ -1204,15 +1287,37 @@ def story_signature(title: str):
 
 
 def same_story(a: str, b: str) -> bool:
-    """두 기사 제목이 같은 사건을 다루는지(핵심 토큰 겹침) 판단."""
+    """두 기사 제목이 같은 사건을 다루는지 판단한다.
+
+    예전에는 핵심 토큰이 하나만 겹쳐도(또는 토큰이 다른 제목 안에 부분 문자열로 들어 있어도)
+    같은 사건으로 묶어, '박동원'만 공통인 반응 기사("작별 인사")가 공식 계약 기사
+    ("FA 박동원 4년 최대 50억원 계약")를 밀어내는 일이 있었다.
+    이제는 인물·금액·연차·사건 단어가 충분히 겹칠 때만 같은 사건으로 본다.
+    """
     sa, sb = story_signature(a), story_signature(b)
-    if sa & sb:
+    if not sa or not sb:
+        return False
+    inter = sa & sb
+    if not inter:
+        return False
+    # 숫자(4년·50억)나 일반어(최대·포수)만 겹치면 같은 사건으로 보지 않는다.
+    # 예: "정수빈과 4년 최대 44억원 계약"이 "박동원과 4년 최대 50억원 계약"에 묶이지 않도록.
+    strong = [w for w in inter if w not in _GENERIC_STORY_TOKENS and not re.match(r"^\d", w)]
+    if not strong:
+        return False
+    small = min(len(sa), len(sb))
+    if len(inter) >= 3 and len(inter) / small >= 0.34:
         return True
-    for w in sa:
-        if len(w) >= 3 and w in b:
-            return True
-    for w in sb:
-        if len(w) >= 3 and w in a:
+    if len(inter) >= 2 and len(inter) / small >= 0.5:
+        return True
+    # 작별 인사·손편지 같은 반응·후속 기사끼리 같은 인물을 다루면 한 소재로 묶는다.
+    if (sa & _REACTION_TOKENS) and (sb & _REACTION_TOKENS) and (inter - _REACTION_TOKENS):
+        return True
+    # 같은 인물 이름 + 양쪽 다 영입·계약·트레이드 기사면(제목이 짧아 공통 토큰이 적어도) 같은 계약 사건으로 본다.
+    # 예: "프로야구 FA 배정대, kt 떠나 사인 앤드 트레이드로 두산행" ↔ "두산, KT에 김기연·천현재 내주고 외야수 배정대 영입"
+    if not ((sa & _REACTION_TOKENS) or (sb & _REACTION_TOKENS)):
+        names = [w for w in strong if w not in _REACTION_TOKENS]
+        if names and _has_signing_hint(a) and _has_signing_hint(b):
             return True
     return False
 

@@ -81,9 +81,7 @@ def step_news(root, polite, year, today, days, dry, max_new, log=log):
             if not pub or pub.date() < cutoff:
                 continue
             title = it["title"]
-            if not BC.is_doosan_baseball_title(title):
-                continue
-            if not (("두산" in title) or ("베어스" in title)):
+            if not BC.is_doosan_news_title(title):
                 continue
             cands.append({"date": pub.date().isoformat(), "title": title.strip(), "outlet": "연합뉴스",
                           "summary": _strip_yonhap_prefix(it.get("description", "")) or SUMMARY_PENDING,
@@ -95,37 +93,38 @@ def step_news(root, polite, year, today, days, dry, max_new, log=log):
     except Exception as e:  # noqa: BLE001
         errors.append("연합뉴스 RSS 처리 오류: %s" % e)
 
-    # (b) Google 뉴스 RSS 검색 — 두산 베어스 최신 기사
-    try:
-        url = BC.GOOGLE_NEWS_RSS.format(q=BC.urllib.parse.quote("두산 베어스"))
-        for it in BC.rss_items(polite, url):
-            pub = it.get("pub")
-            if not pub or pub.date() < cutoff:
-                continue
-            raw_title = it["title"]
-            outlet = it.get("source") or ""
-            title = raw_title
-            if " - " in raw_title:
-                t2, o2 = raw_title.rsplit(" - ", 1)
-                if not outlet:
-                    outlet = o2.strip()
-                title = t2.strip()
-            if not BC.is_doosan_baseball_title(title):
-                continue
-            if "두산" not in title and "베어스" not in title:
-                continue
-            cands.append({"date": pub.date().isoformat(), "title": title, "outlet": outlet.strip() or "Google 뉴스",
-                          "summary": SUMMARY_PENDING, "url": it["link"], "pub": pub})
-    except BC.BudgetExceeded:
-        raise
-    except BC.SourceError as e:
-        errors.append("Google 뉴스 RSS 실패: %s" % e)
-    except Exception as e:  # noqa: BLE001
-        errors.append("Google 뉴스 RSS 처리 오류: %s" % e)
+    # (b) Google 뉴스 RSS 검색 — 주제별 쿼리 여러 개(FA·계약·트레이드 / 인터뷰 / 외국인·캠프·퓨처스 / 베어스+야구 등)
+    #     쿼리 하나가 실패해도 나머지 쿼리는 계속 돈다.
+    for query in BC.GOOGLE_NEWS_QUERIES:
+        try:
+            for it in BC.rss_items(polite, BC.google_news_url(query, days)):
+                pub = it.get("pub")
+                if not pub or pub.date() < cutoff:
+                    continue
+                raw_title = it["title"]
+                outlet = it.get("source") or ""
+                title = raw_title
+                if " - " in raw_title:
+                    t2, o2 = raw_title.rsplit(" - ", 1)
+                    if not outlet:
+                        outlet = o2.strip()
+                    title = t2.strip()
+                if not BC.is_doosan_news_title(title):
+                    continue
+                cands.append({"date": pub.date().isoformat(), "title": title, "outlet": outlet.strip() or "Google 뉴스",
+                              "summary": SUMMARY_PENDING, "url": it["link"], "pub": pub})
+        except BC.BudgetExceeded:
+            raise
+        except BC.SourceError as e:
+            errors.append("Google 뉴스 RSS 실패(%s): %s" % (query[:24], e))
+        except Exception as e:  # noqa: BLE001
+            errors.append("Google 뉴스 RSS 처리 오류(%s): %s" % (query[:24], e))
 
-    # 중복 URL 제외 → 최신순 → 같은 사건(제목 핵심 토큰 겹침) 제외 → 하루 상한
+    # 중복 URL 제외 → 우선순위(공식·계약·트레이드·연합뉴스 → 일반 → 반응·후속) → 최신순
+    # → 같은 사건(제목 핵심 토큰 겹침) 제외 → 한 번에 추가할 상한
     seen_urls = set(existing_urls)
     cands.sort(key=lambda c: c["pub"], reverse=True)
+    cands.sort(key=lambda c: BC.news_priority(c["title"], c["outlet"]))  # stable: 같은 우선순위 안은 최신순 유지
     accepted = []
     for c in cands:
         if not c["url"] or c["url"] in seen_urls:
@@ -149,6 +148,7 @@ def step_news(root, polite, year, today, days, dry, max_new, log=log):
     new_items = [{"date": c["date"], "cat": c["cat"], "outlet": c["outlet"], "title": c["title"],
                   "summary": c["summary"], "url": c["url"]} for c in accepted]
     merged = new_items + news
+    merged.sort(key=lambda n: n.get("date") or "", reverse=True)  # 최신 날짜가 맨 위(최신순)
     new_doc = dict(doc)
     new_doc["updated"] = today.isoformat()
     new_doc["news"] = merged
@@ -444,8 +444,8 @@ def main():
     ap = argparse.ArgumentParser(description="베어스 로그 매일 증분 자동 업데이트 (무료 · 제미나이 0회)")
     ap.add_argument("--dry-run", action="store_true", help="파일을 쓰지 않고 결과만 확인(기본 최대 3요청)")
     ap.add_argument("--year", type=int, default=None, help="기준 연도(기본: 현재 연도 KST)")
-    ap.add_argument("--days", type=int, default=7, help="뉴스 수집 기간(최근 N일, 기본 7)")
-    ap.add_argument("--max-new", type=int, default=8, help="한 번에 추가할 최대 뉴스 건수(기본 8)")
+    ap.add_argument("--days", type=int, default=3, help="뉴스 수집 기간(최근 N일, 기본 3 — 오후·주말 기사 누락 방지)")
+    ap.add_argument("--max-new", type=int, default=18, help="한 번에 추가할 최대 뉴스 건수(기본 18)")
     ap.add_argument("--max-requests", type=int, default=None, help="이번 실행의 최대 외부 요청 수")
     ap.add_argument("--skip", default="", help="건너뛸 단계(콤마): news,content,entries,games")
     args = ap.parse_args()

@@ -55,16 +55,35 @@
   // <script>window.BEARS_API_ENABLED = true;</script> 를 선언한다.
   var API_ENABLED = (window.BEARS_API_ENABLED === true);
 
+  // ---------- 오늘 날짜(KST) 기준 기본 연도·달 ----------
+  // 예전에는 state.month 가 9로 박혀 있어 늘 9월이 먼저 열렸다. 오늘(Asia/Seoul)이 속한 달을 기본으로 연다.
+  function todayKst() {
+    try {
+      var parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+      var o = {}; parts.forEach(function (p) { o[p.type] = p.value; });
+      var y = +o.year, m = +o.month, d = +o.day;
+      if (y && m && d) return { year: y, month: m, day: d };
+    } catch (e) { /* Intl 미지원 시 아래 보정 계산 */ }
+    var k = new Date(Date.now() + 9 * 3600 * 1000);
+    return { year: k.getUTCFullYear(), month: k.getUTCMonth() + 1, day: k.getUTCDate() };
+  }
+  function defaultMonthForYear(y) {
+    var t = todayKst();
+    if (+y === t.year) return t.month;   // 올해 시즌 → 오늘의 실제 달 (2026-12 → 12월)
+    if (+y > t.year) return 3;            // 미래 일정(2027) → 3월 개막
+    return 9;                             // 지난 완료 시즌 → 9월
+  }
+
   // ---------- 상태 ----------
   var state = {
-    month: 9,
-    year: 2026,
+    month: defaultMonthForYear(todayKst().year),
+    year: todayKst().year,
     calFilter: "all",
     gamesExpanded: false,
     playerName: null,
     playerPos: "all",
     playerDetailOpen: false,
-    playerCalMonth: 9,
+    playerCalMonth: defaultMonthForYear(todayKst().year),
     playerCalSel: null,
     selectedTags: [],
     tagMode: "AND",
@@ -103,6 +122,15 @@
   var EVENT_CATS = EVENTS_DOC.categories || [];
   var SEASONS_DOC = DATA.seasons || { defaultYear: 2026, seasons: [] };
   var SEASONS = (SEASONS_DOC.seasons || []).slice();
+  // 올해가 seasons.json 에 없거나 아직 available 이 아니면 기본 연도(보통 2026)로 떨어뜨린다.
+  (function () {
+    var ty = todayKst().year, ok = false;
+    for (var i = 0; i < SEASONS.length; i++) if (+SEASONS[i].year === ty && SEASONS[i].available) { ok = true; break; }
+    if (!ok) {
+      var fy = +(SEASONS_DOC.defaultYear || 2026);
+      state.year = fy; state.month = defaultMonthForYear(fy); state.playerCalMonth = state.month;
+    }
+  })();
   // ---------- v4.2: 초기 로드 시점의 2026 인라인 스냅샷 (과거 시즌 → 2026 복귀 시 복원용) ----------
   var INITIAL_2026_DOC = {
     games: DATA.games,
@@ -533,15 +561,15 @@
     var entry = seasonEntry(y);
     if (!entry) return;
     if (!entry.available) { toast((entry.label || (y + " 시즌")) + "은(는) 아직 준비 중이에요. 다음 업데이트(2025년 추가)에서 열려요."); renderSeasonControls(); return; }
-    if (y === 2027 && SCHED27) { state.year = 2027; state.month = 3; renderSeasonControls(); renderCalLegend(); renderCalendar(); return; }
+    if (y === 2027 && SCHED27) { state.year = 2027; state.month = defaultMonthForYear(2027); renderSeasonControls(); renderCalLegend(); renderCalendar(); return; }
     if (y === 2026) {
       if (INITIAL_2026_DOC) {
         applySeasonDoc(2026, INITIAL_2026_DOC);
-        state.month = 9;
+        state.month = defaultMonthForYear(2026);
         renderCalendar();
         return;
       }
-      state.year = 2026; state.month = 9; renderSeasonControls(); renderCalLegend(); renderCalendar(); return;
+      state.year = 2026; state.month = defaultMonthForYear(2026); renderSeasonControls(); renderCalLegend(); renderCalendar(); return;
     }
     loadSeason(y, entry);
   }
@@ -574,7 +602,7 @@
     var evs = doc.events ? (Array.isArray(doc.events) ? doc.events : (doc.events.events || null)) : null;
     if (evs) { EVENTS = evs.slice(); if (doc.events.categories) EVENT_CATS = doc.events.categories; }
     rebuildSeasonIndex();
-    state.year = y; state.month = (doc.season && doc.season.startMonth) || 3;
+    state.year = y; state.month = defaultMonthForYear(y);
     state.oppFilter = null; state.selectedTags = []; state.query = "";
     renderSeasonControls(); renderHero(); renderCalLegend(); renderCalendar(); renderTagGroups(); renderGames(); renderNews(); renderEvents(); renderAnalysis(); renderOtd(); renderInductionBadge();
     if (PLAYERS.length) renderPlayerSection(state.playerName || PLAYERS[0].name);

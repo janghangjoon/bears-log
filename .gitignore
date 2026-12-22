@@ -1,0 +1,4 @@
+# Python 바이트코드 캐시 — daily_update.py 실행 때 생기는 .pyc 로 빈 커밋이 생기지 않도록
+scripts/__pycache__/
+**/__pycache__/
+*.pyc
