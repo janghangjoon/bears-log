@@ -1,7 +1,7 @@
 {
  "year": 2026,
  "updated": "2026-12-22",
- "count": 121,
+ "count": 133,
  "note": "2026년 구단 소식·인터뷰 영구 누적 파일. 최신 날짜가 맨 위(최신순). 새 기사는 news 배열에 append.",
  "categories": [
   {
@@ -46,6 +46,14 @@
   }
  ],
  "news": [
+  {
+   "date": "2026-12-22",
+   "cat": "player",
+   "outlet": "한스경제",
+   "title": "홈런 한 방에 50만원…KMI·두산베어스의 특별한 기부",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE54VXpkODNIQVdma3VRUlJkQWhRVXEzME9HWi16dzdrbi1qZXFmcWU4SE1yOGw2Y1JWRENyZnBRRE1acVZHSmJRQXFKMko1a3NibnpwT2hDOTMxOTBuUTVMZ3hWbFJUSDNaRXlfTA?oc=5"
+  },
   {
    "date": "2026-12-22",
    "cat": "contract",
@@ -157,6 +165,70 @@
    "title": "LG 오스틴→'FA 두산행' 박동원 향해 직접 한글로 '작별 인사' 건넸다",
    "summary": "LG 오스틴이 SNS에 한글로 작별 인사 — \"참치 형. 함께했던 시간이 정말 소중했어…앞으로도 좋은 일만 가득하길\". 2023년 함께 LG에 합류한 두 사람, 내년엔 잠실 라이벌.",
    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE53Y01TdDJBanB6R2VxTlJrWkhCd2djREkzWVFjOGsxX1l3Z0xtN1BtLVUyOEZjRktza2tlWVZRUi1vS3V2VkFKOU5TTW9IQ0liQ0N2bXkySGZIYnItV0FoMFZYY0x1R0dXS0HSAW9BVV95cUxNZDFUdDNkeC1OMVFIcHJydmhhczZ4MFlNR0l5ZmNwN2o2MnZ4cUZJalVseTNtTVZUWTIwRUlOOTdnbjZ6aE5JMkxfSDJCTUdFc2YyVy10QjNTTXZBYzE3N0E2YnZabWRhRnhPb0lWYUU?oc=5"
+  },
+  {
+   "date": "2026-12-21",
+   "cat": "player",
+   "outlet": "스포츠경향",
+   "title": "배정대, 잠실구장 찾았다…“두산 이름에 걸맞은 허슬 보여드리겠다”",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5RQXlCOGcyU0xWNHcxaUp6dlZja2RUWngyMlRWY3ZpdTBDNGxfbEZvTGg4d2djUnQ5QVdxcWE4R0tBcHdqREZ5bk5wZjk0Tk05cVVROUR2b0p5S2Fka0HSAWNBVV95cUxOVUpRZFVocTB2Sy1nelBxQk8zX1NjOWpsNlZlNjNHbTlUSnJlRnBOQzdFQmVveG1oZ3dJZzNacmxRWHROS0w3WlJOX1VqSm8yUmF1LWdlaFp3dThPZXp2dWZaaHc?oc=5"
+  },
+  {
+   "date": "2026-12-21",
+   "cat": "player",
+   "outlet": "STN SPORTS",
+   "title": "두산-LG, 같은 서울팀인데... 포수 뎁스는 ‘양극화’ 됐다",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5fTXpyLTJQeThyM3NGaUNQdHhYZ0RQaFp3MjZlcTVHVV9OYTJ3RF9PRUs0NUdvbVdjUnhTRlZnZklPMV9nbU91Mzg5YVBTbGtRMDVXMEpIWUhfdFFGWTVpSmVfQ3p2dU0zNWItQzdoTQ?oc=5"
+  },
+  {
+   "date": "2026-12-21",
+   "cat": "player",
+   "outlet": "위키트리",
+   "title": "양의지 있는데 이 선수를…? 두산이 최대 50억 원에 데려온 ‘LG 우승 주역’ 정체",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5TUDBYOGQzUTZNbUNLLXhjdjM4a1hiaVV1bm90MDFmbkhENW5pcXJzUks3d0x0RUd4aDZKYXYxNmdmWkpPa3BXSWg3dUZxbVFTUmpfWXVn?oc=5"
+  },
+  {
+   "date": "2026-12-21",
+   "cat": "player",
+   "outlet": "아시아투데이",
+   "title": "우익수 찾은 두산, 포수 보강한 kt",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9ZMGtnVF9WeWFUZE5zMTYxNkplSjZKQ2lPVGhlQkFkUVhnazRabG9yOHlTamRpZElRZk9lb2hkNnpXeG5RQ0N4WmRnN09SdHVvdnRIelJyUDdNUXFrQXhXdzJmckUzNjRvVlNLSUtR?oc=5"
+  },
+  {
+   "date": "2026-12-21",
+   "cat": "player",
+   "outlet": "이데일리",
+   "title": "'LG 떠나 두산' 박동원 \"나를 정말 필요로 한다는 진심 느꼈다”",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxORDlhWjFqY0hzTy1qOVRvSmJjbi1TRFBscTlhRnpINmYxLUVhTV9QM2RIanVKSnlWRmtwb2wySV9JOG5iUlZ3TGcxd1czZE4xOEI5WjRzclBIYVMzbmhiYXBibTMydi1DdUtZSE4ycWlwaGtFUi10SlY1UGxLdXFLRg?oc=5"
+  },
+  {
+   "date": "2026-12-21",
+   "cat": "contract",
+   "outlet": "뉴스1",
+   "title": "잠잠했던 두산의 반격…배정대·박동원 품으며 FA 시장 흔들었다",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBYQXVTa290OXhPNURyQmxyVnFxSkV3QXpiRzZoQTlFTGNfbkpFZmRKX0IyODRxV2pmZThkaTlLRTlobVVfSERFX2U0VlgtN2M4VWVJVGJ1OA?oc=5"
+  },
+  {
+   "date": "2026-12-21",
+   "cat": "player",
+   "outlet": "노컷뉴스",
+   "title": "숱한 이별 끝 찾아온 낭만…'원클럽맨' 정수빈, 두산의 살아있는 역사",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBZT3Q1WjJvR1hOYUY3dnQ5U2NEU2toMWw1cDY1NzMzSlR0SVYydjRIbEhKVzlNRm9LMmFpVDhGUEloSk1pQ2p4ai1OMlhxWmh3UVlHZFprc081MlJwMldad0VMcFM?oc=5"
+  },
+  {
+   "date": "2026-12-21",
+   "cat": "contract",
+   "outlet": "일간스포츠",
+   "title": "이별에 익숙했던 두산 팬들, 그래서 더 반가운 정수빈의 잔류",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9uYTc4aHdRRGt6YjBkcDl3NVVBcW1BOEp0R3B4bDdyZDN3WmpSeUJybklQVmM3Yk83VDhFZTh0WWZtZjJDM3E3V2xLR1B1MEFLZjB5MWx0andrUVU?oc=5"
   },
   {
    "date": "2026-12-21",
@@ -287,6 +359,30 @@
    "title": "KT 위즈, 사인 앤드 트레이드로 FA 배정대 보내고 두산 김기연·천현재 품었다",
    "summary": "kt가 FA 외야수 배정대와 계약 후 두산으로 보내고 포수 김기연·외야수 천현재를 받는 사인 앤드 트레이드 — 배정대 3년 최대 14억원.",
    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9MeWFrb3YyY2NvMEg4VVVRdXFNQ1gtSjhSRDRPM05nZUhTYkl2VUJFZTJjcTlFNnd3Z3hTdy1uZ1hMdkZtYTFIN2J4NGFLWXU0TzloUm5WYk1OSWRXZEU1dGJn?oc=5"
+  },
+  {
+   "date": "2026-12-20",
+   "cat": "player",
+   "outlet": "Dosya Haber",
+   "title": "30세에 두산 떠난 '제2의 김동주' 김민혁, 지도자로 새 출발",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE44YU83TWs4OHl2LTRzTzNmT3ZrTU9YTHdVYlBDZ2V0eGJENDdGam1xTXlNNlhONmJRWW1nTkJCOVBOb2U4QUR1NGw3ZG45QWVtamNsTVlhVkxmVDUxRVZrVWhnUGFUNDg?oc=5"
+  },
+  {
+   "date": "2026-12-20",
+   "cat": "official",
+   "outlet": "엑스포츠뉴스",
+   "title": "\"한국 KBO 선수들 실수와 삼진, 너무 두려워 해…발전에 걸림돌 될 수도\"→'두산 출신 메이저리거' 로버트 스탁 소신 발언!",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9QMHpXS3o4OVpETE55NTVGdW11VVIyYVZ0X1NpcXBTY3pidWJRRDZjUGp6c3BMLWUzYjdMUXJ4MFpkZFZkRzhPdVJCSGg2YlZjRGNTbw?oc=5"
+  },
+  {
+   "date": "2026-12-19",
+   "cat": "player",
+   "outlet": "일간스포츠",
+   "title": "99억원에 양의지·정수빈 잡은 두산, 마지막 '집토끼' 박치국은?",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9LZzlaWi14UHZmX0VqR0QyelA5SEFod1V2dllZSnJ1U3ZWeEdxWkp4cWFsZ3hPM2lodzhjWWp6VGZqVUs0LW9iSUQ2TE1NbVdqN1NYaWtmQUdFUTg?oc=5"
   },
   {
    "date": "2026-12-19",
