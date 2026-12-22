@@ -1,7 +1,7 @@
 {
  "year": 2026,
  "updated": "2026-12-22",
- "count": 134,
+ "count": 137,
  "note": "2026년 구단 소식·인터뷰 영구 누적 파일. 최신 날짜가 맨 위(최신순). 새 기사는 news 배열에 append.",
  "categories": [
   {
@@ -46,6 +46,22 @@
   }
  ],
  "news": [
+  {
+   "date": "2026-12-22",
+   "cat": "player",
+   "outlet": "스포츠서울",
+   "title": "두산 유니폼 입은 ‘끝내주는 남자’, ‘수비력+멀티 포지션’ 가치 확실→관건은 타격 반등 [SS시선집중]",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5jRU9uS21JbFRYallWMndJZmtJNlIwSnpzeXFXRHROdTFFenRlUUVFOGpOZjVVUThNblBOel9hQWQzaFo5cmUtMks1QnFSSkgtNkkxU3IwWTQ?oc=5"
+  },
+  {
+   "date": "2026-12-22",
+   "cat": "official",
+   "outlet": "더게이트",
+   "title": "두산은 ‘포수력 풍성', LG는 ‘포수 구인난’…확 달라진 포수 지형도, KBO 안방마님 부익부 빈익빈",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9XX2R3c0VIWFR5eUNURFN4dFI4YXRDYlJmZWlhOFBNYkVRZUd0bHNjS2dRQWdBT0M1RnZ2YlVELUJSYTNqWVlxekNMWk93dDJqOG5oamJybnJCbjYydTFwbl9sa2FkOFBf0gFsQVVfeXFMTzdvRmQtVzFIZE1kaWRhTEp2RWd0ZVZmc20yX1ltVlNQbGdyOTZWSUJ4UFZnTHY3N1dPNUc5QVRJaFRFTW5QcTZ3TE84MDkzQ05SelhNeWMzWUV2YkZCQWRPakR3cVk3YjVXNDhs?oc=5"
+  },
   {
    "date": "2026-12-22",
    "cat": "player",
@@ -173,6 +189,14 @@
    "title": "LG 오스틴→'FA 두산행' 박동원 향해 직접 한글로 '작별 인사' 건넸다",
    "summary": "LG 오스틴이 SNS에 한글로 작별 인사 — \"참치 형. 함께했던 시간이 정말 소중했어…앞으로도 좋은 일만 가득하길\". 2023년 함께 LG에 합류한 두 사람, 내년엔 잠실 라이벌.",
    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE53Y01TdDJBanB6R2VxTlJrWkhCd2djREkzWVFjOGsxX1l3Z0xtN1BtLVUyOEZjRktza2tlWVZRUi1vS3V2VkFKOU5TTW9IQ0liQ0N2bXkySGZIYnItV0FoMFZYY0x1R0dXS0HSAW9BVV95cUxNZDFUdDNkeC1OMVFIcHJydmhhczZ4MFlNR0l5ZmNwN2o2MnZ4cUZJalVseTNtTVZUWTIwRUlOOTdnbjZ6aE5JMkxfSDJCTUdFc2YyVy10QjNTTXZBYzE3N0E2YnZabWRhRnhPb0lWYUU?oc=5"
+  },
+  {
+   "date": "2026-12-21",
+   "cat": "player",
+   "outlet": "위키트리",
+   "title": "두산, 포수 박동원에 보장 38억 안겼다…연평균 940이닝·20홈런 생산성 기대",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBKc0JfOE5MT3R6bVBBb1d4aFlMZkNiQm12MTlLV0t1UEIyNUZMUEQ2b3lVVUowQWVJLXJSR0l1YUhTLWM5LUczYW1FYnU4TnU4cFo5V1hn?oc=5"
   },
   {
    "date": "2026-12-21",
