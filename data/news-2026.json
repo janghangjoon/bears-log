@@ -1,7 +1,7 @@
 {
  "year": 2026,
- "updated": "2026-12-22",
- "count": 137,
+ "updated": "2026-12-23",
+ "count": 138,
  "note": "2026년 구단 소식·인터뷰 영구 누적 파일. 최신 날짜가 맨 위(최신순). 새 기사는 news 배열에 append.",
  "categories": [
   {
@@ -189,6 +189,14 @@
    "title": "LG 오스틴→'FA 두산행' 박동원 향해 직접 한글로 '작별 인사' 건넸다",
    "summary": "LG 오스틴이 SNS에 한글로 작별 인사 — \"참치 형. 함께했던 시간이 정말 소중했어…앞으로도 좋은 일만 가득하길\". 2023년 함께 LG에 합류한 두 사람, 내년엔 잠실 라이벌.",
    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE53Y01TdDJBanB6R2VxTlJrWkhCd2djREkzWVFjOGsxX1l3Z0xtN1BtLVUyOEZjRktza2tlWVZRUi1vS3V2VkFKOU5TTW9IQ0liQ0N2bXkySGZIYnItV0FoMFZYY0x1R0dXS0HSAW9BVV95cUxNZDFUdDNkeC1OMVFIcHJydmhhczZ4MFlNR0l5ZmNwN2o2MnZ4cUZJalVseTNtTVZUWTIwRUlOOTdnbjZ6aE5JMkxfSDJCTUdFc2YyVy10QjNTTXZBYzE3N0E2YnZabWRhRnhPb0lWYUU?oc=5"
+  },
+  {
+   "date": "2026-12-21",
+   "cat": "player",
+   "outlet": "마이데일리",
+   "title": "정말 사·트 터졌다, 끝내주는 남자 두산으로 간다…KT 고위 관계자 \"배정대 헌신 감사, 포수 니즈 있었어\"",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFAxNWhwVVRTbWFwSzBZY3o5VzdZbTU1aDUzcVJtZGZkNVByZk43Q1BjMWJySnFvdGQyaG90di1XN3NVc2xpZmNseTF4WmVJejN4VmJUN19DNldrR0gycjctXw?oc=5"
   },
   {
    "date": "2026-12-21",
