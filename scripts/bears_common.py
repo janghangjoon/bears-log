@@ -1324,3 +1324,233 @@ def same_story(a: str, b: str) -> bool:
             return True
     return False
 
+
+# ---------------------------------------------------------------------------
+# 공식 발표 → 🏛️ 이벤트(events-{연도}.json) 자동 동기화
+# ---------------------------------------------------------------------------
+# step_news 가 새로 받은 기사 가운데 "구단·KBO 공식 발표로 확정된" FA 계약·트레이드·
+# 상무·대표팀 소식만 골라 data/events-{연도}.json 의 events 에 자동으로 추가한다.
+# 협상·검토·전망·설 같은 미확정 기사나 인터뷰·반응 기사는 이벤트로 넣지 않는다.
+EVENT_FA_KEYS = ("FA", "계약", "영입", "재계약")
+EVENT_FA_CONFIRM = ("계약", "영입", "체결", "확정", "두산행")
+EVENT_TRADE_KEYS = ("트레이드", "사인 앤드 트레이드", "사인&트레이드")
+# 트레이드 확정 표현 — "트레이드로 두산행", "…보내고 …품었다"처럼 실제 이동이 확인된 제목만.
+EVENT_TRADE_CONFIRM = ("영입", "체결", "확정", "두산행", "합의", "성사", "승계", "단행",
+                       "트레이드로", "품었다", "보냈다", "받았다", "이적")
+EVENT_SANGMU_KEYS = ("상무",)
+EVENT_SANGMU_ACTIONS = ("합격", "입대", "전역", "제대")
+EVENT_NATIONAL_KEYS = ("대표팀", "WBC", "아시안게임", "APBC", "프리미어12")
+EVENT_NATIONAL_ACTIONS = ("명단", "발표", "발탁", "소집", "합류", "불참", "교체")
+# 하나라도 제목에 있으면 이벤트로 넣지 않는 미확정·부정 표현
+EVENT_UNCERTAIN_KEYS = ("미계약", "협상", "검토", "관심", "유력", "추진", "결렬", "불발", "철수",
+                        "전망", "예상", "논의", "가능성", "물망", "접촉", "타진", "고심", "저울질",
+                        "루머", "제안", "요청", "의사")
+# 인터뷰·반응·후속 기사 — 제목에 계약·영입이 섞여 있어도 공식 발표가 아니다.
+EVENT_REACTION_KEYS = ("작별", "손편지", "자필", "응원", "근황", "화제", "반응", "감동", "축하", "생일",
+                       "결혼", "열애", "인터뷰", "고백", "심경", "소감", "다짐", "각오", "일문일답", "인사")
+# '설'은 '이적설·트레이드설'처럼 낱말 끝에 붙을 때만 미확정 표현으로 본다(설재민 같은 이름은 통과).
+_EVENT_SEOL_RE = re.compile(r"[가-힣A-Za-z0-9]설(?:이|은|을|도|에|과|와|로|만|의)?(?:\s|[^가-힣]|$)")
+_EVENT_TITLE_TAG_RE = re.compile(r"^\s*(?:\[[^\]]{1,16}\]|【[^】]{1,16}】)\s*")
+_EVENT_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+# 보도 날짜가 하루 정도 어긋날 수 있어 선수+분류 중복 판정은 앞뒤 1일까지 같은 사건으로 본다.
+EVENT_DEDUPE_DATE_WINDOW_DAYS = 1
+
+
+def _event_has_uncertain(title: str) -> bool:
+    t = title or ""
+    if any(k in t for k in EVENT_UNCERTAIN_KEYS):
+        return True
+    return bool(_EVENT_SEOL_RE.search(t))
+
+
+def clean_event_title(title: str) -> str:
+    """뉴스 제목에서 [오피셜]·[공식발표] 같은 머리말 대괄호를 떼고 공백을 정리한다."""
+    t = re.sub(r"\s+", " ", unicodedata_nfc(title or "")).strip()
+    while True:
+        m = _EVENT_TITLE_TAG_RE.match(t)
+        if not m:
+            break
+        t = t[m.end():].strip()
+    return t
+
+
+def classify_event_milestone(title: str):
+    """공식 발표로 확정된 마일스톤인지 판별한다.
+
+    반환: {"cat": "fa"|"sangmu"|"national", "kind": "fa"|"trade"|"sangmu"|"national"} 또는 None.
+    events-2026.json 의 categories 에는 트레이드 칸이 따로 없어 FA(fa)로 매핑한다.
+    """
+    t = re.sub(r"\s+", " ", _title_without_brackets(unicodedata_nfc(title or ""))).strip()
+    if not t:
+        return None
+    if any(k in t for k in EVENT_REACTION_KEYS):
+        return None
+    if _event_has_uncertain(t):
+        return None
+    if any(k in t for k in EVENT_TRADE_KEYS) and any(k in t for k in EVENT_TRADE_CONFIRM):
+        return {"cat": "fa", "kind": "trade"}
+    if any(k in t for k in EVENT_FA_KEYS) and any(k in t for k in EVENT_FA_CONFIRM):
+        return {"cat": "fa", "kind": "fa"}
+    if any(k in t for k in EVENT_SANGMU_KEYS) and any(k in t for k in EVENT_SANGMU_ACTIONS):
+        return {"cat": "sangmu", "kind": "sangmu"}
+    if any(k in t for k in EVENT_NATIONAL_KEYS) and any(k in t for k in EVENT_NATIONAL_ACTIONS):
+        return {"cat": "national", "kind": "national"}
+    return None
+
+
+def load_known_player_names(root: str):
+    """이벤트 중복 판정에 쓸 선수 이름 사전 — 저장소 안 데이터만 읽는다(외부 요청 0)."""
+    names = set()
+
+    def add(s):
+        if isinstance(s, str):
+            s = unicodedata_nfc(s).strip()
+            if 2 <= len(s) <= 6 and not s.isdigit():
+                names.add(s)
+
+    try:
+        roster = read_json(os.path.join(root, "data", "doosan-roster-2026.json"))
+        for row in (roster.get("pitchers") or []) + (roster.get("batters") or []):
+            if row:
+                add(row[0])
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        players = read_json(os.path.join(root, "data", "players-2026.json")).get("players") or []
+        for p in players:
+            if isinstance(p, dict):
+                add(p.get("name"))
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        bvp = read_json(os.path.join(root, "data", "bvp-2026.json"))
+
+        def walk(x):
+            if isinstance(x, dict):
+                for k, v in x.items():
+                    if k in ("name", "player", "pitcher", "batter") and isinstance(v, str):
+                        add(v)
+                    elif isinstance(v, (dict, list)):
+                        walk(v)
+            elif isinstance(x, list):
+                for y in x:
+                    walk(y)
+
+        walk(bvp)
+    except Exception:  # noqa: BLE001
+        pass
+    return names
+
+
+def _event_norm_title(title: str) -> str:
+    t = unicodedata_nfc(title or "")
+    t = re.sub(r"\[[^\]]*\]|【[^】]*】|「[^」]*」", " ", t)
+    return re.sub(r"[^0-9A-Za-z가-힣]+", "", t).lower()
+
+
+def _event_player_names(title: str, known_names) -> set:
+    if not known_names:
+        return set()
+    t = unicodedata_nfc(title or "")
+    return {nm for nm in known_names if nm and nm in t}
+
+
+def _days_between(a: str, b: str):
+    try:
+        return abs((dt.date.fromisoformat(a[:10]) - dt.date.fromisoformat(b[:10])).days)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def event_dedupe_keys(event: dict, known_names=None) -> set:
+    """이벤트 하나의 중복 방지 키 — URL · 정규화 제목 · (날짜, 분류, 선수)."""
+    keys = set()
+    url = (event.get("source") or "").strip()
+    if url:
+        keys.add(("url", url))
+    nt = _event_norm_title(event.get("title") or "")
+    if nt:
+        keys.add(("title", nt))
+    iso = (event.get("iso") or "")[:10]
+    cat = event.get("cat") or ""
+    for nm in _event_player_names(event.get("title") or "", known_names):
+        keys.add(("player", iso, cat, nm))
+    return keys
+
+
+def is_duplicate_event(candidate: dict, events: list, known_names=None) -> bool:
+    """이미 같은 마일스톤이 events 에 들어 있는지 판단한다.
+
+    기준: ① 같은 URL ② 정규화 제목 일치 ③ 가까운 날짜(±1일)의 같은 분류 + 같은 사건 제목
+    ④ 가까운 날짜(±1일)·같은 분류·같은 선수.
+    """
+    c_url = (candidate.get("source") or "").strip()
+    c_title = candidate.get("title") or ""
+    c_nt = _event_norm_title(c_title)
+    c_iso = (candidate.get("iso") or "")[:10]
+    c_cat = candidate.get("cat") or ""
+    c_names = _event_player_names(c_title, known_names)
+    for ev in events or []:
+        if c_url and (ev.get("source") or "").strip() == c_url:
+            return True
+        if c_nt and _event_norm_title(ev.get("title") or "") == c_nt:
+            return True
+        days = _days_between(c_iso, ev.get("iso") or "")
+        if days is not None and days <= EVENT_DEDUPE_DATE_WINDOW_DAYS and (ev.get("cat") or "") == c_cat:
+            if c_names and (_event_player_names(ev.get("title") or "", known_names) & c_names):
+                return True
+            if same_story(c_title, ev.get("title") or ""):
+                return True
+    return False
+
+
+def event_milestone_from_news(item: dict):
+    """뉴스 항목 하나 → events-YYYY.json 이벤트 dict (확정 마일스톤이 아니면 None)."""
+    title = clean_event_title(item.get("title") or "")
+    cls = classify_event_milestone(title)
+    if not cls:
+        return None
+    iso = (item.get("date") or "")[:10]
+    if not _EVENT_DATE_RE.match(iso):
+        return None
+    url = (item.get("url") or "").strip()
+    if not url:
+        return None
+    summary = (item.get("summary") or "").strip()
+    outlet = (item.get("outlet") or "").strip()
+    if (not summary) or ("한 줄 요약 미정리" in summary) or ("자동 수집 기사" in summary):
+        summary = "%s 보도로 확인된 공식 발표." % (outlet or "언론")
+    return {
+        "iso": iso,
+        "cat": cls["cat"],
+        "title": title,
+        "desc": summary,
+        "source": url,
+        "sourceLabel": ((outlet + " ") if outlet else "") + iso,
+    }
+
+
+def write_events_json(path: str, doc: dict) -> None:
+    """events-YYYY.json 을 기존 형식(한 줄에 이벤트 하나 · 들여쓰기 1칸)으로 저장한다."""
+    def dumps(o):
+        return json.dumps(o, ensure_ascii=False)
+
+    keys = [k for k in ("year", "updated", "note", "categories", "events") if k in doc]
+    keys += [k for k in doc.keys() if k not in keys]
+    lines = ["{"]
+    for i, k in enumerate(keys):
+        comma = "," if i < len(keys) - 1 else ""
+        v = doc[k]
+        if k in ("categories", "events") and isinstance(v, list):
+            lines.append(' "%s": [' % k)
+            for j, item in enumerate(v):
+                lines.append("  " + dumps(item) + ("," if j < len(v) - 1 else ""))
+            lines.append(" ]" + comma)
+        else:
+            lines.append(' "%s": %s%s' % (k, dumps(v), comma))
+    lines.append("}")
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    os.replace(tmp, path)
+

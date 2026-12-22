@@ -7,6 +7,9 @@ GitHub Actions(.github/workflows/daily_update.yml)에서 하루 1회 실행한�
 
 하는 일(바뀐 것만 증분 수집)
   1) 새 두산 뉴스/인터뷰  → data/news-{연도}.json 맨 위에 추가(중복 URL·같은 사건 제외)
+     · 새 기사 중 공식 발표로 확정된 FA 계약·트레이드·상무·대표팀 소식은
+       data/events-{연도}.json (🏛️ 이벤트)에도 자동 추가(중복 URL·제목·선수+분류 제외)
+       (+ 2026년이면 data/games.json·assets/data.js events2026 동기화)
   2) 새 BEARS TV 영상     → YouTube 공식 채널 RSS(+Daum VOD 보조)
         · 하이라이트(H/L)는 경기 하이라이트로, 잠실직캠 등은 그 경기 직캠으로 연결
         · 그 외 콘텐츠는 업로드 날짜 + 확정 라벨 규칙 + 설명란 챕터 파싱 →
@@ -155,6 +158,46 @@ def step_news(root, polite, year, today, days, dry, max_new, log=log):
     new_doc["count"] = len(merged)
     log("  새 기사 %d건: %s" % (len(new_items), ", ".join("%s[%s]" % (c["title"][:24], c["cat"]) for c in new_items)))
     return True, new_doc, new_items, errors
+
+
+# ---------------------------------------------------------------------------
+# 1-b) 공식 발표 → 🏛️ 이벤트(events-{연도}.json) 자동 동기화
+# ---------------------------------------------------------------------------
+def step_events_sync(root, year, new_items, today, dry, log=log):
+    """step_news 가 새로 받은 기사 중 확정 마일스톤(FA·트레이드·상무·대표팀)을
+    data/events-{year}.json 의 events 에 자동으로 추가한다.
+
+    같은 마일스톤이 다시 들어오지 않도록 URL · 정규화 제목 · 날짜+분류+선수로 거른다.
+    루머·인터뷰·반응·전망 기사는 BC.event_milestone_from_news() 가 None 을 돌려준다.
+    """
+    path = os.path.join(root, "data", "events-%d.json" % year)
+    if not os.path.exists(path):
+        log("  건너뜀 — data/events-%d.json 없음" % year)
+        return False, None, []
+    doc = BC.read_json(path)
+    events = list(doc.get("events") or [])
+    known_names = BC.load_known_player_names(root)
+    added = []
+    for item in new_items or []:
+        ev = BC.event_milestone_from_news(item)
+        if not ev:
+            continue
+        if BC.is_duplicate_event(ev, events + added, known_names):
+            log("  · 이미 등록된 이벤트 — 건너뜀: %s" % ev["title"][:50])
+            continue
+        added.append(ev)
+    if not added:
+        log("  변경 없음 (새 공식 이벤트 0건)")
+        return False, None, []
+    merged = sorted(events + added, key=lambda e: (e.get("iso") or ""))
+    new_doc = dict(doc)
+    new_doc["events"] = merged
+    new_doc["updated"] = today.isoformat()
+    for ev in added:
+        log("  + 이벤트 [%s] %s %s" % (ev["cat"], ev["iso"], ev["title"][:60]))
+    if not dry:
+        BC.write_events_json(path, new_doc)
+    return True, new_doc, added
 
 
 # ---------------------------------------------------------------------------
@@ -447,7 +490,7 @@ def main():
     ap.add_argument("--days", type=int, default=3, help="뉴스 수집 기간(최근 N일, 기본 3 — 오후·주말 기사 누락 방지)")
     ap.add_argument("--max-new", type=int, default=18, help="한 번에 추가할 최대 뉴스 건수(기본 18)")
     ap.add_argument("--max-requests", type=int, default=None, help="이번 실행의 최대 외부 요청 수")
-    ap.add_argument("--skip", default="", help="건너뛸 단계(콤마): news,content,entries,games")
+    ap.add_argument("--skip", default="", help="건너뛸 단계(콤마): news,events,content,entries,games")
     args = ap.parse_args()
 
     today = BC.kst_today()
@@ -480,6 +523,18 @@ def main():
                                      "file": "data/news-%d.json" % year}
                     payload_changes["newsYears"] = ny
                 summary.append("뉴스 +%d" % len(new_items))
+                # 1-b) 공식 발표 → 🏛️ 이벤트 자동 동기화 (새로 받은 기사에서만 추출)
+                if "events" not in skip:
+                    try:
+                        ev_ch, ev_doc, ev_added = step_events_sync(ROOT, year, new_items, today, args.dry_run)
+                        if ev_ch:
+                            did_change = True
+                            if year == 2026:
+                                payload_changes["events2026"] = ev_doc
+                            summary.append("이벤트 +%d" % len(ev_added))
+                    except Exception as e:  # noqa: BLE001
+                        log("  ! 이벤트 동기화 오류 — 건너뜀: %s" % e)
+                        traceback.print_exc()
         except BC.BudgetExceeded as e:
             log("  건너뜀 (%s)" % e)
         except Exception as e:  # noqa: BLE001
