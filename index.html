@@ -87,10 +87,10 @@
               <button type="button" role="tab" data-year="2026" aria-selected="true" class="is-active">2026 시즌</button>
               <button type="button" role="tab" data-year="2027" aria-selected="false">2027 예정</button>
             </div>
-            <div class="cal-controls">
-              <button type="button" class="icon-btn" id="calPrev" aria-label="이전 달">◀</button>
-              <div class="cal-title" id="calTitle">2026년 9월</div>
-              <button type="button" class="icon-btn" id="calNext" aria-label="다음 달">▶</button>
+            <div class="cal-controls" role="group" aria-label="월 이동">
+              <button type="button" class="cal-nav-btn" id="calPrev" aria-label="이전 달" aria-controls="calGrid"><span class="cal-nav-arrow" aria-hidden="true">◀</span><span>이전 달</span></button>
+              <div class="cal-title" id="calTitle" aria-live="polite">2026년 12월</div>
+              <button type="button" class="cal-nav-btn" id="calNext" aria-label="다음 달" aria-controls="calGrid"><span>다음 달</span><span class="cal-nav-arrow" aria-hidden="true">▶</span></button>
             </div>
           </div>
         </div>

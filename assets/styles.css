@@ -173,10 +173,15 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .sr-why span { font-size: 11px; background: var(--slate); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; color: var(--ink-2); font-weight: 600; }
 
 /* ---------- Calendar ---------- */
-.cal-controls { display: flex; align-items: center; gap: 8px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 5px; box-shadow: var(--shadow-sm); }
+.cal-controls { display: flex; align-items: center; gap: 6px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 5px; box-shadow: var(--shadow-sm); max-width: 100%; }
 .icon-btn { width: 36px; height: 36px; border-radius: 9px; border: 0; background: var(--slate); color: var(--navy); font-weight: 900; cursor: pointer; }
 .icon-btn:hover { background: var(--navy); color: #fff; }
-.cal-title { font-weight: 900; font-size: 17px; color: var(--navy); min-width: 118px; text-align: center; }
+.cal-nav-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; min-height: 36px; padding: 0 10px; border-radius: 9px; border: 0; background: var(--slate); color: var(--navy); font-weight: 800; font-size: 12.5px; line-height: 1; white-space: nowrap; cursor: pointer; transition: background .12s ease, color .12s ease, transform .12s ease; -webkit-tap-highlight-color: transparent; }
+.cal-nav-btn .cal-nav-arrow { font-size: 11px; line-height: 1; }
+.cal-nav-btn:hover:not(:disabled) { background: var(--navy); color: #fff; }
+.cal-nav-btn:active:not(:disabled) { transform: translateY(1px); }
+.cal-nav-btn:disabled { background: var(--slate); color: var(--muted-2); opacity: .55; cursor: not-allowed; }
+.cal-title { font-weight: 900; font-size: 17px; color: var(--navy); min-width: 118px; text-align: center; white-space: nowrap; }
 .month-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
 .month-pills button { border: 1px solid var(--line); background: var(--white); color: var(--ink-2); border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
 .month-pills button.is-active { background: var(--navy); color: #fff; border-color: var(--navy); }
@@ -630,6 +635,11 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
   .hero-stat .v { font-size: 17px; }
   .gc-score { font-size: 24px; }
 }
+@media (max-width: 360px) {
+  .cal-controls { gap: 4px; padding: 4px; }
+  .cal-nav-btn { padding: 0 7px; font-size: 11.5px; gap: 4px; }
+  .cal-title { min-width: 92px; font-size: 15px; }
+}
 
 /* ==========================================================================
    추가: 2027 예정 캘린더 · 선수별 기록 · 통합검색 선수 카드
@@ -727,6 +737,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 
 @media (max-width: 760px) {
   .cal-head-right { width: 100%; justify-content: space-between; }
+  .cal-controls { flex: 1 1 100%; justify-content: space-between; }
+  .cal-nav-btn { padding: 0 9px; }
   .year-toggle button { padding: 7px 11px; font-size: 12.5px; }
   .cal-cell.y27 { min-height: 64px; }
   .cal-cell.y27 .cal-day { font-size: 11px; }
