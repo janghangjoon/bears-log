@@ -1,7 +1,7 @@
 {
  "year": 2026,
  "updated": "2026-12-23",
- "count": 141,
+ "count": 144,
  "note": "2026년 구단 소식·인터뷰 영구 누적 파일. 최신 날짜가 맨 위(최신순). 새 기사는 news 배열에 append.",
  "categories": [
   {
@@ -46,6 +46,30 @@
   }
  ],
  "news": [
+  {
+   "date": "2026-12-23",
+   "cat": "player",
+   "outlet": "연천뉴스",
+   "title": "연천 미라클 이병현, 두산 유니폼 입는다",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yek1IVFlBcE1ReFk2ZHg1S0FBbWJ5Tjd1d3NTclpMQVU5YzZ6TzZ4OEZpd0puODM5M0N2ODFuYlR2Z0RyMldMWmRaejZzNVIwWTJseVd1RU45bnFBX3lRTllzX3RnMUd0WHI2cVlUcw?oc=5"
+  },
+  {
+   "date": "2026-12-23",
+   "cat": "player",
+   "outlet": "조선일보",
+   "title": "또 한 번 탄생한 기적! '152km 쾅' 프로 미지명 아픔, 두산 입단 대반전",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPZlBBUW1RSTFBVXdFUXBQdGVFajdOVWhWV0QyMUM1ODJhZlpKVVBHd0I0S2I0UHZRVEZILU1YZlBkSlNnQWR3Qm5GNkJ4dmVpRHFKaFZzcUNMTVZfVWhlSGdPdEpGaV9CbEt0UmJFR1h4MDVsdkFBQmJkMHVZalpucGpsWQ?oc=5"
+  },
+  {
+   "date": "2026-12-23",
+   "cat": "player",
+   "outlet": "파이낸셜뉴스",
+   "title": "163억 채운 두산, 기둥 둘 뽑힌 LG… 잠실벌의 엇갈린 겨울",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBuVHFxZ05KVWJmdjkyLTZOYjJRR0o0UU9qRkdtOWRJSm9peXFSMWtOcG9DcmpMMXZTbkU1T0RnbEZ0eVZ5eXUyR243cFhYbVdlQW9RQlJfMDh2UQ?oc=5"
+  },
   {
    "date": "2026-12-23",
    "cat": "contract",
