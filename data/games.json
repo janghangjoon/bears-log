@@ -43,6 +43,22 @@
  ],
  "news": [
   {
+   "date": "2026-12-24",
+   "cat": "official",
+   "outlet": "네이트",
+   "title": "[공식 발표] 두산, '군필 152km 파이어볼러' 품었다! 드래프트 미지명→현역 입대…꿈 포기하지 않은 21세 투수의 인간 승리",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9scmRKTU94c2o5eGZLM0tEbXdhRHVvS0pwNmtTOEZGOC0wMmdjR0p1STY1dUxhV0RQZTRyNG1mdU1wUVNkV1Jjc2c5U01JSU81SmFjczVR?oc=5"
+  },
+  {
+   "date": "2026-12-23",
+   "cat": "official",
+   "outlet": "연합뉴스",
+   "title": "SK호크스, 두산 따돌리고 핸드볼 H리그 1라운드 선두 질주(종합)",
+   "summary": "SK호크스가 신한 슈퍼 SOL 2026-2027 핸드볼 H리그 1라운드를 단독 선두로 마쳤다.",
+   "url": "https://www.yna.co.kr/view/AKR20261223159051007"
+  },
+  {
    "date": "2026-12-23",
    "cat": "player",
    "outlet": "연천뉴스",
@@ -1393,8 +1409,8 @@
  ],
  "newsYears": {
   "2026": {
-   "count": 144,
-   "updated": "2026-12-23",
+   "count": 146,
+   "updated": "2026-12-24",
    "file": "data/news-2026.json"
   }
  },
