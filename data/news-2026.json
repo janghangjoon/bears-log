@@ -1,7 +1,7 @@
 {
  "year": 2026,
  "updated": "2026-12-23",
- "count": 138,
+ "count": 140,
  "note": "2026년 구단 소식·인터뷰 영구 누적 파일. 최신 날짜가 맨 위(최신순). 새 기사는 news 배열에 append.",
  "categories": [
   {
@@ -46,6 +46,22 @@
   }
  ],
  "news": [
+  {
+   "date": "2026-12-23",
+   "cat": "player",
+   "outlet": "병원신문",
+   "title": "KMI한국의학연구소, 두산 베어스와 ‘홈런 적립 캠페인’",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE03eC14TVVMN05vWXRsY0Q0Y1lJeGFILU1EZW8ydHREVDdMNGNwODh2WVYzbWdSRW5FTzNZQkJaNWx4eW10Tkc2NThNc3dUanRCbi1NUmxyazBWWkRVcU45NEFzeTA0SEV2emc?oc=5"
+  },
+  {
+   "date": "2026-12-23",
+   "cat": "manager",
+   "outlet": "브런치",
+   "title": "29화 2026시즌 두산 베어스, 감독대행은 조성환인가",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1fVFNmYUJpOUpZNl9aVlBQdllpWTI2b0gtS2VzMmhoVl81NUxjelpJWHc3WUVOTjAydmNWaUlRbHplSk40QzV4LU9wYTZUQQ?oc=5"
+  },
   {
    "date": "2026-12-22",
    "cat": "player",
