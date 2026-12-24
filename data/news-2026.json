@@ -1,7 +1,7 @@
 {
  "year": 2026,
  "updated": "2026-12-24",
- "count": 153,
+ "count": 154,
  "note": "2026년 구단 소식·인터뷰 영구 누적 파일. 최신 날짜가 맨 위(최신순). 새 기사는 news 배열에 append.",
  "categories": [
   {
@@ -46,6 +46,14 @@
   }
  ],
  "news": [
+  {
+   "date": "2026-12-24",
+   "cat": "official",
+   "outlet": "일간스포츠",
+   "title": "[IS 포커스] X-마스 이브는 두산의 시간...매일 핀조명 받는 구단이 달라진다",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBlaGxXLUJsV1J4dnJ1Zm5GU25yZDVCZWx1Y2x6UEltUWFQNU5JOVFYaDFUMmlCZnlBZ3FoNU1rUXI0N3Z0ekIyR0JWbFRReUdNTkRLZE4tcDVSVkU?oc=5"
+  },
   {
    "date": "2026-12-24",
    "cat": "contract",
