@@ -44,6 +44,22 @@
  "news": [
   {
    "date": "2026-12-24",
+   "cat": "contract",
+   "outlet": "연합뉴스",
+   "title": "프로야구 두산, 곽빈 연봉 10억원에 계약…구단 비FA 역대 최고",
+   "summary": "프로야구를 대표하는 선발투수 곽빈(27)이 자유계약선수(FA)가 아닌 선수 중 두산 베어스 역사상 가장 많은 ...",
+   "url": "https://www.yna.co.kr/view/AKR20261224081800007"
+  },
+  {
+   "date": "2026-12-24",
+   "cat": "official",
+   "outlet": "이로운넷",
+   "title": "독립야구단 '연천미라클' 투수 이병현, 두산베어스 입단 확정",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1MLU1BQmhwaEN3QmV1WjhHQnRNZnBJUFZpY2VVa1hRclhoYV9BOXZuWGRwUEs0aFUweF9HWFozVTVEUHh4bnkxa2syOF9mdEtYdkFlRnplUUtoS2RfQm1LNXc3bXpFQjQ?oc=5"
+  },
+  {
+   "date": "2026-12-24",
    "cat": "event",
    "outlet": "스포츠동아",
    "title": "‘두산 마무리 출신’ 키움서 다시 만났다…재기 노리는 함덕주·정철원",
@@ -1425,7 +1441,7 @@
  ],
  "newsYears": {
   "2026": {
-   "count": 148,
+   "count": 150,
    "updated": "2026-12-24",
    "file": "data/news-2026.json"
   }
@@ -14633,7 +14649,7 @@
  },
  "events2026": {
   "year": 2026,
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "note": "2026년 두산 베어스·KBO 주요 일정 중 공식 발표·보도로 확인된 날짜만 수록했습니다. 확인되지 않은 날짜는 넣지 않았으며, 각 항목에 출처 URL을 함께 저장했습니다.",
   "categories": [
    {
@@ -15002,6 +15018,14 @@
     "desc": "조선일보 보도로 확인된 공식 발표.",
     "source": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOV2c4VVVaV1dSaFlKSWNlTE1IWHBfQmRaN0ZnUWQ5VnI0Y3dCZnMzd2V4U3JMLXdtRkRjR1pUME0wTGl0Ti1tMzBNMk9xTjY2VURLYllaNmdTUHl6Skp6SDdmM0NyckJkeEM5aVp5MWNid1JGbi1uOWtQQjR1UnlrRGUxWQ?oc=5",
     "sourceLabel": "조선일보 2026-12-22"
+   },
+   {
+    "iso": "2026-12-24",
+    "cat": "fa",
+    "title": "프로야구 두산, 곽빈 연봉 10억원에 계약…구단 비FA 역대 최고",
+    "desc": "프로야구를 대표하는 선발투수 곽빈(27)이 자유계약선수(FA)가 아닌 선수 중 두산 베어스 역사상 가장 많은 ...",
+    "source": "https://www.yna.co.kr/view/AKR20261224081800007",
+    "sourceLabel": "연합뉴스 2026-12-24"
    }
   ]
  },

@@ -1,6 +1,6 @@
 {
  "year": 2026,
- "updated": "2026-12-22",
+ "updated": "2026-12-24",
  "note": "2026년 두산 베어스·KBO 주요 일정 중 공식 발표·보도로 확인된 날짜만 수록했습니다. 확인되지 않은 날짜는 넣지 않았으며, 각 항목에 출처 URL을 함께 저장했습니다.",
  "categories": [
   {"id": "all", "label": "전체", "emoji": "🏛️"},
@@ -53,6 +53,7 @@
   {"iso": "2026-12-21", "cat": "fa", "title": "배정대, 사인 앤드 트레이드로 두산 영입", "desc": "kt와 3년 최대 14억원(계약금 3억·연봉 6억·인센티브 5억) FA 계약 후 두산이 승계. 두산은 포수 김기연·외야수 천현재를 kt로 보냈다.", "source": "https://www.yna.co.kr/view/AKR20261221075800007", "sourceLabel": "연합뉴스 2026-12-21"},
   {"iso": "2026-12-21", "cat": "fa", "title": "박동원, 두산과 4년 최대 50억원 계약", "desc": "구단 공식 발표 — 계약금 26억·연봉 총액 12억·인센티브 12억, 4년 최대 50억원. 통산 190홈런 거포 포수로 양의지와 한솥밥.", "source": "https://www.yna.co.kr/view/AKR20261221108300007", "sourceLabel": "연합뉴스 2026-12-21"},
   {"iso": "2026-12-21", "cat": "fa", "title": "'잠잠한 겨울' 보내던 두산, 하루에 FA 2명 영입", "desc": "오마이스타 보도로 확인된 공식 발표.", "source": "https://news.google.com/rss/articles/CBMifkFVX3lxTFA0Ri1Xd0EwMzJmYk9hQUhOZ1ZBdHRFUjhmV2dhOWRzNl85Sk1XZTh0YkxCenZsNHZsbFFtZXQ0dS1KSkZTaGJ2WHVnQ3Z4Z2huOEcwYmdyc1N5ZFg4SW5jR2hJV2xEQ3p5MzhBSW1yaXVXcnJveDM1THltME95UdIBdEFVX3lxTE1XbXhKQlRhVUd4dUN6a3pPNTRLdHFqcTk2c3g5MXFVWktqb0VJTzRJYXBBRXg4dWN2d0piX3BVV3NXaW10T0dYcXBFZHhmZG5OWnFRNGRUYTYta3Z4a3gxOU1Vck9JdVJ3blZDOEZ3QlREblFs?oc=5", "sourceLabel": "오마이스타 2026-12-21"},
-  {"iso": "2026-12-22", "cat": "fa", "title": "\"FA 미아만 되지 말게 해주세요\" 단장님은 왜, 14억 두산행 결정한 '창단 멤버'를 직접 만났을까", "desc": "조선일보 보도로 확인된 공식 발표.", "source": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOV2c4VVVaV1dSaFlKSWNlTE1IWHBfQmRaN0ZnUWQ5VnI0Y3dCZnMzd2V4U3JMLXdtRkRjR1pUME0wTGl0Ti1tMzBNMk9xTjY2VURLYllaNmdTUHl6Skp6SDdmM0NyckJkeEM5aVp5MWNid1JGbi1uOWtQQjR1UnlrRGUxWQ?oc=5", "sourceLabel": "조선일보 2026-12-22"}
+  {"iso": "2026-12-22", "cat": "fa", "title": "\"FA 미아만 되지 말게 해주세요\" 단장님은 왜, 14억 두산행 결정한 '창단 멤버'를 직접 만났을까", "desc": "조선일보 보도로 확인된 공식 발표.", "source": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOV2c4VVVaV1dSaFlKSWNlTE1IWHBfQmRaN0ZnUWQ5VnI0Y3dCZnMzd2V4U3JMLXdtRkRjR1pUME0wTGl0Ti1tMzBNMk9xTjY2VURLYllaNmdTUHl6Skp6SDdmM0NyckJkeEM5aVp5MWNid1JGbi1uOWtQQjR1UnlrRGUxWQ?oc=5", "sourceLabel": "조선일보 2026-12-22"},
+  {"iso": "2026-12-24", "cat": "fa", "title": "프로야구 두산, 곽빈 연봉 10억원에 계약…구단 비FA 역대 최고", "desc": "프로야구를 대표하는 선발투수 곽빈(27)이 자유계약선수(FA)가 아닌 선수 중 두산 베어스 역사상 가장 많은 ...", "source": "https://www.yna.co.kr/view/AKR20261224081800007", "sourceLabel": "연합뉴스 2026-12-24"}
  ]
 }
