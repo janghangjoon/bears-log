@@ -43,6 +43,30 @@
  ],
  "news": [
   {
+   "date": "2026-12-25",
+   "cat": "contract",
+   "outlet": "머니투데이",
+   "title": "트레이드는 없다…LG 안방 대격변, 23세 군필 포수 어깨가 무겁다, 두산으로 떠난 50억 FA 공백을 어느 정도 메울까",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBtdXdoNXlaUnRGS0JTeUR5TWNnQnZZYi1ZU2E2bEpfT3Q2MXBXNkJIUXBHSmhmdUxMNUtrcTNndkFNa2E4VzhaTWlucE9WVVk5bEF6ZUhKODlacGh4Z2hpYjlvX2Z3cl9EdEHSAW9BVV95cUxOY2RaRHdOTnR0Tkh0NGMxWXRXbG14RW01NU9uYm1WVDlfeEEzSk5KMlltdEdBQThHRjljM1FpY3poQmZIVk1VYXZ1TG42UkJuTlk3REZFZkE5RUxNQi1KUEVPSmsxNzhpY3B4bmphUDQ?oc=5"
+  },
+  {
+   "date": "2026-12-25",
+   "cat": "official",
+   "outlet": "스타뉴스",
+   "title": "[오피셜] KBO 드래프트 탈락→바로 현역 입대→마침내 두산 유니폼 입었다! '152㎞ 우완 파이어볼러' 전격 입단",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE81LTEzQmRsOXZsbFc3NFk3bl9oTFFWWmswRmhyX2NaNHVkb2JYYVRONXFfemx0dFNZcFl4X3Vqeng4cDd6UGNBdFd0ZkRZLUxJUkdkaERmdXpZcks5bVF1c0ZSNnpCREctUERSQmFDRzNpTzlzc0E?oc=5"
+  },
+  {
+   "date": "2026-12-25",
+   "cat": "contract",
+   "outlet": "엑스포츠뉴스",
+   "title": "'163억 알차게 썼네' 두산, 박치국 FA 잔류 협상 해 넘긴다…\"연말 내 타결 어려울 듯, 내년 초 다시 협상\"",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5zbUt1ZWdydmt3ZW5URmNzTVNrbWo2WTgydDllRlAxZG1VaHVKcDZNblhSS2ZOaFFpX2RrcE5Nc0FCZHF5SDhwempiME0zdC1hczV3cQ?oc=5"
+  },
+  {
    "date": "2026-12-24",
    "cat": "official",
    "outlet": "일간스포츠",
@@ -1473,8 +1497,8 @@
  ],
  "newsYears": {
   "2026": {
-   "count": 154,
-   "updated": "2026-12-24",
+   "count": 157,
+   "updated": "2026-12-25",
    "file": "data/news-2026.json"
   }
  },
