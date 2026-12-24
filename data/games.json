@@ -44,11 +44,27 @@
  "news": [
   {
    "date": "2026-12-24",
+   "cat": "event",
+   "outlet": "스포츠동아",
+   "title": "‘두산 마무리 출신’ 키움서 다시 만났다…재기 노리는 함덕주·정철원",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1acDNtRVF2amt3dHhhejkzY1AyTmtWX3RwYU8zaEEwOEZ1VUppeXYwaXlYZjVGanVkY2xFbVJOd0t1MHNTbTlQWWR3cUQyOF9NQ0NjQnlJdzc0Y2VBRE0zT2FRYlNSTUhGWmQ2bkU5b1ZMUQ?oc=5"
+  },
+  {
+   "date": "2026-12-24",
    "cat": "official",
    "outlet": "네이트",
    "title": "[공식 발표] 두산, '군필 152km 파이어볼러' 품었다! 드래프트 미지명→현역 입대…꿈 포기하지 않은 21세 투수의 인간 승리",
    "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9scmRKTU94c2o5eGZLM0tEbXdhRHVvS0pwNmtTOEZGOC0wMmdjR0p1STY1dUxhV0RQZTRyNG1mdU1wUVNkV1Jjc2c5U01JSU81SmFjczVR?oc=5"
+  },
+  {
+   "date": "2026-12-23",
+   "cat": "player",
+   "outlet": "OSEN",
+   "title": "[사진]4연승 두산, 선두 SK와 1경기 차",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1rcDFRRkRaM3lLUFlwaGFhWmNwWTdRUmgwNWs2YkJuckNMV2p1RXM3aTZETTlUaTJYbmVWUXRaWjh1RWxmV1NqdzIwcldwSHd2YUxZNA?oc=5"
   },
   {
    "date": "2026-12-23",
@@ -1409,7 +1425,7 @@
  ],
  "newsYears": {
   "2026": {
-   "count": 146,
+   "count": 148,
    "updated": "2026-12-24",
    "file": "data/news-2026.json"
   }
