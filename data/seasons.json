@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "defaultYear": 2026,
  "note": "베어스 로그 연도별 시즌 인덱스(v4). 연도 선택기·과거 오늘의 베어스(On This Day)가 이 파일을 기준으로 동작합니다. 새 시즌을 추가할 때는 status를 planned → active로 바꾸고 data/season-{연도}.json(또는 시즌 파일)을 같은 폴더에 두면 연도 탭이 자동으로 활성화됩니다.",
  "schema": {
@@ -68,6 +68,17 @@
    "calendarDays": 165,
    "news": 0,
    "note": "KBO 공식 일정·기록실에서 backfill_season.py 로 자동 수집(2026-12-23)."
+  },
+  {
+   "year": 2022,
+   "label": "2022 시즌",
+   "status": "active",
+   "available": true,
+   "loader": "data/season-2022.json",
+   "games": 144,
+   "calendarDays": 156,
+   "news": 0,
+   "note": "KBO 공식 일정·기록실에서 backfill_season.py 로 자동 수집(2026-12-24)."
   }
  ]
 }
