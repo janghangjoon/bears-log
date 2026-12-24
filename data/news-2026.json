@@ -1,7 +1,7 @@
 {
  "year": 2026,
  "updated": "2026-12-24",
- "count": 150,
+ "count": 151,
  "note": "2026년 구단 소식·인터뷰 영구 누적 파일. 최신 날짜가 맨 위(최신순). 새 기사는 news 배열에 append.",
  "categories": [
   {
@@ -46,6 +46,14 @@
   }
  ],
  "news": [
+  {
+   "date": "2026-12-24",
+   "cat": "manager",
+   "outlet": "마이데일리",
+   "title": "`야구장이 맺어준 인연` 김용우 두산 트레이닝 코치. 26일 백년가약 맺어",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1oUFQwdDQ5ZHhrZVpNSUhDcVA1VVBnVWxkZlpXcTNIdXpMLV9LNlUzUzl2emwtWnpzeWJHRmFjUzhJNGYwNFdBU003ZVdLYmlZNkpEZ1FsWlpoUjkyekxrdF9tTUJrdw?oc=5"
+  },
   {
    "date": "2026-12-24",
    "cat": "contract",
