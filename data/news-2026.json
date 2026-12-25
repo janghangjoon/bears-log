@@ -1,7 +1,7 @@
 {
  "year": 2026,
  "updated": "2026-12-25",
- "count": 157,
+ "count": 158,
  "note": "2026년 구단 소식·인터뷰 영구 누적 파일. 최신 날짜가 맨 위(최신순). 새 기사는 news 배열에 append.",
  "categories": [
   {
@@ -46,6 +46,14 @@
   }
  ],
  "news": [
+  {
+   "date": "2026-12-25",
+   "cat": "player",
+   "outlet": "OSEN",
+   "title": "'양의지 결승타'두산, LG에 역전승",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5oZEw3NHEzM2h1VklhLTctemk1STRQeTFfV1lENFRvcVIyVDNKYzBHeXZxd0NzTXVtVzN3bFRvNlRtN3oyd0FabENDNnN5bTd5cndjYg?oc=5"
+  },
   {
    "date": "2026-12-25",
    "cat": "contract",
