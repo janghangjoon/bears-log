@@ -1,7 +1,7 @@
 {
  "year": 2026,
- "updated": "2026-12-25",
- "count": 160,
+ "updated": "2026-12-26",
+ "count": 163,
  "note": "2026년 구단 소식·인터뷰 영구 누적 파일. 최신 날짜가 맨 위(최신순). 새 기사는 news 배열에 append.",
  "categories": [
   {
@@ -46,6 +46,30 @@
   }
  ],
  "news": [
+  {
+   "date": "2026-12-26",
+   "cat": "player",
+   "outlet": "머니투데이",
+   "title": "‘50억’ 박동원 데려간 두산, ‘5년 연속 LG전 열세’ 뒤집을 수 있을까, 홍창기까지 잃은 LG 어쩌나",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE54djMzeUM2a3k2c2trZTdKaXpydXpkVFV4U1RuZUNmalhzbHMzT2s0a2R6ZzJMR1M4OHQ4bkdDaFBRWXQtZDFFVlM5a1AxY0ZjNG9jVHF2Vk9hUmlGLW5RSEZXR1c2LWlpTXfSAW9BVV95cUxQYmJiT2NwUzYxRFphT2NQSzZ5dDRsa2hBcklvVGZKMl9qTEtQRzQzc28wemFuS0JwNWNLNWg5eFd1V2FfbWl1TEMyNXNUNzNTMTctSHREVF8wTlVVNmNZX0xQN2xOQkdKMUVobTNSeTg?oc=5"
+  },
+  {
+   "date": "2026-12-26",
+   "cat": "contract",
+   "outlet": "스타뉴스",
+   "title": "두산 94승 외인 레전드가 왜 북일고에! 랜들은 '어떻게' 은퇴 17년 만에 韓 고교야구 코치로 돌아왔나 \"한국 야구에 보답하고 싶었다\" [인터뷰]",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB3b1d2Mi1vZUlOWlZnN05QSmdMTnVPSDNrbFZYekFac2V0R0I5MTU2Y1EtdzhGS2dOQ0tEZS1yeGFXZzdzd1gwbGRBR081cHoxSC1vdjY4T1RZUm1Ld253aGxPc2ZrYUh4aEhiMjJNdXhVR2NRSkE?oc=5"
+  },
+  {
+   "date": "2026-12-25",
+   "cat": "record",
+   "outlet": "JTBC",
+   "title": "린드블럼, 최소 경기 ‘시즌 20승’ 타이 기록…두산 4연승",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE0wdEFOVzVSZk5zd0RnZndpR0tEc1RoNDlMM2ZvNFh2dm51UERGYUZCY1V2d0JNMzlIV0NtUGQ3QVBxZlIyNU1KUUFxbGdkS0VXUXZUZw?oc=5"
+  },
   {
    "date": "2026-12-25",
    "cat": "manager",
