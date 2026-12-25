@@ -44,6 +44,14 @@
  "news": [
   {
    "date": "2026-12-25",
+   "cat": "contract",
+   "outlet": "mhnse.com",
+   "title": "홍창기 놓쳐 박동원 잡은 것 아니었다…둘 다 잡는 게 목표였던 두산, FA 시장에 숨겨진 진짜 승부수",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9XSjJlYjlhMm9YSFlDa2ZmMUtxZkp2TmJ1QXBTNUdYLTEtU1M5MzlUOThFdmtpeFM5R19fYWY4VzB3dlZyb1RlUXVzR0o1cWxtdnJ0QmYyTjNtMXduN2NGRlBRdw?oc=5"
+  },
+  {
+   "date": "2026-12-25",
    "cat": "player",
    "outlet": "OSEN",
    "title": "'양의지 결승타'두산, LG에 역전승",
@@ -1505,7 +1513,7 @@
  ],
  "newsYears": {
   "2026": {
-   "count": 158,
+   "count": 159,
    "updated": "2026-12-25",
    "file": "data/news-2026.json"
   }
