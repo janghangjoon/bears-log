@@ -44,6 +44,22 @@
  "news": [
   {
    "date": "2026-12-26",
+   "cat": "contract",
+   "outlet": "머니투데이",
+   "title": "'ERA 7.31→두산 방출' 아시아쿼터 투수, 기회 찾아 캐나다 퀘벡까지 간다…북미 독립리그 구단과 계약",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5POVU3aUJ1T2JXajdwMjkteEw5TlBtbXQ4SndxdjdUTEhMZmdpSk44R3Zuc2xMLUd2ZVNhbzVBbzZLekszRzlUVXpUUmVma2ZYT1lhLTlTR2gwYllNMTlhUDQ5Z3BaaVBpTUHSAW9BVV95cUxPRklqbUNPY1RjYWh3T1pVdi02X1cwdHJuSUJLd0FiNGN4WXRBOTE0S0dkNmdfR053ai01cE50QnZ1VmlEVk1LbHZrOXBMQXVuaHk1Zm5kMS01aXY3ckM5NVllX3VYWEFsZEM3Q0dWRTg?oc=5"
+  },
+  {
+   "date": "2026-12-26",
+   "cat": "official",
+   "outlet": "www.xportsnews.com",
+   "title": "'두산 1호' 그 투수, 캐나다 구단 전격 입단… 트라이아웃 2연속 K→독립리그 입성! \"韓 경험, 야구 인생에 도움돼\"",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1na3dEc3RKZnhpRGUyTl9Sc3E0MjRmazQ1UEJza1k0aTRMakxxcDhUSlFDSEtDc0gzTEVSVDVCMVJEZVhOV3J5aTM0d3RoWElzZllPaw?oc=5"
+  },
+  {
+   "date": "2026-12-26",
    "cat": "player",
    "outlet": "머니투데이",
    "title": "‘50억’ 박동원 데려간 두산, ‘5년 연속 LG전 열세’ 뒤집을 수 있을까, 홍창기까지 잃은 LG 어쩌나",
@@ -1545,7 +1561,7 @@
  ],
  "newsYears": {
   "2026": {
-   "count": 163,
+   "count": 165,
    "updated": "2026-12-26",
    "file": "data/news-2026.json"
   }
@@ -14753,7 +14769,7 @@
  },
  "events2026": {
   "year": 2026,
-  "updated": "2026-12-24",
+  "updated": "2026-12-26",
   "note": "2026년 두산 베어스·KBO 주요 일정 중 공식 발표·보도로 확인된 날짜만 수록했습니다. 확인되지 않은 날짜는 넣지 않았으며, 각 항목에 출처 URL을 함께 저장했습니다.",
   "categories": [
    {
@@ -15130,6 +15146,14 @@
     "desc": "프로야구를 대표하는 선발투수 곽빈(27)이 자유계약선수(FA)가 아닌 선수 중 두산 베어스 역사상 가장 많은 ...",
     "source": "https://www.yna.co.kr/view/AKR20261224081800007",
     "sourceLabel": "연합뉴스 2026-12-24"
+   },
+   {
+    "iso": "2026-12-26",
+    "cat": "fa",
+    "title": "'ERA 7.31→두산 방출' 아시아쿼터 투수, 기회 찾아 캐나다 퀘벡까지 간다…북미 독립리그 구단과 계약",
+    "desc": "머니투데이 보도로 확인된 공식 발표.",
+    "source": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5POVU3aUJ1T2JXajdwMjkteEw5TlBtbXQ4SndxdjdUTEhMZmdpSk44R3Zuc2xMLUd2ZVNhbzVBbzZLekszRzlUVXpUUmVma2ZYT1lhLTlTR2gwYllNMTlhUDQ5Z3BaaVBpTUHSAW9BVV95cUxPRklqbUNPY1RjYWh3T1pVdi02X1cwdHJuSUJLd0FiNGN4WXRBOTE0S0dkNmdfR053ai01cE50QnZ1VmlEVk1LbHZrOXBMQXVuaHk1Zm5kMS01aXY3ckM5NVllX3VYWEFsZEM3Q0dWRTg?oc=5",
+    "sourceLabel": "머니투데이 2026-12-26"
    }
   ]
  },
