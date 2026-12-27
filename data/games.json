@@ -45,6 +45,30 @@
   {
    "date": "2026-12-27",
    "cat": "player",
+   "outlet": "파이낸셜뉴스",
+   "title": "박동원 떠난 자리에 '4할 잠재력·도루왕' 품었다… LG, 두산 '전천후 유틸리티' 박지훈 전격 지명",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBQcVExc0V6QmlqcGRtMnNPa3BSTHJXNEg1TU5jYjFOLXBLY0hyYklJN0tkYkNCeFI0OWQ3Z3JtVDlzYmM4RmRVSDlqQUZLVTQ5d3NlaXlNQmladw?oc=5"
+  },
+  {
+   "date": "2026-12-27",
+   "cat": "contract",
+   "outlet": "스포츠조선",
+   "title": "[공식발표]'드디어 떴다!' LG, '두산행' 박동원 보상선수도 '젊은 내야수'였다→\"박지훈, 공수 활용가치 높다\"",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE8weDdaY1pHZzhocFZOQXhISGlSTU5UMFBqdFdicHJEUDZIYjA2Rllpb2gwZmNvVWlyUzV3Qy1rOExxdThFRFBBQkZKdEpaSF9HdGxUYk8ydHpDcWE5SFhKV2JwMmp2R2NROUpqcTZDMUZUTnZiNWk0cnd1QW5Cdw?oc=5"
+  },
+  {
+   "date": "2026-12-27",
+   "cat": "player",
+   "outlet": "OSEN",
+   "title": "두산 유니폼 입고 日 트라이아웃까지 나섰다…32세 일본인 투수, 끝내 새 소속팀 찾았다",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9iaGFuY012TGNfQVctWDdDWjRFNU1TV3BEMGJ1SWN6NEVlVVdyTDV3NUphOW1CYXoxQjlpQzY0Unl6clNLNFlnNW5YRUpQOTVUMFRmMA?oc=5"
+  },
+  {
+   "date": "2026-12-27",
+   "cat": "player",
    "outlet": "SPOTV NEWS",
    "title": "\"스스로 공 내려놓지 마라\" 韓·日 퇴출에도 포기 않는 이유, 두산 신임 단장 준 '꺾이지 않는 마음'",
    "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
@@ -1593,7 +1617,7 @@
  ],
  "newsYears": {
   "2026": {
-   "count": 169,
+   "count": 172,
    "updated": "2026-12-27",
    "file": "data/news-2026.json"
   }
