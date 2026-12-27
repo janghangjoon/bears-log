@@ -45,6 +45,14 @@
   {
    "date": "2026-12-27",
    "cat": "player",
+   "outlet": "STN SPORTS",
+   "title": "LG트윈스, 두산서 실속 챙겼다... 공수주 갖춘 박지훈 지명",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9OM1daa3RrVkJEOTFnblZOYlJiaTkzekZ1TGotTGtwc2oteDVqX2szLUVnWkNBUUNmYmV2ZGZ4SEY0NnpWb3RMOHNabE5IWVFhREZ0UlViVEVJMVFTbzJyR2Z1cnZrTDM2dUFFMTEzNA?oc=5"
+  },
+  {
+   "date": "2026-12-27",
+   "cat": "player",
    "outlet": "파이낸셜뉴스",
    "title": "25명 묶었는데 '114경기·수비상 2위'가 풀렸다… 두산의 냉정한 계산과 LG의 매서운 눈",
    "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
@@ -1681,7 +1689,7 @@
  ],
  "newsYears": {
   "2026": {
-   "count": 180,
+   "count": 181,
    "updated": "2026-12-27",
    "file": "data/news-2026.json"
   }
