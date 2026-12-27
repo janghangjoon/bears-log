@@ -1,7 +1,7 @@
 {
  "year": 2026,
  "updated": "2026-12-27",
- "count": 167,
+ "count": 169,
  "note": "2026년 구단 소식·인터뷰 영구 누적 파일. 최신 날짜가 맨 위(최신순). 새 기사는 news 배열에 append.",
  "categories": [
   {
@@ -46,6 +46,22 @@
   }
  ],
  "news": [
+  {
+   "date": "2026-12-27",
+   "cat": "player",
+   "outlet": "SPOTV NEWS",
+   "title": "\"스스로 공 내려놓지 마라\" 韓·日 퇴출에도 포기 않는 이유, 두산 신임 단장 준 '꺾이지 않는 마음'",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE85VWNnc0dJTmlDWmY0V2Vpak9PMGwtUlhYV3JzUEtOS0pZTkJIWWNlMG1tUWY3LVZlYTRTelRGNlVjb045eE9KemRjRUxUMWVaLWhBZllpRW1ITlY3b3JYdE51QmxJMmtTODFrRDBqcE0?oc=5"
+  },
+  {
+   "date": "2026-12-27",
+   "cat": "player",
+   "outlet": "스포츠경향",
+   "title": "‘박동원 가세’ 두산의 새 ‘3인 포수 체제’···어떤 스탯이 달라질까",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9JSi14U0FmNVlMa1l0QVR5UkhHM3RXRFQ4eUpBdlJOVTYzRzZlR2QyYWdpa3Qtc01mTDNKeS1wNWRNMXl3TkthTTNIbTNkcXlCYXZCaHprZDI1UlJyRVHSAWNBVV95cUxPLTZnM29Bd1J6cUtjZENtZmRSQUhlRkh4cGhHb2hreWhjbjY4V2FSNy1SZ0NPaXdFMTc1U0prZEN6bHF5bXE2WURTdmpfd2ZxRWl3cy1KQzNUMHhZb0V5dUNlLVU?oc=5"
+  },
   {
    "date": "2026-12-27",
    "cat": "contract",
