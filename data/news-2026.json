@@ -1,7 +1,7 @@
 {
  "year": 2026,
- "updated": "2026-12-27",
- "count": 181,
+ "updated": "2026-12-28",
+ "count": 186,
  "note": "2026년 구단 소식·인터뷰 영구 누적 파일. 최신 날짜가 맨 위(최신순). 새 기사는 news 배열에 append.",
  "categories": [
   {
@@ -46,6 +46,46 @@
   }
  ],
  "news": [
+  {
+   "date": "2026-12-28",
+   "cat": "contract",
+   "outlet": "재경일보",
+   "title": "두산 박지훈, LG 유니폼 입는다…보상선수 지명",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBLOHF0ejBndHhvaXR4OGhFM1RvdkRWT013MmlUeU1NMVU2LTgyRkVJVTlEQmtCdXZHYXlMZ1pVbmIyTk5oX2M0c2FHSQ?oc=5"
+  },
+  {
+   "date": "2026-12-28",
+   "cat": "player",
+   "outlet": "스타뉴스",
+   "title": "'충격' 1군 개근생 보호명단 제외 진짜 이유 \"상상도 못 했다\" 두산 뎁스에 모두가 놀랐다",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5QTkd4NmdVbFNQeTdNUEdlc2xHNWtXR3QyZWp5bjlFMk5wSTN3Q2Z6VURrOGFMVmd1SGh3TXVfQnZidjNwZmdfS1VfdDU3cGhwQ2VVeUp0clhxMURlZmg0NVhaTXRLUXVnaGcxdmtoS2VacV90eHc?oc=5"
+  },
+  {
+   "date": "2026-12-28",
+   "cat": "injury",
+   "outlet": "더팩트",
+   "title": "‘우승 1순위’로 급부상한 두산과 에이스 곽빈의 마지막 시즌 [김대호의 야구생각]",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFB3RWFCVElzS040U2xNZThHdW1XNE5tcUJhMVFpWGZwU3lCWDI4SDU3cVV6dG5Pb3ZoY29ZbzF6VDhHcV9GZjczRnREemxEbm1FVl9nZ2dHYURodW_SAVZBVV95cUxPeWxNX0hiMC16UzV4endoaldrSTg4WEM1MHJWN1VqVUR4c3pZU19PLTQyd3hubnFMUXFFbDNTU3k5Y2cxSUJxZ2JLZ0tVcVotMXZaTWJMdw?oc=5"
+  },
+  {
+   "date": "2026-12-27",
+   "cat": "contract",
+   "outlet": "OSEN",
+   "title": "'신중한 선택' 두산, 보상선수 최종 후보 압축 \"18일 발표”",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBQNzBORm9wXzNmSTFhQndHNGxjcnRxS1lCNWpKY2RkUEJWUi1TWjlmRUdva3dGZGg0SGtjdUdEal9QcFlSN290d1A3NFhXclBERkN6RQ?oc=5"
+  },
+  {
+   "date": "2026-12-27",
+   "cat": "player",
+   "outlet": "OSEN",
+   "title": "[사진]두산 천온유, '러블리한 미모 흩날리며",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9lcU83WjYwQjFTdlFLZHpTZ0tqYVN6WWs0Zm5lZ1UyX0JLVWNjVjd6SEpCekltVjdIUWg0Q3d6ZkNrMzlGUm5uNXBmdkJKYnVqU1UtWA?oc=5"
+  },
   {
    "date": "2026-12-27",
    "cat": "player",
