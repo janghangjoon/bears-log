@@ -45,6 +45,38 @@
   {
    "date": "2026-12-27",
    "cat": "player",
+   "outlet": "SPOTV NEWS",
+   "title": "'충격' 보호선수 25명이었는데…'커리어하이' 박지훈이 어떻게 풀렸나? 두산도 어느정도 예상했다",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBuZmNlbG45Ri11UFlGWTBoaDdIYWVvVGk4b0JsNFNpSTM0QlFyMmswcjZtN2lRSXIxSlM0QjB3ZU1sdmhRR3ptSEI2bkdxZHdKd1VrbVFRdjFEZ2F6X2podTB5N1dhdXNzV0JZX1F1d2Y?oc=5"
+  },
+  {
+   "date": "2026-12-27",
+   "cat": "player",
+   "outlet": "스타뉴스",
+   "title": "[직격인터뷰] '두산→LG' 박지훈 \"눈물이 바로... 진짜 제가 가는 겁니까, 두산이라는 팀을 너무 사랑했다\"",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE82VU9LSFBqS3BpMU1KcXk4TVVNa0RKTnllZVVFN0IzMW9CZWJJMGcyNTJ2V1RlR2xZYnVYclRKeU5rUWtpMGVZYkN6eVptQ1lhX1V1WGliaTFLVGtpYkhTN2t0OHVtZS1lUTlOTzhpckppU3dfVFE?oc=5"
+  },
+  {
+   "date": "2026-12-27",
+   "cat": "contract",
+   "outlet": "SPOTV NEWS",
+   "title": "[인터뷰] 박동원 보상선수 이럴 운명이었나 \"실책해도 LG 형들이 동료처럼 격려해줘…두산 사랑했다, LG에서 우승하겠다\"",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAyZ1JTSEdpakZCWjFNS2ZlN211ZXJ1N2VBRmpjMlVmeVB0emlTRXhwY1h1YkJkXzdTV0E2NHhZR19hXzZMMDU5aEpwUG5HVWpWdnZPbDV4WGdDckNxUnhzdHduQnhUbW5LNEFsUlV0Z20?oc=5"
+  },
+  {
+   "date": "2026-12-27",
+   "cat": "player",
+   "outlet": "이데일리",
+   "title": "구본혁에 박민까지 있는데…두산이 간과한 LG의 내야수 욕심",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNSFo4UE1ROEgzYTh5MjAzV25GRjhBT3VldnRrbjhUeFMtZUkySnBZczU5c1BzRVpZMjd1Wll0U1dtX3cxaURNOFVMcU5NT0VYU2NrMmNVVE5jOWhldnpDWTRVeXBtRUVzbF9RRUcwYU9GX0x4M2NrVEFGMllKdDR2TA?oc=5"
+  },
+  {
+   "date": "2026-12-27",
+   "cat": "player",
    "outlet": "파이낸셜뉴스",
    "title": "박동원 떠난 자리에 '4할 잠재력·도루왕' 품었다… LG, 두산 '전천후 유틸리티' 박지훈 전격 지명",
    "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
@@ -1617,7 +1649,7 @@
  ],
  "newsYears": {
   "2026": {
-   "count": 172,
+   "count": 176,
    "updated": "2026-12-27",
    "file": "data/news-2026.json"
   }
