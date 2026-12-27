@@ -1,7 +1,7 @@
 {
  "year": 2026,
  "updated": "2026-12-27",
- "count": 178,
+ "count": 180,
  "note": "2026년 구단 소식·인터뷰 영구 누적 파일. 최신 날짜가 맨 위(최신순). 새 기사는 news 배열에 append.",
  "categories": [
   {
@@ -46,6 +46,22 @@
   }
  ],
  "news": [
+  {
+   "date": "2026-12-27",
+   "cat": "player",
+   "outlet": "파이낸셜뉴스",
+   "title": "25명 묶었는데 '114경기·수비상 2위'가 풀렸다… 두산의 냉정한 계산과 LG의 매서운 눈",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBkdjRYUUVpak14dk80UFpHanRYQ0ZVOHFpR01mNjlaVmowaXkwVktKbjloME1ZSWlKYjNQNUdRbzdvX0FjeDBBbmxIdXhWZ2FqbnBVa1N0dm1Rdw?oc=5"
+  },
+  {
+   "date": "2026-12-27",
+   "cat": "player",
+   "outlet": "MHN스포츠",
+   "title": "딸 '채이'에겐 LG도 두산도 좋아하면 된다고 했지만…끝내 눈물 쏟은 박동원 \"나 이렇게 울 줄 몰랐네\"",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9RVWp6cXQyRnNYSktzMy1zNnRYOFdMTjZSZ1lzLWFaU2xNQ2ZzLXk5UGtybEMyT1hKMFZtcThkcnVmc08wY3hSelptY2lIeW16bnNZM090dTZ2Znh0MW9ENWU3dw?oc=5"
+  },
   {
    "date": "2026-12-27",
    "cat": "player",
