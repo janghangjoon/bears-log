@@ -45,6 +45,14 @@
   {
    "date": "2026-12-28",
    "cat": "player",
+   "outlet": "스포츠조선",
+   "title": "LG 떠나며 끝내 눈시울 붉힌 두산 박동원 \"아내가 계속 눈물이 나온다며 많이 울더라. 우리 가족에게 올해 12월은 참 힘들고 슬픈 시간\"",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBScDFPemNrZkh4RVlkY3MtcjhfaU83T2NXUDRqUi1SSldfNkttWjhoY3Q2c1dwelBtUUJSVXplN3VVWnNDOXNQSFN4TXA1WF95TlB0X2ZrSTA5bWIwODdJVmF3bGxsd1Jfalo4NmNuN3lpUDZCaDRwb0JQeFFWZw?oc=5"
+  },
+  {
+   "date": "2026-12-28",
+   "cat": "player",
    "outlet": "MHN스포츠",
    "title": "박지훈 LG행에 한 번 놀라고 두산 투수 뎁스에 두 번 놀랐다…두산이 정말 이런 팀이었어?",
    "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
@@ -1777,7 +1785,7 @@
  ],
  "newsYears": {
   "2026": {
-   "count": 192,
+   "count": 193,
    "updated": "2026-12-28",
    "file": "data/news-2026.json"
   }
