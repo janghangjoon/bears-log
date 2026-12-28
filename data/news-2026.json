@@ -1,7 +1,7 @@
 {
  "year": 2026,
  "updated": "2026-12-28",
- "count": 189,
+ "count": 191,
  "note": "2026년 구단 소식·인터뷰 영구 누적 파일. 최신 날짜가 맨 위(최신순). 새 기사는 news 배열에 append.",
  "categories": [
   {
@@ -46,6 +46,22 @@
   }
  ],
  "news": [
+  {
+   "date": "2026-12-28",
+   "cat": "player",
+   "outlet": "노컷뉴스",
+   "title": "두산은 '허탈', LG는 '흡족'…박민 이어 박지훈까지, LG가 택한 '26번째 카드'",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFAyMHhyb1FraGNxZkl0ZlB6Z2FlV25xUFpEUVZ3ZjB5SFJNTUtGVF9nVTFYeTF6eWJfSFJVQ0xROWs2U1lMbHNDZ1ZOWGxRZWlNOUE?oc=5"
+  },
+  {
+   "date": "2026-12-28",
+   "cat": "player",
+   "outlet": "마이데일리",
+   "title": "'이상 없을까' 박지훈 떠난 두산 내야진 백업 신인 김지우 포함 오명진·이우찬·신인 김지우 등 대기 중",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1BclJpZlRmbTljR0haTlZfQlNONnNsZzlyTFBXMEhDNGxzUlF2blRYNUNiVTVnbTRsT04xSU1vVWJfcmZiSk1xZ2diUUdIMHl0ejBoVWlRUVBJVUVuNTNoeXBXVjF3Zw?oc=5"
+  },
   {
    "date": "2026-12-28",
    "cat": "contract",
