@@ -45,6 +45,30 @@
   {
    "date": "2026-12-28",
    "cat": "contract",
+   "outlet": "위키트리",
+   "title": "두산 출신 콜 어빈, 송성문 뛰는 샌디에이고와 마이너리그 계약…한솥밥 먹는다",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5HQjdYN0wwYWdDX3p5c1p5dmFvVnRxVVFURm1xLXZKSnp2bjhjTkIyVzJ5T3NIVk52S2tCd2JxVW1lMnM3d2hNUTI1bHdudF9RMHFSYmJR?oc=5"
+  },
+  {
+   "date": "2026-12-28",
+   "cat": "player",
+   "outlet": "오마이스타",
+   "title": "박동원 얻은 두산, '전하' 박지훈 LG로 보낸다",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBZN19OMWNjYUpuZjF6VnYyRjJlRjdyQWd0ZWtHMHNreTBKMEFpRTd2cjViOUZPek5fUXdwUzRzQzRFbnRxUkR1MTFQNmRoZFpTMklsd1F0cjRSZmdvNEFyOTFIQktoZDc0SWpZaG02Z3BxVmpmWVVUeWxUbFRYUdIBdEFVX3lxTE1RM0Z3V2R0d3NKczZvdzl0S1JoV2VHUEIxU19vaUZkWVl3cTUtN3hYTEVxR08zNktLY0g5UXpqRWtHaXVOd1BJeUJMajJLaFQzN24zWm1yQ2t1T1pXeXB6dzRGVlNOc2JsZWE4YmlhRFZ4eVVq?oc=5"
+  },
+  {
+   "date": "2026-12-28",
+   "cat": "player",
+   "outlet": "www.xportsnews.com",
+   "title": "박동원 얻고 박지훈 잃은 두산, 슈퍼 유틸리티 공백 어떻게 메우나…27시즌 숙제 명확",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9iLTY3b0tJY1dmWWdMVko2aHRDZEpURFVONTR5QWtaRGZta3Jva3EtSUliYWFmSFpkU1FGSUZ4UnFkUHNLUDR3cFMzNDBvdFZrZ0wtcg?oc=5"
+  },
+  {
+   "date": "2026-12-28",
+   "cat": "contract",
    "outlet": "재경일보",
    "title": "두산 박지훈, LG 유니폼 입는다…보상선수 지명",
    "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
@@ -1729,7 +1753,7 @@
  ],
  "newsYears": {
   "2026": {
-   "count": 186,
+   "count": 189,
    "updated": "2026-12-28",
    "file": "data/news-2026.json"
   }
@@ -14937,7 +14961,7 @@
  },
  "events2026": {
   "year": 2026,
-  "updated": "2026-12-26",
+  "updated": "2026-12-28",
   "note": "2026년 두산 베어스·KBO 주요 일정 중 공식 발표·보도로 확인된 날짜만 수록했습니다. 확인되지 않은 날짜는 넣지 않았으며, 각 항목에 출처 URL을 함께 저장했습니다.",
   "categories": [
    {
@@ -15322,6 +15346,14 @@
     "desc": "머니투데이 보도로 확인된 공식 발표.",
     "source": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5POVU3aUJ1T2JXajdwMjkteEw5TlBtbXQ4SndxdjdUTEhMZmdpSk44R3Zuc2xMLUd2ZVNhbzVBbzZLekszRzlUVXpUUmVma2ZYT1lhLTlTR2gwYllNMTlhUDQ5Z3BaaVBpTUHSAW9BVV95cUxPRklqbUNPY1RjYWh3T1pVdi02X1cwdHJuSUJLd0FiNGN4WXRBOTE0S0dkNmdfR053ai01cE50QnZ1VmlEVk1LbHZrOXBMQXVuaHk1Zm5kMS01aXY3ckM5NVllX3VYWEFsZEM3Q0dWRTg?oc=5",
     "sourceLabel": "머니투데이 2026-12-26"
+   },
+   {
+    "iso": "2026-12-28",
+    "cat": "fa",
+    "title": "두산 출신 콜 어빈, 송성문 뛰는 샌디에이고와 마이너리그 계약…한솥밥 먹는다",
+    "desc": "위키트리 보도로 확인된 공식 발표.",
+    "source": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5HQjdYN0wwYWdDX3p5c1p5dmFvVnRxVVFURm1xLXZKSnp2bjhjTkIyVzJ5T3NIVk52S2tCd2JxVW1lMnM3d2hNUTI1bHdudF9RMHFSYmJR?oc=5",
+    "sourceLabel": "위키트리 2026-12-28"
    }
   ]
  },
