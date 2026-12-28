@@ -43,6 +43,46 @@
  ],
  "news": [
   {
+   "date": "2026-12-29",
+   "cat": "player",
+   "outlet": "아주경제",
+   "title": "정든 두산 떠나는 박지훈…\"LG에서 새로운 도전 시작\"",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBScTNieTdxUXVDODR1d2FTZFVQcEp5VG0zRGM0emZfajdrV0p4SDVNSU1pcmpLQktZMks0ZWk0SzNLRy15b0Y5ajFEOHpEQjZLdVhoNFdQWUs2UQ?oc=5"
+  },
+  {
+   "date": "2026-12-29",
+   "cat": "player",
+   "outlet": "스포츠서울",
+   "title": "“너의 시간은 꼭 온다” 옆집으로 떠난 박지훈, 두산 동료들의 배웅 [SS시선집중]",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBnTFp1UXBOYkVHZGd3TzBJcUZ6Vjc0OEJFU2RaaTBReDlOdVU1MXZ4R2J5cnBMR3Y0ZWtERHYzcTBhSVo1Yzk0TTkxY1kxWkh5N1JvX00tcl8?oc=5"
+  },
+  {
+   "date": "2026-12-29",
+   "cat": "contract",
+   "outlet": "스타뉴스",
+   "title": "초대박 'FA+FA·FA·FA·FA' 5명→KBO 최강 센터라인 마침내 구축, 두산 왕조 영광 재현하나",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBtYWgydkN0YjFwZk9vNVdoMzYwTE40TUJhQi1jelc5S29QTzRWaFFHN1ByTmY4d3cxQVg2ZXN0TWxZVHNhNVE0M09jQzczYVZ5UlRoTUloV3VVNEZTTHZ0aEEySXEtbUl6bm9ySTFVdzdtYlgtNEE?oc=5"
+  },
+  {
+   "date": "2026-12-29",
+   "cat": "player",
+   "outlet": "SPOTV NEWS",
+   "title": "두산을 사랑했고, 두산이 사랑한 선수가 이제 LG로…동료들도 아쉬워했다 \"전력으로 승부하자\", \"다시 같은 곳 바라보는 날 오길\"",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBGOWRvM3RJSEQ0M1dlbWs4bFBTZlBWOTFIZ1pDb1VoNWFHOXZ2OUg5TWstLWJQd1hsNzlvZWR3czVmaUdFaEZUTDlpZDAwempWRFJQeEJaMS1kNl9fQlhlc3JwU1RiaHVYamhCY2VOX18?oc=5"
+  },
+  {
+   "date": "2026-12-28",
+   "cat": "official",
+   "outlet": "연합뉴스",
+   "title": "두산·LG, 엇갈린 스토브리그…새 시즌 라이벌전 '주목'",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0zTEQya2dTWlVMZkdVM2lUNjhaQ3p1NmhqYnFNNnpKOVdjR2FzWjFqQVctLTdVS2JLVTJKVHFGTktwUC1SZmpGZ1lRYjJJN1ZRQjRkaTVRUGd0dS1JYWRQZtIBYEFVX3lxTE0zTEQya2dTWlVMZkdVM2lUNjhaQ3p1NmhqYnFNNnpKOVdjR2FzWjFqQVctLTdVS2JLVTJKVHFGTktwUC1SZmpGZ1lRYjJJN1ZRQjRkaTVRUGd0dS1JYWRQZg?oc=5"
+  },
+  {
    "date": "2026-12-28",
    "cat": "player",
    "outlet": "스포츠조선",
@@ -1785,8 +1825,8 @@
  ],
  "newsYears": {
   "2026": {
-   "count": 193,
-   "updated": "2026-12-28",
+   "count": 198,
+   "updated": "2026-12-29",
    "file": "data/news-2026.json"
   }
  },
