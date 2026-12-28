@@ -1792,11 +1792,26 @@
  },
  "content2026": {
   "year": 2026,
-  "updated": "2026-12-22",
-  "count": 239,
+  "updated": "2026-12-28",
+  "count": 240,
   "labelRule": "1) 두런두런→두런두런 EP.00 2) [대괄호] 단어([베어스티비] 제외) 3) [베어스티비]는 | 뒤 문구(없으면 제거) 4) 그 외 제목 자체",
   "note": "BEARS TV 2026년 업로드 영상 중 공식 경기 하이라이트·잠실직캠을 제외한 비하인드/예능/캠프/시구/인터뷰 등. 공개일시는 YouTube 공식 채널 RSS(+다음 BEARS TV 채널 VOD 목록 보조)에서 확인. 캘린더 배치는 업로드 날짜에 하며, 표기 라벨은 제목 규칙(두런두런 EP.00 · [대괄호] · [베어스티브] 제외/| 뒤 문구)으로 추출.",
   "items": [
+   {
+    "id": "MyV4yIj2nVk",
+    "clipId": "",
+    "iso": "2026-12-28",
+    "dateTime": "2026-12-28 20:39:47",
+    "title": "Goodbye 2026! 찬란했던 우리들의 모든 순간들✨️ | 2026 두산베어스 어워즈 [베어스티비]",
+    "label": "2026 두산베어스 어워즈",
+    "duration": null,
+    "thumbnail": "https://i.ytimg.com/vi/MyV4yIj2nVk/hqdefault.jpg",
+    "author": "BEARS TV",
+    "url": "https://www.youtube.com/watch?v=MyV4yIj2nVk",
+    "chapters": [],
+    "descSummary": "기다려주신 팬 여러분 정말 감사합니다. 🥹🙏",
+    "hasChapters": false
+   },
    {
     "id": "fSFg8SSNBhI",
     "clipId": "sj6a7yspegbvwxv7",
