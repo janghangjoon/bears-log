@@ -44,6 +44,14 @@
  "news": [
   {
    "date": "2026-12-29",
+   "cat": "official",
+   "outlet": "www.xportsnews.com",
+   "title": "[오피셜] 'LG 우승 주역 3총사'였는데…박동원(두산)·신민재(LG)·홍창기(KIA) 그래도 뭉쳤다! 대전 고교 야구부에 2870만원 상당 훈련용품 쾌척",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5HTm9FOUdndjAwOE1DM01pR2RhaFNYQ2h0ZFU1RUw5aFVkWjZjYm84MDhIblM0YTJWeGRXRzFxRGtpS1V6RDZidWdBaEk0R0VwTm9qUw?oc=5"
+  },
+  {
+   "date": "2026-12-29",
    "cat": "player",
    "outlet": "파이트타임즈",
    "title": "243억 투자한 두산, 2027시즌 대권 승부수",
@@ -1865,7 +1873,7 @@
  ],
  "newsYears": {
   "2026": {
-   "count": 203,
+   "count": 204,
    "updated": "2026-12-29",
    "file": "data/news-2026.json"
   }
