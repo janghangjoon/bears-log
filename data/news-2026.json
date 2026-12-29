@@ -1,7 +1,7 @@
 {
  "year": 2026,
  "updated": "2026-12-29",
- "count": 202,
+ "count": 203,
  "note": "2026년 구단 소식·인터뷰 영구 누적 파일. 최신 날짜가 맨 위(최신순). 새 기사는 news 배열에 append.",
  "categories": [
   {
@@ -46,6 +46,14 @@
   }
  ],
  "news": [
+  {
+   "date": "2026-12-29",
+   "cat": "player",
+   "outlet": "파이트타임즈",
+   "title": "243억 투자한 두산, 2027시즌 대권 승부수",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9BU3dhY2QwTHduNjIwc1JpN2ZRYUJMbDl1XzlpN3JkLVFhVWJRZFEwdkxVUHhMbFZxYXpxdTN2eEQzaVdvWWtzY0YyQkRBUG4yaXVmYlRwMFZaVy0wbjAzM2tvTml1QQ?oc=5"
+  },
   {
    "date": "2026-12-29",
    "cat": "contract",
