@@ -1,7 +1,7 @@
 {
  "year": 2026,
  "updated": "2026-12-29",
- "count": 199,
+ "count": 202,
  "note": "2026년 구단 소식·인터뷰 영구 누적 파일. 최신 날짜가 맨 위(최신순). 새 기사는 news 배열에 append.",
  "categories": [
   {
@@ -46,6 +46,30 @@
   }
  ],
  "news": [
+  {
+   "date": "2026-12-29",
+   "cat": "contract",
+   "outlet": "m.maniareport.com",
+   "title": "두산, '동시 발표의 덫'에 걸렸나… 합의 마친 외국인 2명, 발표 지연에 커지는 팬들의 의구심",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1JTnZITm1TUEpWZ3VIemdKSDA1VnhCRmxGN291cEp1N2tlTFhCQmV1bEI5Mk9hdmdaLXZZQmRkNFhjRDhJUVJsejM0OGdKTl9OVzNSSkRfZ1dvVHp4T2tDNkVwWVJ6SjQyY21OUEZXRlFDMVVNQTBlaFRyYw?oc=5"
+  },
+  {
+   "date": "2026-12-29",
+   "cat": "official",
+   "outlet": "스포츠경향",
+   "title": "박지훈 빠진 두산 내야…‘리그 최다’ 박찬호 수비 이닝, 이유찬에 달렸다",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBJMHZGeXIwOThJWGo5SEYwYWtTVUdfQWdEaXIzNTBPM29ZNkY0NjZBRjd6Zmg5QWZaTVNNYWVxWl84ZzZLVXhtZS1LR1NIdElXUHZGWmxyM3ZubnBlNGfSAWNBVV95cUxPNzFzQ2sybTRYd2JwdmlQSWhvdm1JN05QbUwxeXgwWktraXkzTWlkZXhvbUZqYXBaaHdMSlVHY2twMHpvSHkxNnhjZ2VBZUxueFFRTzVodklRNHNLbUJWa2toX1E?oc=5"
+  },
+  {
+   "date": "2026-12-29",
+   "cat": "official",
+   "outlet": "데일리스포츠한국",
+   "title": "'두산→다저스→샌디에이고' 콜 어빈, 구종 바꿔 빅리그 생존 도전",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9lWVk1eHRqRl9rOW5NVkJqRGdaOTRjZHNHSnVFako2ZjBtNHpLRXc4elIyQ3RPSHBrNElyZVdBN2hBZThvclNFVkloZVpPVmlFdEpDZWwweDhVd0hMdUU3aHE2UE10QkFGcDVfa0VxUk1Ob1NucHVnSEtRY9IBf0FVX3lxTE91S29TUXpMZG1vMWtxajZxeU44ZjZCZU5BVzJyRDhvTXN1LTZwNTJwSU1sNkk3WlFvTl94eGdEa2R3LTRmN01ncFBoQ1ZFelRJMzRFYmhTLUVlM1pTSnNqYjV5eGtoaFlKSTRvNkoyYWhvVUVvUGlwTkNSLXhmV28?oc=5"
+  },
   {
    "date": "2026-12-29",
    "cat": "official",
