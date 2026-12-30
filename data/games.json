@@ -68,6 +68,14 @@
   },
   {
    "date": "2026-12-29",
+   "cat": "player",
+   "outlet": "네이트뷰",
+   "title": "243억 쏟아부은 두산, 이제 우승 노려볼 만하다?",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4zX1k5NUNyQXdwZ1plQk9Pc2oyczBod2E5V3hHSndJMkRlc2ZQTW1pcGxnWm95cFlZcUZqVjdLUFVIT0pKdXkwazFvZ1V4RHB3OEHSAVdBVV95cUxOM3ZJU2NlbGFBbDREVzBDNnZKRzJYMHNqQXdjd29SZFhxeGRiVjdLZ2RNT2NzTVI0dmZfWFM0ckZsRjlRV1N6Y1hYRm0xWU9GSXFuMXFUdkE?oc=5"
+  },
+  {
+   "date": "2026-12-29",
    "cat": "contract",
    "outlet": "재경일보",
    "title": "두산, 센터 라인에 FA 5명 배치…안방부터 외야까지 재편",
@@ -1905,7 +1913,7 @@
  ],
  "newsYears": {
   "2026": {
-   "count": 208,
+   "count": 209,
    "updated": "2026-12-30",
    "file": "data/news-2026.json"
   }
