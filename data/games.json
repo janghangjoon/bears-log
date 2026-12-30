@@ -1912,11 +1912,26 @@
  },
  "content2026": {
   "year": 2026,
-  "updated": "2026-12-28",
-  "count": 240,
+  "updated": "2026-12-30",
+  "count": 241,
   "labelRule": "1) 두런두런→두런두런 EP.00 2) [대괄호] 단어([베어스티비] 제외) 3) [베어스티비]는 | 뒤 문구(없으면 제거) 4) 그 외 제목 자체",
   "note": "BEARS TV 2026년 업로드 영상 중 공식 경기 하이라이트·잠실직캠을 제외한 비하인드/예능/캠프/시구/인터뷰 등. 공개일시는 YouTube 공식 채널 RSS(+다음 BEARS TV 채널 VOD 목록 보조)에서 확인. 캘린더 배치는 업로드 날짜에 하며, 표기 라벨은 제목 규칙(두런두런 EP.00 · [대괄호] · [베어스티브] 제외/| 뒤 문구)으로 추출.",
   "items": [
+   {
+    "id": "cGx6PnS75No",
+    "clipId": "",
+    "iso": "2026-12-30",
+    "dateTime": "2026-12-30 18:42:58",
+    "title": "하얀 진돗개만 보면 캐치캐치를 추는 야구선수가 있다..? | 2026 사랑의 연탄 나눔 ♨️ [베어스티비]",
+    "label": "2026 사랑의 연탄 나눔 ♨️",
+    "duration": null,
+    "thumbnail": "https://i.ytimg.com/vi/cGx6PnS75No/hqdefault.jpg",
+    "author": "BEARS TV",
+    "url": "https://www.youtube.com/watch?v=cGx6PnS75No",
+    "chapters": [],
+    "descSummary": "추운 날씨에도 선수단과 최강10번타자가 함께 나눈 따뜻한 마음 ❤️‍🔥🫰🏻",
+    "hasChapters": false
+   },
    {
     "id": "MyV4yIj2nVk",
     "clipId": "",
