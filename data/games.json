@@ -45,6 +45,14 @@
   {
    "date": "2026-12-30",
    "cat": "contract",
+   "outlet": "머니투데이",
+   "title": "\"사인 부탁하니 민망하다고...\" 이승엽 전 두산 감독, 군인 3명 밥값 대신 낸 사연 '뭉클'",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1WUmFKbjJzTDFSNGpVLVNfTTdEQWJqMk4tQjhlaGdqd3dxV3pfUkltQTJBT3B2TE92YlQ4R01oekw3OFNKNGJiMjlYdFZJb2xuSml5TFZMdWNZa0xhVGl0bllnNGRKS3RpX2fSAW9BVV95cUxQZENCd2pUTTk3ZTlFRFZkd3pUTnk3a3RxakN4anRCdjNZcFdIS1RZbDlfRW9pM3ZxbkFsZi1qUUN1Z3d5X3BZcXl3REd1bi1ybktiM1I5NG5kc0FLOE44SzVvUXNBaHAxcjY3MnhZdjg?oc=5"
+  },
+  {
+   "date": "2026-12-30",
+   "cat": "contract",
    "outlet": "엑스포츠뉴스",
    "title": "'WBC 우승' 베네수엘라, KBO리그에 놀랐다!…'211안타' 레이예스→'ERA 1.44' 아빌라+삼성·두산 신입 외인까지 5총사 집중 조명",
    "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
@@ -1889,7 +1897,7 @@
  ],
  "newsYears": {
   "2026": {
-   "count": 206,
+   "count": 207,
    "updated": "2026-12-30",
    "file": "data/news-2026.json"
   }
