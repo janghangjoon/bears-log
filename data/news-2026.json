@@ -1,7 +1,7 @@
 {
  "year": 2026,
- "updated": "2026-12-30",
- "count": 209,
+ "updated": "2026-12-31",
+ "count": 212,
  "note": "2026년 구단 소식·인터뷰 영구 누적 파일. 최신 날짜가 맨 위(최신순). 새 기사는 news 배열에 append.",
  "categories": [
   {
@@ -46,6 +46,30 @@
   }
  ],
  "news": [
+  {
+   "date": "2026-12-31",
+   "cat": "contract",
+   "outlet": "뉴스핌",
+   "title": "[프로야구] FA 영입으로 생존 경쟁에 뛰어드는 두산 윤준호·KIA 박정우",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5FeGY3NEEwYWlURFMtQXdNR2VGWVlwUjM2UzFsRVNkN2NUOE8xLVJEM3duOU9hLVRMc0tscWU1NGl2MFB3RzlsRTFrZTBPOTZURmR6YmFYTUVfRExf?oc=5"
+  },
+  {
+   "date": "2026-12-31",
+   "cat": "player",
+   "outlet": "스타패션",
+   "title": "두산 곽빈, 황금장갑 들고 아내·딸과 나란히…처음 공개한 세 식구의 모습",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFA0eThWY3pEenpsd2VIamZMc3R4TFRvWnRIS3BfS094cUJFZnRlZ195SHFlSWtoM3c2VXlQbW9fdEVFbG9OeWNfMnk0cGRhQ2xjZzdtTWJGQ2p6UXE0THBz?oc=5"
+  },
+  {
+   "date": "2026-12-31",
+   "cat": "official",
+   "outlet": "스포츠조선",
+   "title": "한화 떠난 오웬 화이트, 대만 푸방行?… 'MLB 3시즌·KBO 경력' 힌트에 대만 술렁→두산 잭 로그라는 설도",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBZWkl3MHZTNjBnb0JmVFR1a0tXbDIwdEZpeWhJdkxCOUJzcjd4dkhEc2hqMG1US2RZQVpjaHVydHFGdldHLVZvNlZiRURjTzdpY0VmQ29udl9KY2gtbWJJcXR1N2lYN1JHcjlCMDFCUkZtSk14ZlU0clVrX0ZTQQ?oc=5"
+  },
   {
    "date": "2026-12-30",
    "cat": "player",

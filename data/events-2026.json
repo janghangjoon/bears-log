@@ -1,6 +1,6 @@
 {
  "year": 2026,
- "updated": "2026-12-28",
+ "updated": "2026-12-31",
  "note": "2026년 두산 베어스·KBO 주요 일정 중 공식 발표·보도로 확인된 날짜만 수록했습니다. 확인되지 않은 날짜는 넣지 않았으며, 각 항목에 출처 URL을 함께 저장했습니다.",
  "categories": [
   {"id": "all", "label": "전체", "emoji": "🏛️"},
@@ -56,6 +56,7 @@
   {"iso": "2026-12-22", "cat": "fa", "title": "\"FA 미아만 되지 말게 해주세요\" 단장님은 왜, 14억 두산행 결정한 '창단 멤버'를 직접 만났을까", "desc": "조선일보 보도로 확인된 공식 발표.", "source": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOV2c4VVVaV1dSaFlKSWNlTE1IWHBfQmRaN0ZnUWQ5VnI0Y3dCZnMzd2V4U3JMLXdtRkRjR1pUME0wTGl0Ti1tMzBNMk9xTjY2VURLYllaNmdTUHl6Skp6SDdmM0NyckJkeEM5aVp5MWNid1JGbi1uOWtQQjR1UnlrRGUxWQ?oc=5", "sourceLabel": "조선일보 2026-12-22"},
   {"iso": "2026-12-24", "cat": "fa", "title": "프로야구 두산, 곽빈 연봉 10억원에 계약…구단 비FA 역대 최고", "desc": "프로야구를 대표하는 선발투수 곽빈(27)이 자유계약선수(FA)가 아닌 선수 중 두산 베어스 역사상 가장 많은 ...", "source": "https://www.yna.co.kr/view/AKR20261224081800007", "sourceLabel": "연합뉴스 2026-12-24"},
   {"iso": "2026-12-26", "cat": "fa", "title": "'ERA 7.31→두산 방출' 아시아쿼터 투수, 기회 찾아 캐나다 퀘벡까지 간다…북미 독립리그 구단과 계약", "desc": "머니투데이 보도로 확인된 공식 발표.", "source": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5POVU3aUJ1T2JXajdwMjkteEw5TlBtbXQ4SndxdjdUTEhMZmdpSk44R3Zuc2xMLUd2ZVNhbzVBbzZLekszRzlUVXpUUmVma2ZYT1lhLTlTR2gwYllNMTlhUDQ5Z3BaaVBpTUHSAW9BVV95cUxPRklqbUNPY1RjYWh3T1pVdi02X1cwdHJuSUJLd0FiNGN4WXRBOTE0S0dkNmdfR053ai01cE50QnZ1VmlEVk1LbHZrOXBMQXVuaHk1Zm5kMS01aXY3ckM5NVllX3VYWEFsZEM3Q0dWRTg?oc=5", "sourceLabel": "머니투데이 2026-12-26"},
-  {"iso": "2026-12-28", "cat": "fa", "title": "두산 출신 콜 어빈, 송성문 뛰는 샌디에이고와 마이너리그 계약…한솥밥 먹는다", "desc": "위키트리 보도로 확인된 공식 발표.", "source": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5HQjdYN0wwYWdDX3p5c1p5dmFvVnRxVVFURm1xLXZKSnp2bjhjTkIyVzJ5T3NIVk52S2tCd2JxVW1lMnM3d2hNUTI1bHdudF9RMHFSYmJR?oc=5", "sourceLabel": "위키트리 2026-12-28"}
+  {"iso": "2026-12-28", "cat": "fa", "title": "두산 출신 콜 어빈, 송성문 뛰는 샌디에이고와 마이너리그 계약…한솥밥 먹는다", "desc": "위키트리 보도로 확인된 공식 발표.", "source": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5HQjdYN0wwYWdDX3p5c1p5dmFvVnRxVVFURm1xLXZKSnp2bjhjTkIyVzJ5T3NIVk52S2tCd2JxVW1lMnM3d2hNUTI1bHdudF9RMHFSYmJR?oc=5", "sourceLabel": "위키트리 2026-12-28"},
+  {"iso": "2026-12-31", "cat": "fa", "title": "FA 영입으로 생존 경쟁에 뛰어드는 두산 윤준호·KIA 박정우", "desc": "뉴스핌 보도로 확인된 공식 발표.", "source": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5FeGY3NEEwYWlURFMtQXdNR2VGWVlwUjM2UzFsRVNkN2NUOE8xLVJEM3duOU9hLVRMc0tscWU1NGl2MFB3RzlsRTFrZTBPOTZURmR6YmFYTUVfRExf?oc=5", "sourceLabel": "뉴스핌 2026-12-31"}
  ]
 }
