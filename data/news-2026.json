@@ -1,7 +1,7 @@
 {
  "year": 2026,
  "updated": "2026-12-31",
- "count": 212,
+ "count": 214,
  "note": "2026년 구단 소식·인터뷰 영구 누적 파일. 최신 날짜가 맨 위(최신순). 새 기사는 news 배열에 append.",
  "categories": [
   {
@@ -46,6 +46,22 @@
   }
  ],
  "news": [
+  {
+   "date": "2026-12-31",
+   "cat": "official",
+   "outlet": "스포츠경향",
+   "title": "스토브리그 최적 보강 팀은 SSG? KIA? 두산?···다수의견과 소수의견",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBQTUVJWHhqRmtnbzRONzRSdFFmQkhJaUV0alhNRFYwTW1EV0MxX3VhRjB0TW5nQkJFWUptTnpUM1ZjR2lJTjRrLXpadnlBVFJ6VmJOTk1qOFQzanEza3fSAWNBVV95cUxQRUxmYnhWaXc2TDV5ZjJRSDR5M2I2QlFNRkRjbWJyWVQ2N21KS2RFNHpVS0l2R0VqY3JHU1R4UGRQaEg4cTJtbjlyUG5YVmNISjBKejlPNWRWZkExX0JzQlVEMTQ?oc=5"
+  },
+  {
+   "date": "2026-12-31",
+   "cat": "injury",
+   "outlet": "마니아타임즈",
+   "title": "'플랜B' 없는 두산, 이대로 곽빈 놔주나?...부상 또는 부진 가능성도 대비해야",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBmZzZYeWJuYVJkZ25nQ3pLaE5oN0V0QTF0OERUbG5EOWN6WTVENzVvZWRoOXhmMWxTNXVMVUVCUWhOa19FZUNFcXRuMy1DUXEyMnhVZUczcHNwSEJlZllmalAybWFkV1I1Tjd2OGplaUs3Q3RiazFSTEVOdw?oc=5"
+  },
   {
    "date": "2026-12-31",
    "cat": "contract",
