@@ -1,7 +1,7 @@
 {
  "year": 2026,
  "updated": "2026-12-31",
- "count": 214,
+ "count": 215,
  "note": "2026년 구단 소식·인터뷰 영구 누적 파일. 최신 날짜가 맨 위(최신순). 새 기사는 news 배열에 append.",
  "categories": [
   {
@@ -46,6 +46,14 @@
   }
  ],
  "news": [
+  {
+   "date": "2026-12-31",
+   "cat": "official",
+   "outlet": "톱스타뉴스",
+   "title": "롯데·LG·두산까지…KBO 돔구장 시대 본격화",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBsODl4T2FBTXgxM3pGc0VHbXgyWC1LSHBjVU5GbWFOOUxtQzg1TFkzMXZUNUJ3YnhFS3VWUlZ3MUxDTWd2cXVoclpNTUM3YWJwYVFJeU9jTjUxTk0zVUNSRmpmZGVrWnRjMEhfc0l2SFA1QQ?oc=5"
+  },
   {
    "date": "2026-12-31",
    "cat": "official",
