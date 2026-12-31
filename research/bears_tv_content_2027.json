@@ -1,0 +1,165 @@
+{
+ "year": 2027,
+ "updated": "2027-01-01",
+ "count": 2,
+ "note": "BEARS TV 2027년 업로드 영상 중 공식 경기 하이라이트·잠실직캠을 제외한 비하인드/예능/캠프/시구/인터뷰 등. 공개일시는 YouTube 공식 채널 RSS(+다음 BEARS TV 채널 VOD 목록 보조)에서 확인. 캘린더 배치는 업로드 날짜에 하며, 표기 라벨은 제목 규칙(두런두런 EP.00 · [대괄호] · [베어스티브] 제외/| 뒤 문구)으로 추출.",
+ "labelRule": "1) 두런두런→두런두런 EP.00 2) [대괄호] 단어([베어스티비] 제외) 3) [베어스티비]는 | 뒤 문구(없으면 제거) 4) 그 외 제목 자체",
+ "items": [
+  {
+   "id": "ElCf2xbG1Io",
+   "clipId": "",
+   "iso": "2027-01-01",
+   "dateTime": "2027-01-01 08:26:28",
+   "title": "새천년건강체조2027 [베어스티비]",
+   "label": "새천년건강체조2027",
+   "duration": null,
+   "thumbnail": "https://i.ytimg.com/vi/ElCf2xbG1Io/hqdefault.jpg",
+   "author": "BEARS TV",
+   "url": "https://www.youtube.com/watch?v=ElCf2xbG1Io",
+   "chapters": [],
+   "descSummary": "열심히 운동합시다.",
+   "hasChapters": false
+  },
+  {
+   "id": "5LPCMLoVJbw",
+   "clipId": "",
+   "iso": "2027-01-01",
+   "dateTime": "2027-01-01 08:26:28",
+   "title": "이 영상으로 두산베어스 루키들 장기자랑 종결😎 | 2026 곰들의 모임 두파민 매치 비하인드 마지막편 [베어스티비]",
+   "label": "2026 곰들의 모임 두파민 매치 비하인드 마지막편",
+   "duration": null,
+   "thumbnail": "https://i.ytimg.com/vi/5LPCMLoVJbw/hqdefault.jpg",
+   "author": "BEARS TV",
+   "url": "https://www.youtube.com/watch?v=5LPCMLoVJbw",
+   "chapters": [
+    {
+     "time": "00:00",
+     "seconds": 0,
+     "label": "시작"
+    },
+    {
+     "time": "00:10",
+     "seconds": 10,
+     "label": "루키들 도착"
+    },
+    {
+     "time": "00:35",
+     "seconds": 35,
+     "label": "정현우 마캠 소감"
+    },
+    {
+     "time": "00:50",
+     "seconds": 50,
+     "label": "김지우 막간 인터뷰🎤"
+    },
+    {
+     "time": "01:34",
+     "seconds": 94,
+     "label": "김지우 바지 해명💦"
+    },
+    {
+     "time": "02:00",
+     "seconds": 120,
+     "label": "장기자랑 노래는?"
+    },
+    {
+     "time": "02:15",
+     "seconds": 135,
+     "label": "춤 미리보기😏"
+    },
+    {
+     "time": "02:39",
+     "seconds": 159,
+     "label": "비하인두"
+    },
+    {
+     "time": "03:14",
+     "seconds": 194,
+     "label": "두린이 김도균🧸"
+    },
+    {
+     "time": "03:35",
+     "seconds": 215,
+     "label": "이천 연습 영상 대공개💥"
+    },
+    {
+     "time": "04:34",
+     "seconds": 274,
+     "label": "프리티맨? 돈터치미?"
+    },
+    {
+     "time": "04:59",
+     "seconds": 299,
+     "label": "명진 미담 (with. 이민준)"
+    },
+    {
+     "time": "05:50",
+     "seconds": 350,
+     "label": "리허설 시작🕺 (돈터치미팀)"
+    },
+    {
+     "time": "07:17",
+     "seconds": 437,
+     "label": "프리티맨팀 리허설✨"
+    },
+    {
+     "time": "08:36",
+     "seconds": 516,
+     "label": "열심히 연습 가동"
+    },
+    {
+     "time": "10:24",
+     "seconds": 624,
+     "label": "프리티맨팀 보충수업"
+    },
+    {
+     "time": "10:52",
+     "seconds": 652,
+     "label": "엔딩 포즈 고민🤔"
+    },
+    {
+     "time": "12:04",
+     "seconds": 724,
+     "label": "신인 장기자랑 시작!"
+    },
+    {
+     "time": "12:23",
+     "seconds": 743,
+     "label": "프리티맨팀 자기소개"
+    },
+    {
+     "time": "13:40",
+     "seconds": 820,
+     "label": "🎶Pretty Girl 무대🎶"
+    },
+    {
+     "time": "15:44",
+     "seconds": 944,
+     "label": "돈터치미팀 자기소개"
+    },
+    {
+     "time": "16:44",
+     "seconds": 1004,
+     "label": "🎶Touch my body 무대🎶"
+    },
+    {
+     "time": "17:45",
+     "seconds": 1065,
+     "label": "선배들 무대 반응"
+    },
+    {
+     "time": "18:24",
+     "seconds": 1104,
+     "label": "무대 후 루키들 반응"
+    },
+    {
+     "time": "19:12",
+     "seconds": 1152,
+     "label": "루키들 곰들의 모임 소감🐻"
+    }
+   ],
+   "descSummary": "",
+   "hasChapters": true
+  }
+ ]
+}
