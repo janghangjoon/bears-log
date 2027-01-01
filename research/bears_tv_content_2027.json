@@ -1,10 +1,397 @@
 {
  "year": 2027,
  "updated": "2027-01-01",
- "count": 2,
+ "count": 9,
  "note": "BEARS TV 2027년 업로드 영상 중 공식 경기 하이라이트·잠실직캠을 제외한 비하인드/예능/캠프/시구/인터뷰 등. 공개일시는 YouTube 공식 채널 RSS(+다음 BEARS TV 채널 VOD 목록 보조)에서 확인. 캘린더 배치는 업로드 날짜에 하며, 표기 라벨은 제목 규칙(두런두런 EP.00 · [대괄호] · [베어스티브] 제외/| 뒤 문구)으로 추출.",
  "labelRule": "1) 두런두런→두런두런 EP.00 2) [대괄호] 단어([베어스티비] 제외) 3) [베어스티비]는 | 뒤 문구(없으면 제거) 4) 그 외 제목 자체",
  "items": [
+  {
+   "id": "cGx6PnS75No",
+   "clipId": "",
+   "iso": "2027-01-01",
+   "dateTime": "2027-01-01 18:43:45",
+   "title": "하얀 진돗개만 보면 캐치캐치를 추는 야구선수가 있다..? | 2026 사랑의 연탄 나눔 ♨️ [베어스티비]",
+   "label": "2026 사랑의 연탄 나눔 ♨️",
+   "duration": null,
+   "thumbnail": "https://i.ytimg.com/vi/cGx6PnS75No/hqdefault.jpg",
+   "author": "BEARS TV",
+   "url": "https://www.youtube.com/watch?v=cGx6PnS75No",
+   "chapters": [],
+   "descSummary": "추운 날씨에도 선수단과 최강10번타자가 함께 나눈 따뜻한 마음 ❤️‍🔥🫰🏻",
+   "hasChapters": false
+  },
+  {
+   "id": "MyV4yIj2nVk",
+   "clipId": "",
+   "iso": "2027-01-01",
+   "dateTime": "2027-01-01 18:43:45",
+   "title": "Goodbye 2026! 찬란했던 우리들의 모든 순간들✨️ | 2026 두산베어스 어워즈 [베어스티비]",
+   "label": "2026 두산베어스 어워즈",
+   "duration": null,
+   "thumbnail": "https://i.ytimg.com/vi/MyV4yIj2nVk/hqdefault.jpg",
+   "author": "BEARS TV",
+   "url": "https://www.youtube.com/watch?v=MyV4yIj2nVk",
+   "chapters": [
+    {
+     "time": "00:00:00",
+     "seconds": 0,
+     "label": "레드카펫 입장 😎"
+    },
+    {
+     "time": "00:01:13",
+     "seconds": 73,
+     "label": "🏆 베스트 피칭상"
+    },
+    {
+     "time": "00:06:40",
+     "seconds": 400,
+     "label": "🏆 베스트 안타상"
+    },
+    {
+     "time": "00:14:36",
+     "seconds": 876,
+     "label": "🏆 베스트 홈런상"
+    },
+    {
+     "time": "00:21:40",
+     "seconds": 1300,
+     "label": "🏆 베스트 끝내기상"
+    },
+    {
+     "time": "00:26:45",
+     "seconds": 1605,
+     "label": "🏆 베스트 주루상"
+    },
+    {
+     "time": "00:31:17",
+     "seconds": 1877,
+     "label": "🏆 베스트 커플상 (feat. 스페셜 게스트)"
+    },
+    {
+     "time": "00:37:51",
+     "seconds": 2271,
+     "label": "🏆 사랑의 회초리상"
+    },
+    {
+     "time": "00:42:24",
+     "seconds": 2544,
+     "label": "🎤 스페셜 축하 공연"
+    },
+    {
+     "time": "00:46:09",
+     "seconds": 2769,
+     "label": "🏆 베스트 투수 수비상"
+    },
+    {
+     "time": "00:49:51",
+     "seconds": 2991,
+     "label": "🏆 베스트 내야 수비상"
+    },
+    {
+     "time": "00:54:28",
+     "seconds": 3268,
+     "label": "🏆 베스트 외야 수비상"
+    },
+    {
+     "time": "00:58:18",
+     "seconds": 3498,
+     "label": "🏆 베스트 세리머니상 (feat. 🕊)"
+    },
+    {
+     "time": "01:04:24",
+     "seconds": 3864,
+     "label": "🏆 베어스티비 명장면상"
+    },
+    {
+     "time": "01:08:16",
+     "seconds": 4096,
+     "label": "🏆 썸네일 최다출연상"
+    },
+    {
+     "time": "01:11:41",
+     "seconds": 4301,
+     "label": "🏆 대상"
+    }
+   ],
+   "descSummary": "",
+   "hasChapters": true
+  },
+  {
+   "id": "fSFg8SSNBhI",
+   "clipId": "",
+   "iso": "2027-01-01",
+   "dateTime": "2027-01-01 18:43:45",
+   "title": "새로운 안방마님 합류! #박동원 FA 계약 인터뷰🎤",
+   "label": "새로운 안방마님 합류! #박동원 FA 계약 인터뷰🎤",
+   "duration": null,
+   "thumbnail": "https://i.ytimg.com/vi/fSFg8SSNBhI/hqdefault.jpg",
+   "author": "BEARS TV",
+   "url": "https://www.youtube.com/watch?v=fSFg8SSNBhI",
+   "chapters": [],
+   "descSummary": "",
+   "hasChapters": false
+  },
+  {
+   "id": "1fMH83_4-gk",
+   "clipId": "",
+   "iso": "2027-01-01",
+   "dateTime": "2027-01-01 18:43:45",
+   "title": "파이팅 있는 플레이👊 #배정대 두산베어스 합류 인터뷰🎤",
+   "label": "파이팅 있는 플레이👊 #배정대 두산베어스 합류 인터뷰🎤",
+   "duration": null,
+   "thumbnail": "https://i.ytimg.com/vi/1fMH83_4-gk/hqdefault.jpg",
+   "author": "BEARS TV",
+   "url": "https://www.youtube.com/watch?v=1fMH83_4-gk",
+   "chapters": [],
+   "descSummary": "두산베어스 배정대 선수에게 많은 응원 부탁드립니다!",
+   "hasChapters": false
+  },
+  {
+   "id": "Mj05F9E--Eo",
+   "clipId": "",
+   "iso": "2027-01-01",
+   "dateTime": "2027-01-01 18:43:45",
+   "title": "걸리면 따라 한다👀 모든 걸 삼켜버릴 영하맘바🐍 [두런두런 EP.23]",
+   "label": "두런두런 EP.23",
+   "duration": null,
+   "thumbnail": "https://i.ytimg.com/vi/Mj05F9E--Eo/hqdefault.jpg",
+   "author": "BEARS TV",
+   "url": "https://www.youtube.com/watch?v=Mj05F9E--Eo",
+   "chapters": [
+    {
+     "time": "00:00",
+     "seconds": 0,
+     "label": "우천 취소 토크☔️"
+    },
+    {
+     "time": "00:14",
+     "seconds": 14,
+     "label": "등판이 세 번 밀린 동주의 루틴💪🏻"
+    },
+    {
+     "time": "00:39",
+     "seconds": 39,
+     "label": "핸들 잡아주세요♪"
+    },
+    {
+     "time": "00:52",
+     "seconds": 52,
+     "label": "(충격) 잡도리 현장 발각💥"
+    },
+    {
+     "time": "01:29",
+     "seconds": 89,
+     "label": "한중의 인★ 프로필 사진 사연"
+    },
+    {
+     "time": "01:50",
+     "seconds": 110,
+     "label": "한로로 콘서트 티켓팅 성공 기원🙏🏻"
+    },
+    {
+     "time": "02:13",
+     "seconds": 133,
+     "label": "투수조 커피 내기☕️ 펑고"
+    },
+    {
+     "time": "04:12",
+     "seconds": 252,
+     "label": "꼴등 공개💳"
+    },
+    {
+     "time": "04:29",
+     "seconds": 269,
+     "label": "대한·지훈·명진 미담 공개🍚"
+    },
+    {
+     "time": "05:12",
+     "seconds": 312,
+     "label": "5타수 안타 커피 내기☕️"
+    },
+    {
+     "time": "06:52",
+     "seconds": 412,
+     "label": "결승전 참가자 대한 vs 현재"
+    },
+    {
+     "time": "08:36",
+     "seconds": 516,
+     "label": "승민이는 귀뚜라미가 무섭다💦"
+    },
+    {
+     "time": "10:30",
+     "seconds": 630,
+     "label": "동주·택연·꼬꼬 숏바운드 대결⚡️"
+    },
+    {
+     "time": "11:07",
+     "seconds": 667,
+     "label": "영하의 투구폼 퀴즈🧑🏻‍🏫"
+    },
+    {
+     "time": "11:21",
+     "seconds": 681,
+     "label": "이병헌 vs 이영하 세기의 대결🔥"
+    },
+    {
+     "time": "11:53",
+     "seconds": 713,
+     "label": "모든 걸 삼켜버릴 영하맘바🐍"
+    },
+    {
+     "time": "12:59",
+     "seconds": 779,
+     "label": "끝나지 않는 병헌의 등장곡 고민♫"
+    },
+    {
+     "time": "13:24",
+     "seconds": 804,
+     "label": "등장곡 토크🗣️ 승용의 경험담(feat.영하네)"
+    },
+    {
+     "time": "13:50",
+     "seconds": 830,
+     "label": "나 고로가 된 것만 같아..★"
+    },
+    {
+     "time": "14:25",
+     "seconds": 865,
+     "label": "투수 교체 노래 타이밍이 궁금해⁉️"
+    },
+    {
+     "time": "14:58",
+     "seconds": 898,
+     "label": "오지콤 바이브(..)"
+    },
+    {
+     "time": "15:23",
+     "seconds": 923,
+     "label": "태웅의 구멍 난 레깅스 아니고 빈티지"
+    },
+    {
+     "time": "16:10",
+     "seconds": 970,
+     "label": "주오 선배가 말하는 지우🙄"
+    },
+    {
+     "time": "16:46",
+     "seconds": 1006,
+     "label": "지진 났어요?"
+    },
+    {
+     "time": "17:19",
+     "seconds": 1039,
+     "label": "동준의 꿈☕️"
+    },
+    {
+     "time": "18:29",
+     "seconds": 1109,
+     "label": "미야자키 ASMR🔇"
+    },
+    {
+     "time": "19:07",
+     "seconds": 1147,
+     "label": "와일드카드 굳어버린 오랑이🧊"
+    },
+    {
+     "time": "19:43",
+     "seconds": 1183,
+     "label": "배트 누가 줬나W"
+    },
+    {
+     "time": "20:07",
+     "seconds": 1207,
+     "label": "잠실자키는 계속된다"
+    },
+    {
+     "time": "20:17",
+     "seconds": 1217,
+     "label": "캠프 더 하자🔥"
+    },
+    {
+     "time": "21:13",
+     "seconds": 1273,
+     "label": "장갑이 찢어졌어요💦"
+    },
+    {
+     "time": "21:39",
+     "seconds": 1299,
+     "label": "감독님과 재석의 MBTI 토크🗣️"
+    },
+    {
+     "time": "22:54",
+     "seconds": 1374,
+     "label": "잠실 손석구가 알려주는 New 드라마"
+    },
+    {
+     "time": "23:06",
+     "seconds": 1386,
+     "label": "아직은 부끄러운 태완🤭"
+    },
+    {
+     "time": "23:16",
+     "seconds": 1396,
+     "label": "살벌한 벌크업 자존심"
+    },
+    {
+     "time": "24:48",
+     "seconds": 1488,
+     "label": "학교 선후배 태완과 민준🏫"
+    },
+    {
+     "time": "25:17",
+     "seconds": 1517,
+     "label": "태웅이 제보한 지훈의 미담🕶️"
+    },
+    {
+     "time": "26:14",
+     "seconds": 1574,
+     "label": "여기가 한국이야 일본이야..🌀"
+    },
+    {
+     "time": "26:33",
+     "seconds": 1593,
+     "label": "차분·진지 어른 성재✨"
+    },
+    {
+     "time": "27:21",
+     "seconds": 1641,
+     "label": "5자 소감 비하인드"
+    }
+   ],
+   "descSummary": "",
+   "hasChapters": true
+  },
+  {
+   "id": "1zG6_-Nl5R0",
+   "clipId": "",
+   "iso": "2027-01-01",
+   "dateTime": "2027-01-01 18:43:45",
+   "title": "🔊정수빈 종신 두산‼️ #정수빈 FA 계약 인터뷰🎤",
+   "label": "🔊정수빈 종신 두산‼️ #정수빈 FA 계약 인터뷰🎤",
+   "duration": null,
+   "thumbnail": "https://i.ytimg.com/vi/1zG6_-Nl5R0/hqdefault.jpg",
+   "author": "BEARS TV",
+   "url": "https://www.youtube.com/watch?v=1zG6_-Nl5R0",
+   "chapters": [],
+   "descSummary": "(최강10번타자 웃게 할 그런 남자 여기 있잖아🥰)",
+   "hasChapters": false
+  },
+  {
+   "id": "JE4bP4cOX_8",
+   "clipId": "",
+   "iso": "2027-01-01",
+   "dateTime": "2027-01-01 18:43:45",
+   "title": "주문하신 하드 털이 왔습니다 📁 | 2026 곰들의 모임 두파민 매치 비하인드 4편 [베어스티비]",
+   "label": "2026 곰들의 모임 두파민 매치 비하인드 4편",
+   "duration": null,
+   "thumbnail": "https://i.ytimg.com/vi/JE4bP4cOX_8/hqdefault.jpg",
+   "author": "BEARS TV",
+   "url": "https://www.youtube.com/watch?v=JE4bP4cOX_8",
+   "chapters": [],
+   "descSummary": "",
+   "hasChapters": false
+  },
   {
    "id": "ElCf2xbG1Io",
    "clipId": "",
