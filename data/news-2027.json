@@ -1,7 +1,7 @@
 {
  "year": 2027,
- "updated": "2027-01-01",
- "count": 31,
+ "updated": "2027-01-02",
+ "count": 32,
  "note": "2027년 구단 소식·인터뷰 영구 누적 파일. 최신 날짜가 맨 위(최신순). daily_update.py 가 공개 RSS(연합뉴스 스포츠·Google 뉴스)에서 새 두산 기사를 자동 추가합니다.",
  "categories": [
   {
@@ -77,6 +77,14 @@
    "title": "‘308억원’ 구자욱의 SSG냐 ‘195억원’ 원태인의 삼성이냐 ‘100억원’ 홍창기의 KIA냐 ‘50억원’ 박동원의 두산이냐…2027 대권 누가 잡나",
    "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBjQU5nN3kxMmZZRzkyemxabVFxbU81TlhnRTNsRWRaYnhRRmZfQk1Pd0ctZ0t6eUI4WWZpVHdkSkQ0MTFuVldQeTY1MXduT0FldFFjelVJdHdQNVNkakRsN2hWbFdSdw?oc=5"
+  },
+  {
+   "date": "2026-12-31",
+   "cat": "official",
+   "outlet": "네이트",
+   "title": "스토브리그 최적 보강 팀은 SSG? KIA? 두산?···다수의견과 소수의견",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8tUW1sREo1bjc0RDFoal9weUlZQ2pCd3dONjlsTnFrUjlPRUpReDJzMUFfQmVUaC1wc1BZRmlwYXVnVFl0Ni1VZHhQSGFGMzgyRVMzUGln?oc=5"
   },
   {
    "date": "2026-12-31",
