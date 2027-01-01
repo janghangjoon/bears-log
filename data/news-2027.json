@@ -1,7 +1,7 @@
 {
  "year": 2027,
  "updated": "2027-01-01",
- "count": 30,
+ "count": 31,
  "note": "2027년 구단 소식·인터뷰 영구 누적 파일. 최신 날짜가 맨 위(최신순). daily_update.py 가 공개 RSS(연합뉴스 스포츠·Google 뉴스)에서 새 두산 기사를 자동 추가합니다.",
  "categories": [
   {
@@ -46,6 +46,14 @@
   }
  ],
  "news": [
+  {
+   "date": "2027-01-01",
+   "cat": "player",
+   "outlet": "Howl.Link",
+   "title": "두산베어스 우승의 해가 밝았다~~ 최강10번타자들 모두 새해 복 많이 받고 이기는 경기 더 많이 볼 | SpinSpin 리퀘박스",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBfaU1NczZSdGNZaHE0SVFTWHlLTENjSFF0MkRIUU5nbG01SERFc1gzWUxHaW01ODM1RlVZ?oc=5"
+  },
   {
    "date": "2027-01-01",
    "cat": "contract",
