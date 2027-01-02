@@ -1,7 +1,7 @@
 {
  "year": 2027,
  "updated": "2027-01-02",
- "count": 32,
+ "count": 34,
  "note": "2027년 구단 소식·인터뷰 영구 누적 파일. 최신 날짜가 맨 위(최신순). daily_update.py 가 공개 RSS(연합뉴스 스포츠·Google 뉴스)에서 새 두산 기사를 자동 추가합니다.",
  "categories": [
   {
@@ -46,6 +46,22 @@
   }
  ],
  "news": [
+  {
+   "date": "2027-01-02",
+   "cat": "player",
+   "outlet": "일간스포츠",
+   "title": "양띠 스타들의 해가 밝았다, '2003년생 황금세대' 두산 이병헌도 다시 날아오를까",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9wZERxSG1HTGkySWZnTzdPVHlnRF9OUmxjMEtCQkFlTC1wbmlVbVc5bHB5SXBlRV9wLVRicGdjcE8yYnRPYU13ajljUTBqWmxpbjJPeS1jZGQ0X3c?oc=5"
+  },
+  {
+   "date": "2027-01-02",
+   "cat": "player",
+   "outlet": "데일리안",
+   "title": "144경기 매진돼도 53만명 부족?…LG·두산 흥행, 잠실 3층에 달렸다 [2027 달라지는 것]",
+   "summary": "자동 수집 기사 · 한 줄 요약 미정리(원문에서 확인하세요)",
+   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPR3F4M2dFMDlXTTkxckktN1ZiRllrclBlcXNmYTJIZVgyMGlrYU9fODQ3ZHF5dnkxT3RHVVoyeTFkYjYzY1c0UDFPaGNWVEoyME5tdXlVOUtfWEloajVLN1dmM3NGZl9MTWtkYzVtelZrVTVzYXNPYU5ESDRyQm1TTEM4cnRLa2JXVDZacWU2RHZyZ0wtSGFXSnFUR2NvNkZNRzlrU1MzMEttR0ppXzZZMkRnRXVVdWlFNU9tOE9PeEZRdFdROU5qNDgxNC1lb3l0UThvemtjUGFPNDE2WmJnSlVETQ?oc=5"
+  },
   {
    "date": "2027-01-01",
    "cat": "player",
